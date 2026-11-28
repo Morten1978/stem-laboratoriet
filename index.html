@@ -143,6 +143,7 @@
         }
         .el-number { font-weight: bold; }
         .el-electrons { color: #0369a1; font-weight: 600; }
+        .el-neutrons { color: #475569; font-weight: 600; }
         .el-symbol { font-size: 1.15rem; font-weight: bold; color: #0f172a; line-height: 1; margin: 1px 0; }
         .el-name { font-size: 0.52rem; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1; }
         .el-mass { font-size: 0.5rem; color: #64748b; font-family: monospace; line-height: 1; margin-top: 2px; }
@@ -572,11 +573,32 @@
             position: relative; width: 280px; height: 280px; margin: 15px auto;
         }
         .nucleus {
-            position: absolute; width: 30px; height: 30px;
-            background: radial-gradient(circle, #fca5a5, #ef4444);
+            position: absolute; width: 36px; height: 36px;
+            background: radial-gradient(circle, rgba(254, 202, 202, 0.55), rgba(226, 232, 240, 0.45));
+            border: 1.5px solid rgba(148, 163, 184, 0.6);
             border-radius: 50%; top: 50%; left: 50%;
             transform: translate(-50%, -50%); z-index: 10;
-            box-shadow: 0 0 15px rgba(239, 68, 68, 0.8);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+        }
+        .nucleon {
+            position: absolute; width: 7px; height: 7px;
+            border-radius: 50%; transform: translate(-50%, -50%);
+        }
+        .nucleon.proton {
+            background: #ef4444; border: 1px solid #991b1b;
+        }
+        .nucleon.neutron {
+            background: #64748b; border: 1px solid #334155;
+        }
+        .nucleus-legend {
+            display: flex; justify-content: center; gap: 14px;
+            font-size: 0.78rem; color: #475569; margin-top: 6px;
+        }
+        .nucleus-legend span {
+            display: inline-flex; align-items: center; gap: 5px; font-weight: 600;
+        }
+        .legend-dot {
+            width: 9px; height: 9px; border-radius: 50%; display: inline-block;
         }
         @keyframes spin {
             from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -1506,7 +1528,7 @@
             <button class="back-btn" onclick="showView('home-view')">⬅ Tilbage til oversigt</button>
             <div class="card">
                 <h2>⚛️ Det Periodiske System (118 Grundstoffer)</h2>
-                <p>Hvert felt viser <strong>atomnummer</strong> (venstre), <strong>antal elektroner</strong> (højre), <strong>symbol</strong>, <strong>navn</strong> og <strong>atomvægt</strong> (u). Klik for at se skaller og animation.</p>
+                <p>Hvert felt viser <strong>atomnummer / protoner</strong> (venstre), <strong>antal elektroner</strong> (højre), <strong>symbol</strong>, <strong>navn</strong>, <strong>atomvægt</strong> (u) og typisk <strong>antal neutroner</strong> (n⁰). Klik på et grundstof for at se kernen, skallerne og animationen.</p>
                 
                 <div class="ptable-container">
                     <div class="ptable" id="periodic-table"></div>
@@ -2056,9 +2078,15 @@
         <div id="molecule-view" class="view">
             <button class="back-btn" onclick="showView('home-view')">⬅ Tilbage til oversigt</button>
             <div class="card">
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px;">
                     <h2 style="border: none; margin: 0; padding: 0;">🧬 Hybrid Molekylebygger</h2>
-                    <button id="toggle-3d-btn" class="view-toggle-btn" onclick="toggle3DView()">🧊 Se molekylet i 3D</button>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                        <label id="electron-toggle-label" style="display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e40af; padding: 6px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; user-select: none;">
+                            <input type="checkbox" id="toggle-electrons-chk" checked onchange="toggleElectronOverlay(this.checked)" style="accent-color: #2563eb; width: 15px; height: 15px; cursor: pointer;">
+                            ⚛️ Vis elektroner &amp; ædelgasregel
+                        </label>
+                        <button id="toggle-3d-btn" class="view-toggle-btn" onclick="toggle3DView()">🧊 Se molekylet i 3D</button>
+                    </div>
                 </div>
 
                 <p id="mol-instructions" style="font-size: 0.92rem; color: #475569; margin-top: 0;">
@@ -2124,6 +2152,13 @@
 
                 <!-- 2D Tegneflade -->
                 <svg id="mol-canvas" viewBox="0 0 900 450" oncontextmenu="return false;"></svg>
+                <div id="mol-electron-legend" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.8rem; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; margin-top: 8px;">
+                    <strong style="color: #1e293b;">Ædelgasreglen (yderste skal):</strong>
+                    <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#f59e0b; display:inline-block;"></span> Fri/uparrret valenselektron</span>
+                    <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#2563eb; display:inline-block;"></span> Delt elektronpar i binding</span>
+                    <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#38bdf8; display:inline-block;"></span> Ikke-bindende elektronpar (lone pair)</span>
+                    <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:50%; border:2px solid #10b981; display:inline-block;"></span> Opfylder ædelgasreglen (8 e⁻ / 2 e⁻ for H)</span>
+                </div>
 
                 <!-- 3D Visningsflade -->
                 <div id="mol-3d-container">
@@ -2407,7 +2442,7 @@
         </div>
 
         <footer style="text-align: center; padding: 14px 0 6px 0; font-size: 0.85rem; color: #64748b;">
-            Udviklet af Morten Vaaben Refsgaard &ndash; STEM Laboratoriet
+            Udviklet af Morten Vaaben Refsgaard i samarbejde med Gemini &ndash; STEM Laboratoriet
         </footer>
     </div>
 
@@ -2420,17 +2455,24 @@
             <div style="font-size: 1.4rem; font-weight: bold; color: var(--primary);" id="modal-symbol">H</div>
             <div style="font-size: 0.95rem; color: #0284c7; font-weight: bold; margin-bottom: 8px;" id="modal-usage">Sol og stjerner</div>
             
-            <div style="display: flex; justify-content: space-around; color: #475569; font-size: 0.9rem; border-top: 1px solid #f1f5f9; padding-top: 8px;">
-                <div><strong>Atomnr:</strong> <span id="modal-number">1</span></div>
-                <div><strong>Elektroner:</strong> <span id="modal-elec-total">1</span> e⁻</div>
-                <div><strong>Vægt:</strong> <span id="modal-mass">1.008</span> u</div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; color: #334155; font-size: 0.84rem; border-top: 1px solid #f1f5f9; padding-top: 10px; background: #f8fafc; border-radius: 8px; padding: 8px 6px;">
+                <div><strong style="color:#dc2626;">Protoner:</strong><br><span id="modal-number">1</span> p⁺</div>
+                <div><strong style="color:#475569;">Neutroner:</strong><br><span id="modal-neutrons">0</span> n⁰</div>
+                <div><strong style="color:#2563eb;">Elektroner:</strong><br><span id="modal-elec-total">1</span> e⁻</div>
+                <div><strong>Atomvægt:</strong><br><span id="modal-mass">1.008</span> u</div>
             </div>
 
-            <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0;">
+            <div style="margin-top: 12px; background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0;">
                 <div style="color: var(--secondary); font-weight: bold; font-size: 0.9rem; margin-bottom: 4px;">
                     Fordeling i skaller: <span id="modal-config"></span>
                 </div>
                 <div class="atom-visual" id="atom-visual"></div>
+                <div class="nucleus-legend">
+                    <span><i class="legend-dot" style="background:#ef4444; border:1px solid #991b1b;"></i> Proton (p⁺)</span>
+                    <span><i class="legend-dot" style="background:#64748b; border:1px solid #334155;"></i> Neutron (n⁰)</span>
+                    <span><i class="legend-dot" style="background:#2563eb;"></i> Elektron (e⁻)</span>
+                </div>
+                <div id="modal-isotope-note" style="font-size: 0.76rem; color: #64748b; margin-top: 6px; line-height: 1.35;"></div>
             </div>
         </div>
     </div>
@@ -2505,6 +2547,8 @@
             rawData.forEach((data, index) => {
                 const z = index + 1;
                 const [sym, name, mass, usage] = data.split('|');
+                const massNum = Math.round(parseFloat(mass));
+                const neutrons = Math.max(0, massNum - z);
                 const cat = getCategory(z);
                 const [col, row] = getGridPos(z);
 
@@ -2514,12 +2558,12 @@
                 div.style.gridRow = row;
                 div.innerHTML = `
                     <div class="el-top">
-                        <span class="el-number">${z}</span>
-                        <span class="el-electrons">${z}e⁻</span>
+                        <span class="el-number" title="Atomnummer (protoner)">${z}</span>
+                        <span class="el-electrons" title="Elektroner">${z}e⁻</span>
                     </div>
                     <div class="el-symbol">${sym}</div>
                     <div class="el-name">${name}</div>
-                    <div class="el-mass">${mass}</div>
+                    <div class="el-mass" title="Atomvægt (u) • Typisk ${neutrons} neutroner">${mass} • ${neutrons}n⁰</div>
                 `;
                 div.onclick = () => openElementModal(z, sym, name, mass, usage);
                 table.appendChild(div);
@@ -2527,7 +2571,11 @@
         }
 
         function openElementModal(z, sym, name, mass, usage) {
+            const massNum = Math.round(parseFloat(mass));
+            const neutrons = Math.max(0, massNum - z);
+
             document.getElementById('modal-number').innerText = z;
+            document.getElementById('modal-neutrons').innerText = neutrons;
             document.getElementById('modal-elec-total').innerText = z;
             document.getElementById('modal-symbol').innerText = sym;
             document.getElementById('modal-name').innerText = name;
@@ -2540,8 +2588,35 @@
             const shellsConfig = calculateShells(z);
             document.getElementById('modal-config').innerText = shellsConfig.join(", ") + " (i alt " + z + " e⁻)";
 
+            const isoNote = document.getElementById('modal-isotope-note');
+            if (isoNote) {
+                isoNote.innerHTML = `Mest almindelige isotop <strong><sup>${massNum}</sup>${sym}</strong> har <strong>${z} protoner</strong> og <strong>${neutrons} neutroner</strong> i kernen (<em>N = A &minus; Z</em>). Atomvægten (${mass} u) er gennemsnittet af naturlige isotoper.`;
+            }
+
             const visual = document.getElementById('atom-visual');
-            let html = `<div class="nucleus"></div>`;
+            // Byg visuel atomkerne med protoner og neutroner
+            const maxDots = Math.min(28, z + neutrons);
+            const pCount = Math.max(1, Math.round((z / Math.max(1, z + neutrons)) * maxDots));
+            const nCount = Math.max(0, maxDots - pCount);
+            const particles = [];
+            for (let i = 0; i < Math.max(pCount, nCount); i++) {
+                if (i < pCount) particles.push('proton');
+                if (i < nCount) particles.push('neutron');
+            }
+            let nucHtml = `<div class="nucleus" title="Kerne: ${z} protoner og ${neutrons} neutroner">`;
+            particles.forEach((pType, idx) => {
+                if (particles.length === 1) {
+                    nucHtml += `<div class="nucleon ${pType}" style="left: 50%; top: 50%;"></div>`;
+                } else {
+                    const r = Math.min(13, 3.2 * Math.sqrt(idx + 0.5));
+                    const theta = idx * 2.39996; // gylden vinkel for jævn pakning
+                    const px = 18 + r * Math.cos(theta);
+                    const py = 18 + r * Math.sin(theta);
+                    nucHtml += `<div class="nucleon ${pType}" style="left: ${px.toFixed(1)}px; top: ${py.toFixed(1)}px;"></div>`;
+                }
+            });
+            nucHtml += `</div>`;
+            let html = nucHtml;
             
             shellsConfig.forEach((electrons, index) => {
                 let radius = 25 + (index * 20); 
@@ -3794,24 +3869,24 @@
            MOLEKYLEBYGGER (2D + 3D HYBRID)
            ========================================= */
         const atomProps = {
-            H:  { valence: 1, color: '#ffffff', hex3d: 0xf8fafc, text: '#0f172a', radius: 18, r3d: 0.35, mass: 1.008 },
-            B:  { valence: 3, color: '#f472b6', hex3d: 0xf472b6, text: '#ffffff', radius: 22, r3d: 0.50, mass: 10.81 },
-            C:  { valence: 4, color: '#334155', hex3d: 0x334155, text: '#ffffff', radius: 24, r3d: 0.55, mass: 12.011 },
-            N:  { valence: 3, color: '#2563eb', hex3d: 0x2563eb, text: '#ffffff', radius: 23, r3d: 0.52, mass: 14.007 },
-            O:  { valence: 2, color: '#ef4444', hex3d: 0xef4444, text: '#ffffff', radius: 22, r3d: 0.50, mass: 15.999 },
-            F:  { valence: 1, color: '#86efac', hex3d: 0x86efac, text: '#0f172a', radius: 20, r3d: 0.44, mass: 18.998 },
-            Na: { valence: 1, color: '#a855f7', hex3d: 0xa855f7, text: '#ffffff', radius: 26, r3d: 0.65, mass: 22.99 },
-            Mg: { valence: 2, color: '#14b8a6', hex3d: 0x14b8a6, text: '#ffffff', radius: 25, r3d: 0.60, mass: 24.305 },
-            Si: { valence: 4, color: '#94a3b8', hex3d: 0x94a3b8, text: '#0f172a', radius: 25, r3d: 0.60, mass: 28.085 },
-            P:  { valence: 3, color: '#f97316', hex3d: 0xf97316, text: '#ffffff', radius: 25, r3d: 0.60, mass: 30.974 },
-            S:  { valence: 2, color: '#eab308', hex3d: 0xeab308, text: '#0f172a', radius: 25, r3d: 0.62, mass: 32.06 },
-            Cl: { valence: 1, color: '#22c55e', hex3d: 0x22c55e, text: '#ffffff', radius: 24, r3d: 0.58, mass: 35.45 },
-            K:  { valence: 1, color: '#c084fc', hex3d: 0xc084fc, text: '#0f172a', radius: 28, r3d: 0.70, mass: 39.098 },
-            Ca: { valence: 2, color: '#0d9488', hex3d: 0x0d9488, text: '#ffffff', radius: 27, r3d: 0.66, mass: 40.078 },
-            Fe: { valence: 2, color: '#b45309', hex3d: 0xb45309, text: '#ffffff', radius: 26, r3d: 0.64, mass: 55.845 },
-            Cu: { valence: 2, color: '#d97706', hex3d: 0xd97706, text: '#ffffff', radius: 26, r3d: 0.64, mass: 63.546 },
-            Br: { valence: 1, color: '#b91c1c', hex3d: 0xb91c1c, text: '#ffffff', radius: 26, r3d: 0.64, mass: 79.904 },
-            I:  { valence: 1, color: '#7e22ce', hex3d: 0x7e22ce, text: '#ffffff', radius: 28, r3d: 0.68, mass: 126.9 }
+            H:  { valence: 1, ve: 1, target: 2, noble: 'He (2)', color: '#ffffff', hex3d: 0xf8fafc, text: '#0f172a', radius: 18, r3d: 0.35, mass: 1.008 },
+            B:  { valence: 3, ve: 3, target: 6, noble: '6 e⁻',   color: '#f472b6', hex3d: 0xf472b6, text: '#ffffff', radius: 22, r3d: 0.50, mass: 10.81 },
+            C:  { valence: 4, ve: 4, target: 8, noble: 'Ne (8)', color: '#334155', hex3d: 0x334155, text: '#ffffff', radius: 24, r3d: 0.55, mass: 12.011 },
+            N:  { valence: 3, ve: 5, target: 8, noble: 'Ne (8)', color: '#2563eb', hex3d: 0x2563eb, text: '#ffffff', radius: 23, r3d: 0.52, mass: 14.007 },
+            O:  { valence: 2, ve: 6, target: 8, noble: 'Ne (8)', color: '#ef4444', hex3d: 0xef4444, text: '#ffffff', radius: 22, r3d: 0.50, mass: 15.999 },
+            F:  { valence: 1, ve: 7, target: 8, noble: 'Ne (8)', color: '#86efac', hex3d: 0x86efac, text: '#0f172a', radius: 20, r3d: 0.44, mass: 18.998 },
+            Na: { valence: 1, ve: 1, target: 8, noble: 'Ne (8)', isMetal: true, color: '#a855f7', hex3d: 0xa855f7, text: '#ffffff', radius: 26, r3d: 0.65, mass: 22.99 },
+            Mg: { valence: 2, ve: 2, target: 8, noble: 'Ne (8)', isMetal: true, color: '#14b8a6', hex3d: 0x14b8a6, text: '#ffffff', radius: 25, r3d: 0.60, mass: 24.305 },
+            Si: { valence: 4, ve: 4, target: 8, noble: 'Ar (8)', color: '#94a3b8', hex3d: 0x94a3b8, text: '#0f172a', radius: 25, r3d: 0.60, mass: 28.085 },
+            P:  { valence: 3, ve: 5, target: 8, noble: 'Ar (8)', color: '#f97316', hex3d: 0xf97316, text: '#ffffff', radius: 25, r3d: 0.60, mass: 30.974 },
+            S:  { valence: 2, ve: 6, target: 8, noble: 'Ar (8)', color: '#eab308', hex3d: 0xeab308, text: '#0f172a', radius: 25, r3d: 0.62, mass: 32.06 },
+            Cl: { valence: 1, ve: 7, target: 8, noble: 'Ar (8)', color: '#22c55e', hex3d: 0x22c55e, text: '#ffffff', radius: 24, r3d: 0.58, mass: 35.45 },
+            K:  { valence: 1, ve: 1, target: 8, noble: 'Ar (8)', isMetal: true, color: '#c084fc', hex3d: 0xc084fc, text: '#0f172a', radius: 28, r3d: 0.70, mass: 39.098 },
+            Ca: { valence: 2, ve: 2, target: 8, noble: 'Ar (8)', isMetal: true, color: '#0d9488', hex3d: 0x0d9488, text: '#ffffff', radius: 27, r3d: 0.66, mass: 40.078 },
+            Fe: { valence: 2, ve: 2, target: 8, noble: '8 e⁻',   isMetal: true, color: '#b45309', hex3d: 0xb45309, text: '#ffffff', radius: 26, r3d: 0.64, mass: 55.845 },
+            Cu: { valence: 2, ve: 2, target: 8, noble: '8 e⁻',   isMetal: true, color: '#d97706', hex3d: 0xd97706, text: '#ffffff', radius: 26, r3d: 0.64, mass: 63.546 },
+            Br: { valence: 1, ve: 7, target: 8, noble: 'Kr (8)', color: '#b91c1c', hex3d: 0xb91c1c, text: '#ffffff', radius: 26, r3d: 0.64, mass: 79.904 },
+            I:  { valence: 1, ve: 7, target: 8, noble: 'Xe (8)', color: '#7e22ce', hex3d: 0x7e22ce, text: '#ffffff', radius: 28, r3d: 0.68, mass: 126.9 }
         };
 
         let molAtoms = [];
@@ -3822,6 +3897,27 @@
         let dragMoved = false;
         let deleteMode = false;
         let is3DMode = false;
+        let showElectronOverlay = true;
+        let molAnimPhase = 0;
+
+        function toggleElectronOverlay(checked) {
+            showElectronOverlay = checked;
+            const legend = document.getElementById('mol-electron-legend');
+            if (legend) legend.style.display = checked ? 'flex' : 'none';
+            renderMolecule();
+            if (is3DMode) build3DScene();
+        }
+
+        function getAtomShellElectrons(atom) {
+            const prop = atomProps[atom.type];
+            const used = getUsedBonds(atom.id);
+            if (prop.isMetal) {
+                // Metaller afgiver deres valenselektroner til bindingen og opnår underliggende ædelgasskal (8)
+                if (used === prop.valence) return 8;
+                return Math.max(0, prop.ve - used);
+            }
+            return prop.ve + used;
+        }
 
         function toggleDeleteMode() {
             deleteMode = !deleteMode;
@@ -4021,7 +4117,7 @@
             const svg = document.getElementById('mol-canvas');
             svg.innerHTML = '';
 
-            // 1. Tegn bindinger
+            // 1. Tegn bindinger (+ delte elektronpar langs bindingerne)
             molBonds.forEach((bond, bIdx) => {
                 const atomA = molAtoms.find(a => a.id === bond.a);
                 const atomB = molAtoms.find(a => a.id === bond.b);
@@ -4030,8 +4126,10 @@
                 const dx = atomB.x - atomA.x;
                 const dy = atomB.y - atomA.y;
                 const len = Math.hypot(dx, dy) || 1;
-                const nx = -dy / len;
-                const ny = dx / len;
+                const ux = dx / len;
+                const uy = dy / len;
+                const nx = -uy;
+                const ny = ux;
 
                 const bondGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
                 bondGroup.style.cursor = 'pointer';
@@ -4045,8 +4143,8 @@
                 hitLine.setAttribute('stroke-width', '16');
                 bondGroup.appendChild(hitLine);
 
-                const offsets = bond.order === 1 ? [0] : (bond.order === 2 ? [-4, 4] : [-6, 0, 6]);
-                offsets.forEach(off => {
+                const offsets = bond.order === 1 ? [0] : (bond.order === 2 ? [-5, 5] : [-7, 0, 7]);
+                offsets.forEach((off, lineIdx) => {
                     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
                     line.setAttribute('x1', atomA.x + nx * off);
                     line.setAttribute('y1', atomA.y + ny * off);
@@ -4056,6 +4154,41 @@
                     line.setAttribute('stroke-width', '3.5');
                     line.setAttribute('stroke-linecap', 'round');
                     bondGroup.appendChild(line);
+
+                    // Delte elektronpar (2 elektroner pr. binding, som pendler mellem de to atomer)
+                    if (showElectronOverlay && !deleteMode) {
+                        const rA = atomProps[atomA.type].radius + 4;
+                        const rB = atomProps[atomB.type].radius + 4;
+                        const span = Math.max(12, len - rA - rB);
+                        const midDist = rA + span * 0.5;
+                        const osc = Math.sin(molAnimPhase * 2.2 + bIdx * 1.1 + lineIdx * 0.8) * (span * 0.24);
+
+                        [-1, 1].forEach(dir => {
+                            const distAlong = midDist + dir * osc;
+                            const ex = atomA.x + ux * distAlong + nx * off;
+                            const ey = atomA.y + uy * distAlong + ny * off;
+                            const eDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                            eDot.setAttribute('cx', ex);
+                            eDot.setAttribute('cy', ey);
+                            eDot.setAttribute('r', '3.6');
+                            eDot.setAttribute('fill', '#2563eb');
+                            eDot.setAttribute('stroke', '#ffffff');
+                            eDot.setAttribute('stroke-width', '1.2');
+                            eDot.setAttribute('class', 'mol-shared-electron');
+                            eDot.dataset.ax = atomA.x;
+                            eDot.dataset.ay = atomA.y;
+                            eDot.dataset.ux = ux;
+                            eDot.dataset.uy = uy;
+                            eDot.dataset.nx = nx;
+                            eDot.dataset.ny = ny;
+                            eDot.dataset.off = off;
+                            eDot.dataset.mid = midDist;
+                            eDot.dataset.amp = span * 0.24;
+                            eDot.dataset.dir = dir;
+                            eDot.dataset.phase = bIdx * 1.1 + lineIdx * 0.8;
+                            bondGroup.appendChild(eDot);
+                        });
+                    }
                 });
 
                 bondGroup.addEventListener('pointerdown', (e) => {
@@ -4068,25 +4201,41 @@
                 svg.appendChild(bondGroup);
             });
 
-            // 2. Tegn atomer
+            // 2. Tegn atomer + valensskal & ædelgas-status
             let allSatisfied = molAtoms.length > 0;
             let overBonded = false;
 
-            molAtoms.forEach(atom => {
+            molAtoms.forEach((atom, aIdx) => {
                 const prop = atomProps[atom.type];
                 const used = getUsedBonds(atom.id);
+                const shellElec = getAtomShellElectrons(atom);
                 const isSelected = atom.id === selectedAtomId;
+                const satisfied = used === prop.valence;
 
-                if (used !== prop.valence) allSatisfied = false;
+                if (!satisfied) allSatisfied = false;
                 if (used > prop.valence) overBonded = true;
 
                 const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
                 g.style.cursor = deleteMode ? 'not-allowed' : 'grab';
 
+                // Ydre valensskal-ring (viser stræben mod ædelgasreglen)
+                const shellR = prop.radius + 9;
+                if (showElectronOverlay && !deleteMode) {
+                    const valenceOrbit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    valenceOrbit.setAttribute('cx', atom.x);
+                    valenceOrbit.setAttribute('cy', atom.y);
+                    valenceOrbit.setAttribute('r', shellR);
+                    valenceOrbit.setAttribute('fill', 'none');
+                    valenceOrbit.setAttribute('stroke', used > prop.valence ? '#fca5a5' : (satisfied ? '#6ee7b7' : '#fcd34d'));
+                    valenceOrbit.setAttribute('stroke-width', '1.4');
+                    valenceOrbit.setAttribute('stroke-dasharray', satisfied ? 'none' : '3 3');
+                    g.appendChild(valenceOrbit);
+                }
+
                 const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                 ring.setAttribute('cx', atom.x);
                 ring.setAttribute('cy', atom.y);
-                ring.setAttribute('r', prop.radius + 5);
+                ring.setAttribute('r', prop.radius + 4);
                 ring.setAttribute('fill', 'none');
                 if (deleteMode) {
                     ring.setAttribute('stroke', '#ef4444');
@@ -4099,9 +4248,9 @@
                 } else if (used > prop.valence) {
                     ring.setAttribute('stroke', '#ef4444');
                     ring.setAttribute('stroke-width', '2.5');
-                } else if (used === prop.valence) {
+                } else if (satisfied) {
                     ring.setAttribute('stroke', '#10b981');
-                    ring.setAttribute('stroke-width', '2');
+                    ring.setAttribute('stroke-width', '2.2');
                 } else {
                     ring.setAttribute('stroke', 'transparent');
                 }
@@ -4126,13 +4275,80 @@
                 text.textContent = atom.type;
                 g.appendChild(text);
 
+                // Tegn ikke-delte elektroner i yderste skal (frie elektroner + lone pairs)
+                if (showElectronOverlay && !deleteMode) {
+                    const remainingOwnElec = Math.max(0, prop.ve - used);
+                    const unpairedCount = prop.isMetal ? remainingOwnElec : Math.max(0, prop.valence - used);
+                    const loneElecCount = Math.max(0, remainingOwnElec - unpairedCount);
+                    const lonePairs = Math.floor(loneElecCount / 2);
+
+                    // Find vinkler væk fra eksisterende bindinger
+                    const bondAngles = molBonds
+                        .filter(b => b.a === atom.id || b.b === atom.id)
+                        .map(b => {
+                            const otherId = b.a === atom.id ? b.b : b.a;
+                            const other = molAtoms.find(o => o.id === otherId);
+                            return other ? Math.atan2(other.y - atom.y, other.x - atom.x) : 0;
+                        });
+
+                    const freeSlots = lonePairs + unpairedCount;
+                    for (let s = 0; s < freeSlots; s++) {
+                        let baseAngle = (s / Math.max(1, freeSlots)) * Math.PI * 2 - Math.PI / 2;
+                        if (bondAngles.length > 0) {
+                            // Fordel symmetrisk væk fra gennemsnitsretningen af bindingerne
+                            const avgSin = bondAngles.reduce((acc, a) => acc + Math.sin(a), 0);
+                            const avgCos = bondAngles.reduce((acc, a) => acc + Math.cos(a), 0);
+                            const awayAngle = Math.atan2(-avgSin, -avgCos);
+                            const spread = Math.min(Math.PI * 1.35, freeSlots * 0.72);
+                            baseAngle = freeSlots === 1
+                                ? awayAngle
+                                : awayAngle + ((s / (freeSlots - 1)) - 0.5) * spread;
+                        }
+
+                        if (s < lonePairs) {
+                            // Ikke-bindende elektronpar (2 blå-turkise prikker side om side)
+                            [-0.14, 0.14].forEach(dAng => {
+                                const ang = baseAngle + dAng;
+                                const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                                dot.setAttribute('cx', atom.x + Math.cos(ang) * shellR);
+                                dot.setAttribute('cy', atom.y + Math.sin(ang) * shellR);
+                                dot.setAttribute('r', '3.3');
+                                dot.setAttribute('fill', '#0284c7');
+                                dot.setAttribute('stroke', '#ffffff');
+                                dot.setAttribute('stroke-width', '1');
+                                g.appendChild(dot);
+                            });
+                        } else {
+                            // Uparret/ledig valenselektron der søger en partner (orange, roterer let)
+                            const ang = baseAngle + Math.sin(molAnimPhase * 2 + aIdx + s) * 0.18;
+                            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                            dot.setAttribute('cx', atom.x + Math.cos(ang) * shellR);
+                            dot.setAttribute('cy', atom.y + Math.sin(ang) * shellR);
+                            dot.setAttribute('r', '3.8');
+                            dot.setAttribute('fill', '#f59e0b');
+                            dot.setAttribute('stroke', '#ffffff');
+                            dot.setAttribute('stroke-width', '1.1');
+                            dot.setAttribute('class', 'mol-free-electron');
+                            dot.dataset.cx = atom.x;
+                            dot.dataset.cy = atom.y;
+                            dot.dataset.r = shellR;
+                            dot.dataset.base = baseAngle;
+                            dot.dataset.seed = aIdx + s;
+                            g.appendChild(dot);
+                        }
+                    }
+                }
+
+                // Tæller for yderste skal (fx 8/8 e⁻ eller 2/2 e⁻)
                 const badge = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-                badge.setAttribute('x', atom.x + prop.radius - 2);
-                badge.setAttribute('y', atom.y - prop.radius + 4);
-                badge.setAttribute('font-size', '10px');
+                badge.setAttribute('x', atom.x + prop.radius + 4);
+                badge.setAttribute('y', atom.y - prop.radius - 2);
+                badge.setAttribute('font-size', '10.5px');
                 badge.setAttribute('font-weight', 'bold');
-                badge.setAttribute('fill', used > prop.valence ? '#dc2626' : (used === prop.valence ? '#059669' : '#64748b'));
-                badge.textContent = `${used}/${prop.valence}`;
+                badge.setAttribute('fill', used > prop.valence ? '#dc2626' : (satisfied ? '#059669' : '#d97706'));
+                badge.textContent = showElectronOverlay
+                    ? `${shellElec}/${prop.target}e⁻`
+                    : `${used}/${prop.valence}`;
                 g.appendChild(badge);
 
                 g.addEventListener('pointerdown', (e) => {
@@ -4240,6 +4456,42 @@
                 renderMolecule();
             }
         });
+
+        function animateMoleculeElectrons() {
+            const molView = document.getElementById('molecule-view');
+            if (molView && molView.classList.contains('active') && !is3DMode && showElectronOverlay && molAtoms.length > 0) {
+                molAnimPhase += 0.045;
+                document.querySelectorAll('.mol-shared-electron').forEach(el => {
+                    const ax = parseFloat(el.dataset.ax);
+                    const ay = parseFloat(el.dataset.ay);
+                    const ux = parseFloat(el.dataset.ux);
+                    const uy = parseFloat(el.dataset.uy);
+                    const nx = parseFloat(el.dataset.nx);
+                    const ny = parseFloat(el.dataset.ny);
+                    const off = parseFloat(el.dataset.off);
+                    const mid = parseFloat(el.dataset.mid);
+                    const amp = parseFloat(el.dataset.amp);
+                    const dir = parseFloat(el.dataset.dir);
+                    const ph = parseFloat(el.dataset.phase);
+                    const osc = Math.sin(molAnimPhase * 2.2 + ph) * amp;
+                    const distAlong = mid + dir * osc;
+                    el.setAttribute('cx', (ax + ux * distAlong + nx * off).toFixed(2));
+                    el.setAttribute('cy', (ay + uy * distAlong + ny * off).toFixed(2));
+                });
+                document.querySelectorAll('.mol-free-electron').forEach(el => {
+                    const cx = parseFloat(el.dataset.cx);
+                    const cy = parseFloat(el.dataset.cy);
+                    const r = parseFloat(el.dataset.r);
+                    const base = parseFloat(el.dataset.base);
+                    const seed = parseFloat(el.dataset.seed);
+                    const ang = base + Math.sin(molAnimPhase * 2 + seed) * 0.22;
+                    el.setAttribute('cx', (cx + Math.cos(ang) * r).toFixed(2));
+                    el.setAttribute('cy', (cy + Math.sin(ang) * r).toFixed(2));
+                });
+            }
+            requestAnimationFrame(animateMoleculeElectrons);
+        }
+        requestAnimationFrame(animateMoleculeElectrons);
 
         /* =========================================
            3D VISNING (THREE.JS)
@@ -4404,6 +4656,17 @@
                     cyl.position.copy(mid);
                     cyl.quaternion.copy(quat);
                     molGroup3D.add(cyl);
+
+                    if (showElectronOverlay) {
+                        const unitDir = dir.clone().normalize();
+                        [-0.16, 0.16].forEach(shift => {
+                            const eGeom = new THREE.SphereGeometry(0.11, 16, 16);
+                            const eMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, emissive: 0x1d4ed8, emissiveIntensity: 0.6, shininess: 100 });
+                            const eMesh = new THREE.Mesh(eGeom, eMat);
+                            eMesh.position.copy(mid).addScaledVector(unitDir, shift);
+                            molGroup3D.add(eMesh);
+                        });
+                    }
                 });
             });
         }
