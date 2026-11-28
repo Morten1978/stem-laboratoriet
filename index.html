@@ -1436,6 +1436,196 @@
         }
         .ard-serial-line-err { color: #fca5a5; font-weight: 700; }
         .ard-serial-line-sys { color: #38bdf8; }
+
+        /* =========================================
+           PROCES, ENERGI & FYSIK-LAB (ISOLERET proc-*)
+           ========================================= */
+        .proc-workshop {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .proc-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+            background: #e2e8f0;
+            padding: 6px;
+            border-radius: 11px;
+        }
+        .proc-tab {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex: 1 1 auto;
+            text-align: center;
+        }
+        .proc-tab:hover {
+            border-color: #d97706;
+            color: #b45309;
+        }
+        .proc-tab.active {
+            background: #d97706;
+            border-color: #b45309;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+        }
+        .proc-pane {
+            display: none;
+        }
+        .proc-pane.active {
+            display: block;
+        }
+        .proc-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 16px;
+            align-items: start;
+        }
+        @media (max-width: 880px) {
+            .proc-grid { grid-template-columns: 1fr; }
+        }
+        .proc-stage-card {
+            background: #0f172a;
+            border: 2px solid #1e293b;
+            border-radius: 12px;
+            padding: 12px;
+            color: #f8fafc;
+            position: relative;
+        }
+        .proc-stage-card svg,
+        .proc-stage-card canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        .proc-ctrl-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .proc-ctrl-card h4 {
+            margin: 0;
+            color: #b45309;
+            font-size: 1.04rem;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+        .proc-ctrl label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        .proc-ctrl input[type="range"] {
+            width: 100%;
+            accent-color: #d97706;
+            cursor: pointer;
+        }
+        .proc-ctrl select,
+        .proc-ctrl input[type="number"] {
+            width: 100%;
+            padding: 6px 9px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            background: #f8fafc;
+            color: #0f172a;
+            box-sizing: border-box;
+        }
+        .proc-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .proc-btn {
+            flex: 1;
+            min-width: 105px;
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .proc-btn:hover { background: #e2e8f0; }
+        .proc-btn.active {
+            background: #fef3c7;
+            border-color: #d97706;
+            color: #92400e;
+        }
+        .proc-btn.primary {
+            background: #d97706;
+            border-color: #b45309;
+            color: #ffffff;
+        }
+        .proc-btn.primary:hover { background: #b45309; }
+        .proc-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .proc-kpi {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .proc-kpi-lbl {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .proc-kpi-val {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #fbbf24;
+            margin-top: 2px;
+        }
+        .proc-info-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            color: #78350f;
+            line-height: 1.45;
+        }
+        .proc-info-box strong {
+            color: #92400e;
+        }
+        .proc-subsplit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        @media (max-width: 880px) {
+            .proc-subsplit { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1504,6 +1694,12 @@
                     <div class="category-icon">🔌</div>
                     <h3 style="color: #6d28d9; font-size: 1.25rem;">Arduino-værkstedet</h3>
                     <p>Byg kredsløb med LED, summer, knap og servo – med kodeblokke og ægte Arduino C++.</p>
+                </div>
+
+                <div class="category-card" onclick="showView('process-lab-view')" style="background: #fffbeb; border: 2px solid #fcd34d;">
+                    <div class="category-icon">⚙️</div>
+                    <h3 style="color: #b45309; font-size: 1.25rem;">Proces, Energi &amp; Fysik-lab</h3>
+                    <p>Eksoterm/endoterm, ligevægt, adiabatisk, massebalance, temperaturblanding, Reynoldstal &amp; friktion.</p>
                 </div>
             </div>
 
@@ -2361,6 +2557,434 @@
             </div>
         </div>
 
+        <!-- PROCES, ENERGI & FYSIK-LAB VISNING -->
+        <div id="process-lab-view" class="view">
+            <button class="back-btn" onclick="showView('home-view')">⬅ Tilbage til oversigt</button>
+            <div class="card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px;">
+                    <h2 style="border: none; margin: 0; padding: 0;">⚙️ Proces, Energi &amp; Fysik-lab</h2>
+                    <button class="print-btn" style="margin-top: 0; background: #b45309;" onclick="showView('nerd-view')">📚 Gå til Formelsamling &rarr;</button>
+                </div>
+                <p style="font-size: 0.94rem; color: #475569; margin-top: 0;">
+                    Udforsk praktisk procesfysik og termodynamik: Skru på parametre, kør reaktioner og se hvordan energi, varme, strømning og kræfter opfører sig i virkeligheden.
+                </p>
+
+                <div class="proc-workshop">
+                    <div class="proc-tabs" id="proc-tabs-bar">
+                        <button class="proc-tab active" data-proctab="thermo" onclick="procSwitchTab('thermo')">🔥 1. Eksoterm &amp; Endoterm</button>
+                        <button class="proc-tab" data-proctab="eq" onclick="procSwitchTab('eq')">⚖️ 2. Kemisk Ligevægt</button>
+                        <button class="proc-tab" data-proctab="adiabatic" onclick="procSwitchTab('adiabatic')">🧊 3. Adiabatisk vs. Isoterm</button>
+                        <button class="proc-tab" data-proctab="mass" onclick="procSwitchTab('mass')">🛢️ 4. Massebalance</button>
+                        <button class="proc-tab" data-proctab="heat" onclick="procSwitchTab('heat')">🌡️ 5. Temp.-blanding &amp; Varme</button>
+                        <button class="proc-tab" data-proctab="reynolds" onclick="procSwitchTab('reynolds')">🌊 6. Viskositet &amp; Reynoldstal</button>
+                        <button class="proc-tab" data-proctab="friction" onclick="procSwitchTab('friction')">🧱 7. Friktion</button>
+                    </div>
+
+                    <!-- FANE 1: EKSOTERM & ENDOTERM -->
+                    <div id="proc-pane-thermo" class="proc-pane active">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <svg id="proc-thermo-svg" viewBox="0 0 560 330"></svg>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Entalpiændring (&Delta;H)</div>
+                                        <div class="proc-kpi-val" id="proc-th-dh">-180 kJ/mol</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Aktiveringsenergi (E<sub>a</sub>)</div>
+                                        <div class="proc-kpi-val" id="proc-th-ea">110 kJ/mol</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Omgivelsernes temp.</div>
+                                        <div class="proc-kpi-val" id="proc-th-envtemp">20,0 &deg;C</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>🔥 Energidiagram &amp; Varmeudveksling</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>Vælg reaktionstype:</span></label>
+                                    <div class="proc-btn-row">
+                                        <button id="proc-btn-exo" class="proc-btn active" onclick="procSetThermoType('exo')">🔥 Eksoterm (&Delta;H &lt; 0)</button>
+                                        <button id="proc-btn-endo" class="proc-btn" onclick="procSetThermoType('endo')">❄️ Endoterm (&Delta;H &gt; 0)</button>
+                                    </div>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Hverdagseksempel:</span></label>
+                                    <select id="proc-th-example" onchange="procApplyThermoPreset()">
+                                        <option value="handwarmer">🔥 Håndvarmer / Forbrænding (Eksoterm)</option>
+                                        <option value="neutralization">🧪 Syre + Base vulkan (Eksoterm)</option>
+                                        <option value="coldpack">❄️ Koldtvands-kølepose (Endoterm)</option>
+                                        <option value="photosynthesis">🌱 Fotosyntese i planter (Endoterm)</option>
+                                    </select>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label style="justify-content: flex-start; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" id="proc-th-cat" onchange="procUpdateThermo()" style="accent-color:#d97706; width:16px; height:16px;">
+                                        <span>⚡ Tilsæt katalysator (sænker E<sub>a</sub>)</span>
+                                    </label>
+                                </div>
+
+                                <button class="proc-btn primary" onclick="procTriggerReaction()">▶ Start reaktion (overvind E<sub>a</sub>)</button>
+
+                                <div class="proc-info-box" id="proc-th-info">
+                                    <strong>Eksoterm reaktion (&Delta;H &lt; 0):</strong> Produkterne har lavere kemisk energi end reaktanterne. Overskudsenergien frigives som <strong>varme til omgivelserne</strong>, så termometeret stiger. En katalysator sænker energibjerget (<em>E<sub>a</sub></em>), så reaktionen går hurtigere, men &Delta;H forbliver uændret.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FANE 2: KEMISK LIGEVÆGT -->
+                    <div id="proc-pane-eq" class="proc-pane">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <canvas id="proc-eq-canvas" width="560" height="320"></canvas>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl" id="proc-eq-lbl-a">Reaktant A + B</div>
+                                        <div class="proc-kpi-val" id="proc-eq-val-ab">50 %</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl" id="proc-eq-lbl-c">Produkt C</div>
+                                        <div class="proc-kpi-val" id="proc-eq-val-c">50 %</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Ligevægtsstatus</div>
+                                        <div class="proc-kpi-val" id="proc-eq-status" style="font-size:0.88rem;">Dynamisk balance</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>⚖️ Le Chateliers Princip</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>System:</span></label>
+                                    <div class="proc-btn-row">
+                                        <button id="proc-eq-mode-gen" class="proc-btn active" onclick="procSetEqMode('general')">A + B &rightleftharpoons; C + varme</button>
+                                        <button id="proc-eq-mode-soda" class="proc-btn" onclick="procSetEqMode('soda')">🫧 Sodavand: CO₂(aq) &rightleftharpoons; CO₂(g)</button>
+                                    </div>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>🌡️ Temperatur:</span><span id="proc-eq-temp-lbl">25 &deg;C</span></label>
+                                    <input type="range" id="proc-eq-temp" min="5" max="85" value="25" oninput="procUpdateEqParams()">
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>🗜️ Tryk i beholderen:</span><span id="proc-eq-press-lbl">2,0 bar</span></label>
+                                    <input type="range" id="proc-eq-press" min="1" max="5" step="0.5" value="2" oninput="procUpdateEqParams()">
+                                </div>
+
+                                <div class="proc-btn-row">
+                                    <button class="proc-btn" onclick="procPulseEq('addA')">➕ Tilsæt mere A / CO₂(aq)</button>
+                                    <button class="proc-btn" onclick="procPulseEq('openCap')">🍾 Åbn kapsel (trykfald)</button>
+                                </div>
+
+                                <div class="proc-info-box" id="proc-eq-info">
+                                    <strong>Dynamisk ligevægt:</strong> Frem- og tilbagereaktionen sker samtidig med samme hastighed. Hvis du øger temperaturen i en eksoterm reaktion, skubbes ligevægten mod venstre (reaktanter) for at "forbruge" varmen.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FANE 3: ADIABATISK VS. ISOTERM -->
+                    <div id="proc-pane-adiabatic" class="proc-pane">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <canvas id="proc-adi-canvas" width="560" height="320"></canvas>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Gastemperatur (T)</div>
+                                        <div class="proc-kpi-val" id="proc-adi-temp">20 &deg;C</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Tryk (p)</div>
+                                        <div class="proc-kpi-val" id="proc-adi-press">1,0 bar</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Varmeudveksling (Q)</div>
+                                        <div class="proc-kpi-val" id="proc-adi-q">Q = 0 J</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Entropiændring (&Delta;S)</div>
+                                        <div class="proc-kpi-val" id="proc-adi-ds">0,0 J/K</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>🧊 Stempelcylinder: Q = 0 vs. T = konstant</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>Termisk betingelse:</span></label>
+                                    <div class="proc-btn-row">
+                                        <button id="proc-adi-btn-adi" class="proc-btn active" onclick="procSetAdiMode('adiabatic')">🧱 Adiabatisk (Q = 0)</button>
+                                        <button id="proc-adi-btn-iso" class="proc-btn" onclick="procSetAdiMode('isothermal')">🌡️ Isoterm (T = konst.)</button>
+                                    </div>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Mekanisk virkningsgrad (Friktion):</span></label>
+                                    <div class="proc-btn-row">
+                                        <button id="proc-adi-btn-ideal" class="proc-btn active" onclick="procSetAdiFriction(false)">✨ Isentropisk (tabsfri, dS = 0)</button>
+                                        <button id="proc-adi-btn-real" class="proc-btn" onclick="procSetAdiFriction(true)">⚙️ Reel med friktion (dS &gt; 0)</button>
+                                    </div>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Cylindervolumen (træk i stemplet):</span><span id="proc-adi-vol-lbl">100 %</span></label>
+                                    <input type="range" id="proc-adi-vol" min="30" max="140" value="100" oninput="procUpdateAdiabatic()">
+                                </div>
+
+                                <div class="proc-btn-row">
+                                    <button class="proc-btn" onclick="procAnimatePiston(35)">⬇️ Hurtig kompression</button>
+                                    <button class="proc-btn" onclick="procAnimatePiston(135)">⬆️ Hurtig ekspansion (Sky)</button>
+                                </div>
+
+                                <div class="proc-info-box" id="proc-adi-info">
+                                    <strong>Vigtig forskel:</strong> <em>Adiabatisk</em> betyder, at der <strong>ingen varmeudveksling er med omgivelserne (Q = 0)</strong> – ikke at processen er uden mekanisk tab! Ved en <em>reel</em> adiabatisk proces omdanner indre friktion ekstra arbejde til varme, så entropien stiger (<em>dS &gt; 0</em>). Kun en reversibel, adiabatisk proces er <em>isentropisk</em> (<em>dS = 0</em>).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FANE 4: MASSEBALANCE -->
+                    <div id="proc-pane-mass" class="proc-pane">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <svg id="proc-mass-svg" viewBox="0 0 560 330"></svg>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Samlet Indløb</div>
+                                        <div class="proc-kpi-val" id="proc-mb-in">1000 kg/h</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Udløbskonc. (c<sub>ud</sub>)</div>
+                                        <div class="proc-kpi-val" id="proc-mb-conc">6,0 %</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Akkumulering (dm/dt)</div>
+                                        <div class="proc-kpi-val" id="proc-mb-acc">0 kg/h</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>🛢️ Kontinuitet &amp; Blandingsbalance</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>Strøm 1 (Koncentrat) flow:</span><span id="proc-mb-m1-lbl">400 kg/h</span></label>
+                                    <input type="range" id="proc-mb-m1" min="0" max="1000" step="25" value="400" oninput="procUpdateMassBalance()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Strøm 1 koncentration (c₁):</span><span id="proc-mb-c1-lbl">15 %</span></label>
+                                    <input type="range" id="proc-mb-c1" min="0" max="50" step="1" value="15" oninput="procUpdateMassBalance()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Strøm 2 (Fortynding) flow:</span><span id="proc-mb-m2-lbl">600 kg/h</span></label>
+                                    <input type="range" id="proc-mb-m2" min="0" max="1000" step="25" value="600" oninput="procUpdateMassBalance()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Udløbspumpe (ṁ<sub>ud</sub>):</span><span id="proc-mb-mout-lbl">1000 kg/h</span></label>
+                                    <input type="range" id="proc-mb-mout" min="0" max="2000" step="25" value="1000" oninput="procUpdateMassBalance()">
+                                </div>
+
+                                <div class="proc-info-box" id="proc-mb-info">
+                                    <strong>Massebalance:</strong> <code>ṁ₁ + ṁ₂ &minus; ṁ_ud = dm/dt</code>. Når indløb = udløb, er tanken i <strong>stationær drift</strong> (konstant niveau). Komponentbalancen giver blandingens koncentration: <code>c_ud = (ṁ₁·c₁ + ṁ₂·c₂) / (ṁ₁ + ṁ₂)</code>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FANE 5: TEMPERATURBLANDING & VARMEOVERFØRSEL -->
+                    <div id="proc-pane-heat" class="proc-pane">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <svg id="proc-mix-svg" viewBox="0 0 560 300"></svg>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Handling</div>
+                                        <div class="proc-kpi-val" id="proc-mix-action" style="font-size:0.9rem;">Opvarmning (+)</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Krævet mængde (m₂)</div>
+                                        <div class="proc-kpi-val" id="proc-mix-m2">4,00 kg</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Slutmasse i alt</div>
+                                        <div class="proc-kpi-val" id="proc-mix-mtot">14,00 kg</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Overført varme (Q)</div>
+                                        <div class="proc-kpi-val" id="proc-mix-q">837 kJ</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>🌡️ Del A: Væske-i-væske Temperaturblanding</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>Væsketype (specifik varmekapacitet c):</span></label>
+                                    <select id="proc-mix-fluid" onchange="procUpdateTempMix()">
+                                        <option value="4.186">💧 Vand (c = 4,186 kJ/(kg·K))</option>
+                                        <option value="3.93">🥛 Sødmælk (c = 3,93 kJ/(kg·K))</option>
+                                        <option value="2.00">🌻 Madolie (c = 2,00 kJ/(kg·K))</option>
+                                    </select>
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Startmasse i tanken (m₁):</span><span id="proc-mix-m1-lbl">10,0 kg</span></label>
+                                    <input type="range" id="proc-mix-m1" min="1" max="50" step="0.5" value="10" oninput="procUpdateTempMix()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Starttemperatur (T₁):</span><span id="proc-mix-t1-lbl">20 &deg;C</span></label>
+                                    <input type="range" id="proc-mix-t1" min="5" max="90" step="1" value="20" oninput="procUpdateTempMix()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Ønsket måltemperatur (T<sub>mål</sub>):</span><span id="proc-mix-ttarget-lbl">40 &deg;C</span></label>
+                                    <input type="range" id="proc-mix-ttarget" min="5" max="90" step="1" value="40" oninput="procUpdateTempMix()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Tilsætningsvæskens temperatur (T₂):</span><span id="proc-mix-t2-lbl">90 &deg;C</span></label>
+                                    <input type="range" id="proc-mix-t2" min="2" max="98" step="1" value="90" oninput="procUpdateTempMix()">
+                                </div>
+
+                                <div class="proc-info-box" id="proc-mix-info">
+                                    <strong>Formel:</strong> <code>m₂ = m₁ · (T_mål &minus; T₁) / (T₂ &minus; T_mål)</code>. For at <strong>hæve</strong> temperaturen skal T₂ være varmere end T<sub>mål</sub>; for at <strong>sænke</strong> temperaturen skal T₂ være koldere end T<sub>mål</sub>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DEL B: DE 3 VARMEOVERFØRSELSTYPER -->
+                        <div class="proc-subsplit">
+                            <div class="proc-stage-card">
+                                <canvas id="proc-ht-canvas" width="520" height="250"></canvas>
+                            </div>
+                            <div class="proc-ctrl-card">
+                                <h4>♨️ Del B: De 3 Varmeoverførselstyper</h4>
+                                <div class="proc-btn-row">
+                                    <button id="proc-ht-btn-cond" class="proc-btn active" onclick="procSetHeatTransferMode('conduction')">1. Ledning (Konduktion)</button>
+                                    <button id="proc-ht-btn-conv" class="proc-btn" onclick="procSetHeatTransferMode('convection')">2. Strømning (Konvektion)</button>
+                                    <button id="proc-ht-btn-rad" class="proc-btn" onclick="procSetHeatTransferMode('radiation')">3. Stråling (Radiation)</button>
+                                </div>
+                                <div class="proc-info-box" id="proc-ht-info">
+                                    <strong>1. Varmeledning (Konduktion):</strong> Varmeenergi forplanter sig fra molekyle til molekyle gennem et fast stof (fx en rustfri stålvæg i en varmeveksler eller en grydebund), uden at selve stoffet flytter sig. Metaller leder varme langt hurtigere end plast og luft.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FANE 6: VISKOSITET & REYNOLDSTAL -->
+                    <div id="proc-pane-reynolds" class="proc-pane">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <canvas id="proc-re-canvas" width="560" height="310"></canvas>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Reynoldstal (Re)</div>
+                                        <div class="proc-kpi-val" id="proc-re-val">35.000</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Strømningsregime</div>
+                                        <div class="proc-kpi-val" id="proc-re-regime" style="font-size:0.88rem;">Turbulent</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Volumenflow (Q)</div>
+                                        <div class="proc-kpi-val" id="proc-re-flow">7,1 m³/h</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>🌊 Rørstrømning: Re = (&rho; &middot; v &middot; D) / &mu;</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>Væske &amp; Viskositet (&mu;):</span></label>
+                                    <select id="proc-re-fluid" onchange="procUpdateReynolds()">
+                                        <option value="water">💧 Vand 20 &deg;C (&mu; = 0,0010 Pa·s, &rho; = 998 kg/m³)</option>
+                                        <option value="milk">🥛 Mælk 5 &deg;C (&mu; = 0,0021 Pa·s, &rho; = 1030 kg/m³)</option>
+                                        <option value="oil">🌻 Madolie (&mu; = 0,065 Pa·s, &rho; = 920 kg/m³)</option>
+                                        <option value="syrup">🍯 Sirup (&mu; = 0,50 Pa·s, &rho; = 1350 kg/m³)</option>
+                                    </select>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Strømningshastighed (v):</span><span id="proc-re-v-lbl">1,0 m/s</span></label>
+                                    <input type="range" id="proc-re-v" min="0.05" max="4.0" step="0.05" value="1.0" oninput="procUpdateReynolds()">
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Indre rørdiameter (D):</span><span id="proc-re-d-lbl">35 mm</span></label>
+                                    <input type="range" id="proc-re-d" min="10" max="100" step="1" value="35" oninput="procUpdateReynolds()">
+                                </div>
+
+                                <div class="proc-info-box" id="proc-re-info">
+                                    <strong>Laminær vs. Turbulent:</strong> Ved <strong>Re &lt; 2300</strong> glider væsken i glatte, parallelle lag (laminær). Over <strong>Re &gt; 4000</strong> opstår hvirvler (turbulent). I fødevare- og procesanlæg kræver man turbulent strømning (ofte v &gt; 1,5 m/s) under CIP-rengøring for at skrubbe rørvæggen ren.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FANE 7: FRIKTION (TRÆK OVER FLADE) -->
+                    <div id="proc-pane-friction" class="proc-pane">
+                        <div class="proc-grid">
+                            <div class="proc-stage-card">
+                                <canvas id="proc-fr-canvas" width="560" height="310"></canvas>
+                                <div class="proc-kpi-grid">
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Hvilefriktion (F<sub>f,max</sub>)</div>
+                                        <div class="proc-kpi-val" id="proc-fr-fmax">24,5 N</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Aktuel friktion (F<sub>f</sub>)</div>
+                                        <div class="proc-kpi-val" id="proc-fr-fcur">15,0 N</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Hastighed / Tilstand</div>
+                                        <div class="proc-kpi-val" id="proc-fr-state" style="font-size:0.88rem;">Står stille</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Friktionsvarme</div>
+                                        <div class="proc-kpi-val" id="proc-fr-heat">0 J</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="proc-ctrl-card">
+                                <h4>🧱 Træk et objekt hen over en flade</h4>
+                                <div class="proc-ctrl">
+                                    <label><span>Underlag / Overfladepar:</span></label>
+                                    <select id="proc-fr-surface" onchange="procUpdateFrictionParams()">
+                                        <option value="ice">🧊 Stål på våd is (&mu;ₛ = 0,05 | &mu;ₖ = 0,03)</option>
+                                        <option value="steel">🔩 Stål på olieret stål (&mu;ₛ = 0,15 | &mu;ₖ = 0,10)</option>
+                                        <option value="wood" selected>🪵 Træklods på træbord (&mu;ₛ = 0,50 | &mu;ₖ = 0,35)</option>
+                                        <option value="sandpaper">🏜️ Træklods på sandpapir (&mu;ₛ = 0,85 | &mu;ₖ = 0,70)</option>
+                                    </select>
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Objektets masse (m):</span><span id="proc-fr-m-lbl">5,0 kg</span></label>
+                                    <input type="range" id="proc-fr-m" min="1" max="20" step="0.5" value="5" oninput="procUpdateFrictionParams()">
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Trækkraft (F<sub>træk</sub>):</span><span id="proc-fr-pull-lbl">15 N</span></label>
+                                    <input type="range" id="proc-fr-pull" min="0" max="150" step="1" value="15" oninput="procUpdateFrictionParams()">
+                                </div>
+
+                                <div class="proc-btn-row">
+                                    <button class="proc-btn" onclick="procResetFriction()">🔄 Nulstil position &amp; varme</button>
+                                </div>
+
+                                <div class="proc-info-box" id="proc-fr-info">
+                                    <strong>Hvilefriktion vs. Glidefriktion:</strong> For at sætte loddet i gang skal trækkraften overvinde den maksimale hvilefriktion <code>F_f,max = &mu;_s · F_N</code> (hvor <code>F_N = m · g</code>). Så snart objektet glider, falder modstanden til glidefriktion <code>F_f = &mu;_k · F_N</code>, og gnidningsarbejdet bliver til <strong>varme</strong> i kontaktfladen.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- TECHNOLOGY VISNING (FYSISKE ØVELSER) -->
         <div id="technology-view" class="view">
             <button class="back-btn" onclick="showView('home-view')">⬅ Tilbage til oversigt</button>
@@ -2652,6 +3276,7 @@
             'molecule-view': { slug: 'molekylebygger', title: 'Molekylebygger (2D & 3D) – STEM Laboratoriet' },
             'microbio-lab-view': { slug: 'mikrobiologi-lab', title: 'Mikrobiologi-lab – STEM Laboratoriet' },
             'arduino-lab-view': { slug: 'arduino-vaerksted', title: 'Arduino-værkstedet – STEM Laboratoriet' },
+            'process-lab-view': { slug: 'proces-energi-lab', title: 'Proces, Energi & Fysik-lab – STEM Laboratoriet' },
             'microbio-exp-view': { slug: 'mikrobiologi-forsoeg', title: 'Mikrobiologi & Hygiejne Forsøg – STEM Laboratoriet' },
             'science-view': { slug: 'science', title: 'Science Forsøg – STEM Laboratoriet' },
             'technology-view': { slug: 'teknologi', title: 'Technology – STEM Laboratoriet' },
@@ -4832,1348 +5457,6 @@
             printWindow.document.close();
         }
 
-        /* =========================================================
-           ARDUINO-VÆRKSTEDET (INTERAKTIV SIMULATOR & C++-FORTOLKER)
-           ========================================================= */
-        const ARD_PINS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
-        const ARD_SLOT_COUNT = 6;
-
-        const ARD_COMPONENT_META = {
-            'led-red':    { name: 'Rød LED',     wireColor: '#ef4444', defaultPin: 13 },
-            'led-yellow': { name: 'Gul LED',     wireColor: '#eab308', defaultPin: 12 },
-            'led-green':  { name: 'Grøn LED',    wireColor: '#22c55e', defaultPin: 11 },
-            'led-blue':   { name: 'Blå LED',     wireColor: '#3b82f6', defaultPin: 10 },
-            'buzzer':     { name: 'Summer',      wireColor: '#f97316', defaultPin: 8  },
-            'button':     { name: 'Trykknap',    wireColor: '#8b5cf6', defaultPin: 2  },
-            'servo':      { name: 'Servo-motor', wireColor: '#0d9488', defaultPin: 9  }
-        };
-
-        let ardInitialized = false;
-        let ardSlots = Array(ARD_SLOT_COUNT).fill(null);
-        const ardPinState = {};
-        const ardToneState = {};
-        const ardServoAngle = {};
-        ARD_PINS.forEach(p => {
-            ardPinState[p] = 0;
-            ardToneState[p] = 0;
-            ardServoAngle[p] = 0;
-        });
-
-        let ardBlocks = [];
-        let ardNextBlockId = 1;
-        let ardActiveTab = 'blocks';
-        let ardCppManuallyEdited = false;
-
-        let ardIsRunning = false;
-        let ardRunToken = 0;
-        let ardSoundEnabled = true;
-
-        let ardAudioCtx = null;
-        const ardActiveOscillators = {};
-
-        function ardEnsureAudioCtx() {
-            if (!ardAudioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) {
-                    ardAudioCtx = new AudioContextClass();
-                }
-            }
-            if (ardAudioCtx && ardAudioCtx.state === 'suspended') {
-                ardAudioCtx.resume().catch(() => {});
-            }
-        }
-
-        function ardPlayToneAudio(pin, freq) {
-            ardToneState[pin] = freq;
-            ardUpdateBoardVisuals();
-            if (!ardSoundEnabled || freq <= 0) {
-                ardStopToneAudio(pin, false);
-                return;
-            }
-            ardEnsureAudioCtx();
-            if (!ardAudioCtx) return;
-
-            if (ardActiveOscillators[pin]) {
-                try {
-                    ardActiveOscillators[pin].osc.frequency.setTargetAtTime(freq, ardAudioCtx.currentTime, 0.015);
-                    return;
-                } catch (e) {}
-            }
-
-            try {
-                const osc = ardAudioCtx.createOscillator();
-                const gain = ardAudioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(Math.max(40, Math.min(4000, freq)), ardAudioCtx.currentTime);
-                gain.gain.setValueAtTime(0.0001, ardAudioCtx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.07, ardAudioCtx.currentTime + 0.02);
-                osc.connect(gain);
-                gain.connect(ardAudioCtx.destination);
-                osc.start();
-                ardActiveOscillators[pin] = { osc, gain };
-            } catch (e) {}
-        }
-
-        function ardStopToneAudio(pin, clearState = true) {
-            if (clearState) {
-                ardToneState[pin] = 0;
-                ardUpdateBoardVisuals();
-            }
-            const node = ardActiveOscillators[pin];
-            if (node && ardAudioCtx) {
-                try {
-                    const now = ardAudioCtx.currentTime;
-                    node.gain.cancelScheduledValues(now);
-                    node.gain.setValueAtTime(node.gain.value, now);
-                    node.gain.linearRampToValueAtTime(0.0001, now + 0.025);
-                    node.osc.stop(now + 0.03);
-                } catch (e) {}
-            }
-            delete ardActiveOscillators[pin];
-        }
-
-        function ardStopAllAudio() {
-            ARD_PINS.forEach(p => ardStopToneAudio(p, true));
-        }
-
-        function ardToggleSound() {
-            ardSoundEnabled = !ardSoundEnabled;
-            const btn = document.getElementById('ard-btn-sound');
-            if (ardSoundEnabled) {
-                btn.textContent = '🔊 Lyd: Til';
-                btn.classList.remove('muted');
-                ardEnsureAudioCtx();
-                ARD_PINS.forEach(p => {
-                    if (ardToneState[p] > 0) ardPlayToneAudio(p, ardToneState[p]);
-                });
-            } else {
-                btn.textContent = '🔇 Lyd: Fra';
-                btn.classList.add('muted');
-                ARD_PINS.forEach(p => ardStopToneAudio(p, false));
-            }
-        }
-
-        function ardGetFreePin(preferred) {
-            const used = new Set(ardSlots.filter(Boolean).map(s => s.pin));
-            if (preferred && !used.has(preferred)) return preferred;
-            for (const p of [13, 12, 11, 10, 9, 8, 2, 3, 4, 5, 6, 7]) {
-                if (!used.has(p)) return p;
-            }
-            return 13;
-        }
-
-        function ardQuickAddComponent(type) {
-            const emptyIdx = ardSlots.findIndex(s => s === null);
-            if (emptyIdx === -1) {
-                ardAppendSerial('Bordet er fuldt (maks 6 komponenter). Slet én først med ×.', 'err');
-                return;
-            }
-            ardPlaceComponentInSlot(emptyIdx, type);
-        }
-
-        function ardPlaceComponentInSlot(slotIdx, type, forcedPin = null) {
-            const meta = ARD_COMPONENT_META[type];
-            if (!meta) return;
-            const pin = forcedPin !== null ? forcedPin : ardGetFreePin(meta.defaultPin);
-            ardSlots[slotIdx] = { type, pin, pressed: false, latched: false };
-            ardRenderSlots();
-            ardSyncCppIfAuto();
-        }
-
-        function ardRemoveSlot(slotIdx) {
-            const comp = ardSlots[slotIdx];
-            if (comp) {
-                ardStopToneAudio(comp.pin, true);
-                ardPinState[comp.pin] = 0;
-            }
-            ardSlots[slotIdx] = null;
-            ardRenderSlots();
-            ardSyncCppIfAuto();
-        }
-
-        function ardChangeSlotPin(slotIdx, newPin) {
-            const comp = ardSlots[slotIdx];
-            if (!comp) return;
-            ardStopToneAudio(comp.pin, true);
-            comp.pin = parseInt(newPin, 10);
-            ardRenderSlots();
-            ardSyncCppIfAuto();
-        }
-
-        function ardSetButtonPressed(slotIdx, isPressed) {
-            const comp = ardSlots[slotIdx];
-            if (!comp || comp.type !== 'button') return;
-            comp.pressed = isPressed;
-            ardUpdateBoardVisuals();
-        }
-
-        function ardToggleButtonLatch(slotIdx) {
-            const comp = ardSlots[slotIdx];
-            if (!comp || comp.type !== 'button') return;
-            comp.latched = !comp.latched;
-            comp.pressed = comp.latched;
-            ardRenderSlots();
-        }
-
-        function ardIsButtonPinActive(pin) {
-            return ardSlots.some(s => s && s.type === 'button' && s.pin === pin && (s.pressed || s.latched));
-        }
-
-        function ardRenderSlots() {
-            const grid = document.getElementById('ard-slots-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-
-            ardSlots.forEach((comp, idx) => {
-                const slotEl = document.createElement('div');
-                slotEl.className = 'ard-comp-slot' + (comp ? ' filled' : '');
-                slotEl.dataset.ardslot = idx;
-
-                slotEl.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    slotEl.classList.add('drag-over');
-                });
-                slotEl.addEventListener('dragleave', () => slotEl.classList.remove('drag-over'));
-                slotEl.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    slotEl.classList.remove('drag-over');
-                    const compType = e.dataTransfer.getData('text/ard-comp-type');
-                    if (compType && ARD_COMPONENT_META[compType]) {
-                        ardPlaceComponentInSlot(idx, compType);
-                    }
-                });
-
-                const connector = document.createElement('div');
-                connector.className = 'ard-slot-connector';
-                connector.id = `ard-slot-conn-${idx}`;
-                if (comp) {
-                    connector.style.background = ARD_COMPONENT_META[comp.type].wireColor;
-                }
-                slotEl.appendChild(connector);
-
-                if (!comp) {
-                    const empty = document.createElement('div');
-                    empty.className = 'ard-slot-empty-msg';
-                    empty.innerHTML = `Plads ${idx + 1}<br><span style="font-weight:500;">Træk komponent hertil</span>`;
-                    slotEl.appendChild(empty);
-                } else {
-                    const meta = ARD_COMPONENT_META[comp.type];
-                    const pinOptions = ARD_PINS.map(p =>
-                        `<option value="${p}" ${comp.pin === p ? 'selected' : ''}>Pin D${p}</option>`
-                    ).join('');
-
-                    const header = document.createElement('div');
-                    header.className = 'ard-slot-header';
-                    header.innerHTML = `
-                        <select class="ard-slot-pin-select" onchange="ardChangeSlotPin(${idx}, this.value)">${pinOptions}</select>
-                        <button class="ard-slot-remove" title="Fjern komponent" onclick="ardRemoveSlot(${idx})">&times;</button>
-                    `;
-                    slotEl.appendChild(header);
-
-                    const visual = document.createElement('div');
-                    visual.className = 'ard-slot-visual';
-
-                    if (comp.type.startsWith('led-')) {
-                        visual.innerHTML = `<div class="ard-led-bulb ard-${comp.type}" id="ard-led-el-${idx}"></div>`;
-                    } else if (comp.type === 'buzzer') {
-                        visual.innerHTML = `<div class="ard-buzzer-body" id="ard-buzz-el-${idx}"><div class="ard-buzzer-hole"></div></div>`;
-                    } else if (comp.type === 'button') {
-                        const pressedNow = comp.pressed || comp.latched;
-                        visual.innerHTML = `
-                            <div class="ard-pushbtn-wrap">
-                                <div class="ard-pushbtn-cap ${pressedNow ? 'pressed' : ''}" id="ard-btn-cap-${idx}" title="Hold nede for at trykke">
-                                    <div class="ard-pushbtn-inner"></div>
-                                </div>
-                                <button class="ard-btn-latch-toggle ${comp.latched ? 'latched' : ''}" onclick="ardToggleButtonLatch(${idx})" title="Lås knappen nede">
-                                    ${comp.latched ? '🔒 Låst' : '🔓 Hold'}
-                                </button>
-                            </div>
-                        `;
-                    } else if (comp.type === 'servo') {
-                        visual.innerHTML = `
-                            <svg class="ard-servo-svg" viewBox="0 0 82 58">
-                                <rect x="13" y="22" width="56" height="30" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-                                <rect x="6" y="30" width="70" height="7" rx="2" fill="#334155"/>
-                                <circle cx="41" cy="36" r="9" fill="#0d9488" stroke="#99f6e4" stroke-width="1.5"/>
-                                <g class="ard-servo-arm-group" id="ard-servo-arm-${idx}" style="transform: rotate(-90deg);">
-                                    <rect x="37" y="4" width="8" height="34" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-                                    <circle cx="41" cy="10" r="2" fill="#0d9488"/>
-                                    <circle cx="41" cy="36" r="3.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-                                </g>
-                            </svg>
-                        `;
-                    }
-                    slotEl.appendChild(visual);
-
-                    const footer = document.createElement('div');
-                    footer.className = 'ard-slot-footer';
-                    footer.innerHTML = `
-                        <span>${meta.name}</span>
-                        <span class="ard-slot-state-badge" id="ard-slot-badge-${idx}">LOW</span>
-                    `;
-                    slotEl.appendChild(footer);
-
-                    if (comp.type === 'button') {
-                        setTimeout(() => {
-                            const cap = document.getElementById(`ard-btn-cap-${idx}`);
-                            if (!cap) return;
-                            cap.addEventListener('pointerdown', (e) => {
-                                e.preventDefault();
-                                ardSetButtonPressed(idx, true);
-                            });
-                            const release = () => {
-                                if (!ardSlots[idx]?.latched) ardSetButtonPressed(idx, false);
-                            };
-                            cap.addEventListener('pointerup', release);
-                            cap.addEventListener('pointerleave', release);
-                            cap.addEventListener('pointercancel', release);
-                        }, 0);
-                    }
-                }
-
-                grid.appendChild(slotEl);
-            });
-
-            ardUpdateBoardVisuals();
-            requestAnimationFrame(ardDrawWires);
-        }
-
-        function ardUpdateBoardVisuals() {
-            document.querySelectorAll('.ard-pin-dot').forEach(dot => {
-                const p = parseInt(dot.dataset.ardpin, 10);
-                const active = ardPinState[p] === 1 || ardToneState[p] > 0 || ardIsButtonPinActive(p);
-                dot.classList.toggle('ard-pin-high', active);
-            });
-
-            const unoL = document.getElementById('ard-uno-l-led');
-            if (unoL) {
-                unoL.setAttribute('fill', ardPinState[13] ? '#facc15' : '#92400e');
-            }
-
-            ardSlots.forEach((comp, idx) => {
-                if (!comp) return;
-                const badge = document.getElementById(`ard-slot-badge-${idx}`);
-                if (!badge) return;
-
-                if (comp.type.startsWith('led-')) {
-                    const isOn = ardPinState[comp.pin] === 1;
-                    const bulb = document.getElementById(`ard-led-el-${idx}`);
-                    if (bulb) bulb.classList.toggle('lit', isOn);
-                    badge.textContent = isOn ? 'HIGH' : 'LOW';
-                    badge.classList.toggle('on', isOn);
-                } else if (comp.type === 'buzzer') {
-                    const hz = ardToneState[comp.pin] || (ardPinState[comp.pin] ? 440 : 0);
-                    const buzz = document.getElementById(`ard-buzz-el-${idx}`);
-                    if (buzz) buzz.classList.toggle('buzzing', hz > 0);
-                    badge.textContent = hz > 0 ? `${Math.round(hz)} Hz` : 'Stille';
-                    badge.classList.toggle('on', hz > 0);
-                } else if (comp.type === 'button') {
-                    const down = comp.pressed || comp.latched;
-                    const cap = document.getElementById(`ard-btn-cap-${idx}`);
-                    if (cap) cap.classList.toggle('pressed', down);
-                    badge.textContent = down ? 'HIGH' : 'LOW';
-                    badge.classList.toggle('on', down);
-                } else if (comp.type === 'servo') {
-                    const ang = Math.max(0, Math.min(180, ardServoAngle[comp.pin] || 0));
-                    const arm = document.getElementById(`ard-servo-arm-${idx}`);
-                    if (arm) arm.style.transform = `rotate(${ang - 90}deg)`;
-                    badge.textContent = `${Math.round(ang)}°`;
-                    badge.classList.toggle('on', ang > 0);
-                }
-            });
-        }
-
-        function ardDrawWires() {
-            const stage = document.getElementById('ard-board-stage');
-            const svg = document.getElementById('ard-wire-layer');
-            if (!stage || !svg) return;
-
-            const stageRect = stage.getBoundingClientRect();
-            if (stageRect.width === 0 || stageRect.height === 0) return;
-
-            svg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
-            svg.innerHTML = '';
-
-            ardSlots.forEach((comp, idx) => {
-                if (!comp) return;
-                const pinDot = document.querySelector(`.ard-pin-dot[data-ardpin="${comp.pin}"]`);
-                const connEl = document.getElementById(`ard-slot-conn-${idx}`);
-                if (!pinDot || !connEl) return;
-
-                const pRect = pinDot.getBoundingClientRect();
-                const cRect = connEl.getBoundingClientRect();
-
-                const x1 = pRect.left + pRect.width / 2 - stageRect.left;
-                const y1 = pRect.top + pRect.height / 2 - stageRect.top;
-                const x2 = cRect.left + cRect.width / 2 - stageRect.left;
-                const y2 = cRect.top + cRect.height / 2 - stageRect.top;
-
-                const dx = Math.max(32, Math.abs(x2 - x1) * 0.45);
-                const color = ARD_COMPONENT_META[comp.type].wireColor;
-
-                const shadow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                shadow.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
-                shadow.setAttribute('fill', 'none');
-                shadow.setAttribute('stroke', 'rgba(15, 23, 42, 0.16)');
-                shadow.setAttribute('stroke-width', '5');
-                shadow.setAttribute('stroke-linecap', 'round');
-                svg.appendChild(shadow);
-
-                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
-                path.setAttribute('fill', 'none');
-                path.setAttribute('stroke', color);
-                path.setAttribute('stroke-width', '3.2');
-                path.setAttribute('stroke-linecap', 'round');
-                svg.appendChild(path);
-            });
-        }
-
-        function ardCreateDefaultBlock(type) {
-            const id = ardNextBlockId++;
-            if (type === 'digitalWrite') return { id, type, pin: 13, value: 'HIGH' };
-            if (type === 'delay')        return { id, type, ms: 500 };
-            if (type === 'tone')         return { id, type, pin: 8, freq: 523 };
-            if (type === 'noTone')       return { id, type, pin: 8 };
-            if (type === 'servo')        return { id, type, pin: 9, angle: 90 };
-            if (type === 'serial')       return { id, type, text: 'Hej Arduino!' };
-            if (type === 'ifButton') {
-                return {
-                    id, type,
-                    btnPin: 2,
-                    action: 'digitalWrite',
-                    targetPin: 13,
-                    thenVal: 'HIGH',
-                    elseVal: 'LOW'
-                };
-            }
-            return { id, type: 'delay', ms: 500 };
-        }
-
-        function ardAddBlock(type, atIndex = null) {
-            const blk = ardCreateDefaultBlock(type);
-            if (atIndex === null || atIndex >= ardBlocks.length) {
-                ardBlocks.push(blk);
-            } else {
-                ardBlocks.splice(atIndex, 0, blk);
-            }
-            ardCppManuallyEdited = false;
-            ardRenderBlocks();
-            ardSyncCppIfAuto();
-        }
-
-        function ardClearBlocks() {
-            ardBlocks = [];
-            ardCppManuallyEdited = false;
-            ardRenderBlocks();
-            ardSyncCppIfAuto();
-        }
-
-        function ardMoveBlock(idx, dir) {
-            const target = idx + dir;
-            if (target < 0 || target >= ardBlocks.length) return;
-            const [item] = ardBlocks.splice(idx, 1);
-            ardBlocks.splice(target, 0, item);
-            ardCppManuallyEdited = false;
-            ardRenderBlocks();
-            ardSyncCppIfAuto();
-        }
-
-        function ardDeleteBlock(idx) {
-            ardBlocks.splice(idx, 1);
-            ardCppManuallyEdited = false;
-            ardRenderBlocks();
-            ardSyncCppIfAuto();
-        }
-
-        function ardUpdateBlockField(idx, field, val) {
-            const b = ardBlocks[idx];
-            if (!b) return;
-            if (['pin', 'ms', 'freq', 'angle', 'btnPin', 'targetPin'].includes(field)) {
-                b[field] = parseInt(val, 10) || 0;
-            } else {
-                b[field] = val;
-            }
-            if (b.type === 'ifButton' && field === 'action') {
-                if (val === 'digitalWrite') {
-                    b.targetPin = 13; b.thenVal = 'HIGH'; b.elseVal = 'LOW';
-                } else if (val === 'tone') {
-                    b.targetPin = 8; b.thenVal = '660'; b.elseVal = '0';
-                } else if (val === 'servo') {
-                    b.targetPin = 9; b.thenVal = '90'; b.elseVal = '0';
-                }
-                ardRenderBlocks();
-            }
-            ardCppManuallyEdited = false;
-            ardSyncCppIfAuto();
-        }
-
-        function ardPinSelectHtml(selectedPin, idx, field) {
-            return `<select onchange="ardUpdateBlockField(${idx}, '${field}', this.value)">` +
-                ARD_PINS.map(p => `<option value="${p}" ${selectedPin === p ? 'selected' : ''}>D${p}</option>`).join('') +
-                `</select>`;
-        }
-
-        function ardRenderBlocks() {
-            const list = document.getElementById('ard-block-list');
-            if (!list) return;
-            list.innerHTML = '';
-
-            if (ardBlocks.length === 0) {
-                list.innerHTML = `<div style="margin:auto; text-align:center; color:#94a3b8; font-size:0.84rem; padding:22px;">
-                    Klik eller træk kodeblokke fra paletten ovenfor ind i <strong>loop()</strong>.
-                </div>`;
-                return;
-            }
-
-            ardBlocks.forEach((b, idx) => {
-                const el = document.createElement('div');
-                let cls = 'ard-chip-io';
-                if (b.type === 'delay') cls = 'ard-chip-wait';
-                else if (b.type === 'tone' || b.type === 'noTone') cls = 'ard-chip-sound';
-                else if (b.type === 'servo') cls = 'ard-chip-servo';
-                else if (b.type === 'serial') cls = 'ard-chip-serial';
-                else if (b.type === 'ifButton') cls = 'ard-chip-logic';
-
-                el.className = `ard-code-block ${cls}`;
-                el.id = `ard-blk-el-${b.id}`;
-                el.draggable = true;
-
-                el.addEventListener('dragstart', (e) => {
-                    e.dataTransfer.setData('text/ard-block-idx', String(idx));
-                });
-                el.addEventListener('dragover', (e) => e.preventDefault());
-                el.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const fromIdxStr = e.dataTransfer.getData('text/ard-block-idx');
-                    const newType = e.dataTransfer.getData('text/ard-new-block');
-                    if (newType) {
-                        ardAddBlock(newType, idx);
-                    } else if (fromIdxStr !== '') {
-                        const fromIdx = parseInt(fromIdxStr, 10);
-                        if (!isNaN(fromIdx) && fromIdx !== idx) {
-                            const [moved] = ardBlocks.splice(fromIdx, 1);
-                            ardBlocks.splice(idx, 0, moved);
-                            ardCppManuallyEdited = false;
-                            ardRenderBlocks();
-                            ardSyncCppIfAuto();
-                        }
-                    }
-                });
-
-                let inner = '';
-                if (b.type === 'digitalWrite') {
-                    inner = `
-                        <span>💡 Sæt pin</span>
-                        ${ardPinSelectHtml(b.pin, idx, 'pin')}
-                        <span>&rarr;</span>
-                        <select onchange="ardUpdateBlockField(${idx}, 'value', this.value)">
-                            <option value="HIGH" ${b.value === 'HIGH' ? 'selected' : ''}>HIGH (Tænd)</option>
-                            <option value="LOW" ${b.value === 'LOW' ? 'selected' : ''}>LOW (Sluk)</option>
-                        </select>
-                    `;
-                } else if (b.type === 'delay') {
-                    inner = `
-                        <span>⏱️ Vent</span>
-                        <input type="number" min="10" max="10000" step="50" value="${b.ms}" oninput="ardUpdateBlockField(${idx}, 'ms', this.value)">
-                        <span>ms</span>
-                    `;
-                } else if (b.type === 'tone') {
-                    inner = `
-                        <span>🔊 Spil tone på</span>
-                        ${ardPinSelectHtml(b.pin, idx, 'pin')}
-                        <span>med</span>
-                        <input type="number" min="50" max="3000" step="20" value="${b.freq}" oninput="ardUpdateBlockField(${idx}, 'freq', this.value)">
-                        <span>Hz</span>
-                    `;
-                } else if (b.type === 'noTone') {
-                    inner = `
-                        <span>🔇 Stop lyd på</span>
-                        ${ardPinSelectHtml(b.pin, idx, 'pin')}
-                    `;
-                } else if (b.type === 'servo') {
-                    inner = `
-                        <span>⚙️ Drej servo på</span>
-                        ${ardPinSelectHtml(b.pin, idx, 'pin')}
-                        <span>til</span>
-                        <input type="number" min="0" max="180" step="5" value="${b.angle}" oninput="ardUpdateBlockField(${idx}, 'angle', this.value)">
-                        <span>&deg;</span>
-                    `;
-                } else if (b.type === 'serial') {
-                    const safeVal = String(b.text).replace(/"/g, '&quot;');
-                    inner = `
-                        <span>💬 Skriv i Serial:</span>
-                        <input type="text" value="${safeVal}" oninput="ardUpdateBlockField(${idx}, 'text', this.value)">
-                    `;
-                } else if (b.type === 'ifButton') {
-                    let thenCtrl = '';
-                    let elseCtrl = '';
-                    if (b.action === 'digitalWrite') {
-                        thenCtrl = `<select onchange="ardUpdateBlockField(${idx}, 'thenVal', this.value)">
-                            <option value="HIGH" ${b.thenVal === 'HIGH' ? 'selected' : ''}>HIGH (Tænd)</option>
-                            <option value="LOW" ${b.thenVal === 'LOW' ? 'selected' : ''}>LOW (Sluk)</option>
-                        </select>`;
-                        elseCtrl = `<select onchange="ardUpdateBlockField(${idx}, 'elseVal', this.value)">
-                            <option value="LOW" ${b.elseVal === 'LOW' ? 'selected' : ''}>LOW (Sluk)</option>
-                            <option value="HIGH" ${b.elseVal === 'HIGH' ? 'selected' : ''}>HIGH (Tænd)</option>
-                        </select>`;
-                    } else if (b.action === 'tone') {
-                        thenCtrl = `<input type="number" min="50" max="3000" value="${b.thenVal}" oninput="ardUpdateBlockField(${idx}, 'thenVal', this.value)"> <span>Hz</span>`;
-                        elseCtrl = `<span>Stop lyd (noTone)</span>`;
-                    } else if (b.action === 'servo') {
-                        thenCtrl = `<input type="number" min="0" max="180" value="${b.thenVal}" oninput="ardUpdateBlockField(${idx}, 'thenVal', this.value)"> <span>&deg;</span>`;
-                        elseCtrl = `<input type="number" min="0" max="180" value="${b.elseVal}" oninput="ardUpdateBlockField(${idx}, 'elseVal', this.value)"> <span>&deg;</span>`;
-                    }
-
-                    inner = `
-                        <span>🔘 Hvis knap</span>
-                        ${ardPinSelectHtml(b.btnPin, idx, 'btnPin')}
-                        <span>trykkes &rarr;</span>
-                        <select onchange="ardUpdateBlockField(${idx}, 'action', this.value)">
-                            <option value="digitalWrite" ${b.action === 'digitalWrite' ? 'selected' : ''}>Tænd/sluk pin</option>
-                            <option value="tone" ${b.action === 'tone' ? 'selected' : ''}>Spil tone</option>
-                            <option value="servo" ${b.action === 'servo' ? 'selected' : ''}>Drej servo</option>
-                        </select>
-                        ${ardPinSelectHtml(b.targetPin, idx, 'targetPin')}
-                        ${thenCtrl}
-                        <div class="ard-block-else-row">
-                            <span>↳ Ellers:</span>
-                            ${elseCtrl}
-                        </div>
-                    `;
-                }
-
-                el.innerHTML = inner + `
-                    <div class="ard-block-actions">
-                        <button class="ard-blk-act-btn" title="Flyt op" onclick="ardMoveBlock(${idx}, -1)">↑</button>
-                        <button class="ard-blk-act-btn" title="Flyt ned" onclick="ardMoveBlock(${idx}, 1)">↓</button>
-                        <button class="ard-blk-act-btn del" title="Slet blok" onclick="ardDeleteBlock(${idx})">&times;</button>
-                    </div>
-                `;
-                list.appendChild(el);
-            });
-        }
-
-        function ardGenerateCppFromBlocks() {
-            const outputPins = new Set();
-            const inputPins = new Set();
-            const servoPins = new Set();
-            let usesSerial = false;
-
-            ardSlots.forEach(s => {
-                if (!s) return;
-                if (s.type === 'button') inputPins.add(s.pin);
-                else if (s.type === 'servo') servoPins.add(s.pin);
-                else outputPins.add(s.pin);
-            });
-
-            ardBlocks.forEach(b => {
-                if (b.type === 'digitalWrite' || b.type === 'tone' || b.type === 'noTone') outputPins.add(b.pin);
-                if (b.type === 'servo') servoPins.add(b.pin);
-                if (b.type === 'serial') usesSerial = true;
-                if (b.type === 'ifButton') {
-                    inputPins.add(b.btnPin);
-                    if (b.action === 'servo') servoPins.add(b.targetPin);
-                    else outputPins.add(b.targetPin);
-                }
-            });
-
-            let lines = [];
-            if (servoPins.size > 0) {
-                lines.push('#include <Servo.h>');
-                lines.push('Servo minServo;');
-                lines.push('');
-            }
-
-            lines.push('void setup() {');
-            if (usesSerial) lines.push('  Serial.begin(9600);');
-            [...outputPins].sort((a, b) => a - b).forEach(p => {
-                lines.push(`  pinMode(${p}, OUTPUT);`);
-            });
-            [...inputPins].sort((a, b) => a - b).forEach(p => {
-                lines.push(`  pinMode(${p}, INPUT);`);
-            });
-            const firstServo = [...servoPins][0];
-            if (firstServo !== undefined) {
-                lines.push(`  minServo.attach(${firstServo});`);
-            }
-            lines.push('}');
-            lines.push('');
-            lines.push('void loop() {');
-
-            ardBlocks.forEach(b => {
-                if (b.type === 'digitalWrite') {
-                    lines.push(`  digitalWrite(${b.pin}, ${b.value});`);
-                } else if (b.type === 'delay') {
-                    lines.push(`  delay(${b.ms});`);
-                } else if (b.type === 'tone') {
-                    lines.push(`  tone(${b.pin}, ${b.freq});`);
-                } else if (b.type === 'noTone') {
-                    lines.push(`  noTone(${b.pin});`);
-                } else if (b.type === 'servo') {
-                    lines.push(`  minServo.write(${b.angle});`);
-                } else if (b.type === 'serial') {
-                    const esc = String(b.text).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-                    lines.push(`  Serial.println("${esc}");`);
-                } else if (b.type === 'ifButton') {
-                    lines.push(`  if (digitalRead(${b.btnPin}) == HIGH) {`);
-                    if (b.action === 'digitalWrite') {
-                        lines.push(`    digitalWrite(${b.targetPin}, ${b.thenVal});`);
-                        lines.push(`  } else {`);
-                        lines.push(`    digitalWrite(${b.targetPin}, ${b.elseVal});`);
-                    } else if (b.action === 'tone') {
-                        lines.push(`    tone(${b.targetPin}, ${b.thenVal});`);
-                        lines.push(`  } else {`);
-                        lines.push(`    noTone(${b.targetPin});`);
-                    } else if (b.action === 'servo') {
-                        lines.push(`    minServo.write(${b.thenVal});`);
-                        lines.push(`  } else {`);
-                        lines.push(`    minServo.write(${b.elseVal});`);
-                    }
-                    lines.push('  }');
-                }
-            });
-
-            lines.push('}');
-            return lines.join('\n');
-        }
-
-        function ardSyncCppIfAuto() {
-            if (ardCppManuallyEdited) return;
-            const ed = document.getElementById('ard-cpp-editor');
-            if (ed) ed.value = ardGenerateCppFromBlocks();
-            ardUpdateCppBadge();
-        }
-
-        function ardOnCppManualEdit() {
-            ardCppManuallyEdited = true;
-            ardUpdateCppBadge();
-        }
-
-        function ardResyncFromBlocks() {
-            ardCppManuallyEdited = false;
-            ardSyncCppIfAuto();
-        }
-
-        function ardUpdateCppBadge() {
-            const badge = document.getElementById('ard-cpp-sync-badge');
-            const resyncBtn = document.getElementById('ard-btn-resync');
-            if (!badge || !resyncBtn) return;
-            if (ardCppManuallyEdited) {
-                badge.textContent = 'Brugerdefineret C++-kode (kører fra editoren)';
-                badge.classList.add('custom');
-                resyncBtn.style.display = 'inline-block';
-            } else {
-                badge.textContent = 'Synkroniseret med kodeblokke';
-                badge.classList.remove('custom');
-                resyncBtn.style.display = 'none';
-            }
-        }
-
-        function ardSwitchCodeTab(tab) {
-            ardActiveTab = tab;
-            document.getElementById('ard-tab-blocks').classList.toggle('active', tab === 'blocks');
-            document.getElementById('ard-tab-cpp').classList.toggle('active', tab === 'cpp');
-            document.getElementById('ard-pane-blocks').style.display = tab === 'blocks' ? 'block' : 'none';
-            document.getElementById('ard-pane-cpp').style.display = tab === 'cpp' ? 'block' : 'none';
-            if (tab === 'cpp') ardSyncCppIfAuto();
-        }
-
-        function ardCopyCppCode() {
-            const editor = document.getElementById('ard-cpp-editor');
-            const btn = document.getElementById('ard-btn-copy-cpp');
-            const prevDisplay = document.getElementById('ard-pane-cpp').style.display;
-            if (prevDisplay === 'none') {
-                const tmp = document.createElement('textarea');
-                tmp.value = editor.value;
-                document.body.appendChild(tmp);
-                tmp.select();
-                document.execCommand('copy');
-                document.body.removeChild(tmp);
-            } else {
-                editor.select();
-                document.execCommand('copy');
-                window.getSelection().removeAllRanges();
-            }
-            const oldText = btn.textContent;
-            btn.textContent = '✅ Kopieret!';
-            setTimeout(() => { btn.textContent = oldText; }, 1600);
-        }
-
-        function ardAppendSerial(text, kind = 'normal') {
-            const out = document.getElementById('ard-serial-output');
-            if (!out) return;
-            const div = document.createElement('div');
-            if (kind === 'err') div.className = 'ard-serial-line-err';
-            else if (kind === 'sys') div.className = 'ard-serial-line-sys';
-            div.textContent = text;
-            out.appendChild(div);
-            while (out.children.length > 120) {
-                out.removeChild(out.firstChild);
-            }
-            out.scrollTop = out.scrollHeight;
-        }
-
-        function ardClearSerial() {
-            const out = document.getElementById('ard-serial-output');
-            if (out) out.innerHTML = '';
-        }
-
-        function ardAbortableDelay(ms, token) {
-            const safeMs = Math.max(0, Math.min(30000, Number(ms) || 0));
-            return new Promise((resolve) => {
-                const start = performance.now();
-                function step() {
-                    if (!ardIsRunning || token !== ardRunToken) return resolve(false);
-                    if (performance.now() - start >= safeMs) return resolve(true);
-                    requestAnimationFrame(step);
-                }
-                requestAnimationFrame(step);
-            });
-        }
-
-        function ardHighlightBlock(blockId) {
-            document.querySelectorAll('.ard-code-block.active-exec').forEach(el => el.classList.remove('active-exec'));
-            if (blockId !== null) {
-                const el = document.getElementById(`ard-blk-el-${blockId}`);
-                if (el) el.classList.add('active-exec');
-            }
-        }
-
-        function ardResetOutputs() {
-            ardStopAllAudio();
-            ARD_PINS.forEach(p => {
-                ardPinState[p] = 0;
-                ardToneState[p] = 0;
-                ardServoAngle[p] = 0;
-            });
-            ardHighlightBlock(null);
-            ardUpdateBoardVisuals();
-        }
-
-        function ardSetRunningUI(running) {
-            ardIsRunning = running;
-            const runBtn = document.getElementById('ard-btn-run');
-            const stopBtn = document.getElementById('ard-btn-stop');
-            const st = document.getElementById('ard-run-status');
-            const stText = document.getElementById('ard-run-status-text');
-            if (runBtn) runBtn.disabled = running;
-            if (stopBtn) stopBtn.disabled = !running;
-            if (st) st.classList.toggle('running', running);
-            if (stText) stText.textContent = running ? 'Kører...' : 'Stoppet';
-        }
-
-        function ardStopProgram() {
-            ardRunToken++;
-            ardSetRunningUI(false);
-            ardResetOutputs();
-            ardAppendSerial('⏹ Program stoppet.', 'sys');
-        }
-
-        async function ardStartProgram() {
-            if (ardIsRunning) return;
-            ardEnsureAudioCtx();
-            ardRunToken++;
-            const myToken = ardRunToken;
-            ardResetOutputs();
-            ardSetRunningUI(true);
-
-            const useCppEngine = ardCppManuallyEdited || ardActiveTab === 'cpp';
-            if (useCppEngine) {
-                ardAppendSerial('▶ Kører Arduino C++-kode...', 'sys');
-                await ardRunCppInterpreter(document.getElementById('ard-cpp-editor').value, myToken);
-            } else {
-                ardAppendSerial('▶ Kører kodeblokke...', 'sys');
-                await ardRunBlocksLoop(myToken);
-            }
-        }
-
-        async function ardRunBlocksLoop(token) {
-            if (ardBlocks.length === 0) {
-                ardAppendSerial('Ingen kodeblokke i loop(). Tilføj mindst én blok først!', 'err');
-                ardStopProgram();
-                return;
-            }
-
-            while (ardIsRunning && token === ardRunToken) {
-                let hadDelay = false;
-
-                for (const b of ardBlocks) {
-                    if (!ardIsRunning || token !== ardRunToken) break;
-                    ardHighlightBlock(b.id);
-
-                    if (b.type === 'digitalWrite') {
-                        ardPinState[b.pin] = b.value === 'HIGH' ? 1 : 0;
-                        ardUpdateBoardVisuals();
-                    } else if (b.type === 'delay') {
-                        hadDelay = true;
-                        const ok = await ardAbortableDelay(b.ms, token);
-                        if (!ok) break;
-                    } else if (b.type === 'tone') {
-                        ardPlayToneAudio(b.pin, b.freq);
-                    } else if (b.type === 'noTone') {
-                        ardStopToneAudio(b.pin, true);
-                    } else if (b.type === 'servo') {
-                        ardServoAngle[b.pin] = Math.max(0, Math.min(180, b.angle));
-                        ardUpdateBoardVisuals();
-                    } else if (b.type === 'serial') {
-                        ardAppendSerial(String(b.text));
-                    } else if (b.type === 'ifButton') {
-                        const pressed = ardIsButtonPinActive(b.btnPin);
-                        if (b.action === 'digitalWrite') {
-                            const v = pressed ? b.thenVal : b.elseVal;
-                            ardPinState[b.targetPin] = v === 'HIGH' ? 1 : 0;
-                            ardUpdateBoardVisuals();
-                        } else if (b.action === 'tone') {
-                            if (pressed) ardPlayToneAudio(b.targetPin, parseInt(b.thenVal, 10) || 440);
-                            else ardStopToneAudio(b.targetPin, true);
-                        } else if (b.action === 'servo') {
-                            const ang = parseInt(pressed ? b.thenVal : b.elseVal, 10) || 0;
-                            ardServoAngle[b.targetPin] = Math.max(0, Math.min(180, ang));
-                            ardUpdateBoardVisuals();
-                        }
-                    }
-                }
-
-                if (!hadDelay) {
-                    const ok = await ardAbortableDelay(30, token);
-                    if (!ok) break;
-                }
-            }
-            ardHighlightBlock(null);
-        }
-
-        function ardStripComments(src) {
-            return src
-                .replace(/\/\*[\s\S]*?\*\//g, '')
-                .replace(/\/\/[^\n]*/g, '');
-        }
-
-        function ardExtractFunctionBody(src, fnName) {
-            const re = new RegExp(`void\\s+${fnName}\\s*\\(\\s*\\)\\s*\\{`);
-            const match = re.exec(src);
-            if (!match) return null;
-            let i = match.index + match[0].length;
-            let depth = 1;
-            let start = i;
-            while (i < src.length && depth > 0) {
-                if (src[i] === '{') depth++;
-                else if (src[i] === '}') depth--;
-                i++;
-            }
-            if (depth !== 0) {
-                throw new Error(`Manglende afsluttende '}' i ${fnName}(). Tjek dine krøllede parenteser.`);
-            }
-            return src.slice(start, i - 1);
-        }
-
-        function ardParseStatements(code) {
-            const stmts = [];
-            let i = 0;
-            const n = code.length;
-
-            function skipWs() {
-                while (i < n && /\s/.test(code[i])) i++;
-            }
-
-            function readBalanced(openCh, closeCh) {
-                if (code[i] !== openCh) return null;
-                i++;
-                const start = i;
-                let depth = 1;
-                let inStr = false;
-                while (i < n && depth > 0) {
-                    const c = code[i];
-                    if (c === '"' && code[i - 1] !== '\\') inStr = !inStr;
-                    if (!inStr) {
-                        if (c === openCh) depth++;
-                        else if (c === closeCh) depth--;
-                    }
-                    i++;
-                }
-                if (depth !== 0) {
-                    throw new Error(`Manglende '${closeCh}' – tjek at alle parenteser og blokke er lukket.`);
-                }
-                return code.slice(start, i - 1);
-            }
-
-            while (i < n) {
-                skipWs();
-                if (i >= n) break;
-
-                if (code.slice(i).startsWith('if') && /^if\s*\(/.test(code.slice(i))) {
-                    i += 2;
-                    skipWs();
-                    const cond = readBalanced('(', ')');
-                    skipWs();
-                    const thenBody = readBalanced('{', '}');
-                    if (thenBody === null) {
-                        throw new Error(`Forventede '{' efter if (${cond}).`);
-                    }
-                    skipWs();
-                    let elseBody = null;
-                    if (code.slice(i).startsWith('else') && /^else\b/.test(code.slice(i))) {
-                        i += 4;
-                        skipWs();
-                        elseBody = readBalanced('{', '}');
-                        if (elseBody === null) {
-                            throw new Error(`Forventede '{' efter else.`);
-                        }
-                    }
-                    stmts.push({
-                        kind: 'if',
-                        cond,
-                        thenStmts: ardParseStatements(thenBody),
-                        elseStmts: elseBody ? ardParseStatements(elseBody) : []
-                    });
-                } else {
-                    const start = i;
-                    let inStr = false;
-                    while (i < n && (inStr || code[i] !== ';')) {
-                        if (code[i] === '"' && code[i - 1] !== '\\') inStr = !inStr;
-                        if (!inStr && (code[i] === '{' || code[i] === '}')) {
-                            throw new Error(`Uventet '${code[i]}' nær "${code.slice(start, i).trim()}". Mangler der et semikolon ';'?`);
-                        }
-                        i++;
-                    }
-                    if (i >= n) {
-                        const rem = code.slice(start).trim();
-                        if (rem) throw new Error(`Mangler semikolon ';' i slutningen af linjen: "${rem}"`);
-                        break;
-                    }
-                    const line = code.slice(start, i).trim();
-                    i++;
-                    if (line) stmts.push({ kind: 'stmt', raw: line });
-                }
-            }
-            return stmts;
-        }
-
-        function ardEvalExpr(expr, env) {
-            const s = expr.trim();
-            if (s === 'HIGH' || s === 'true') return 1;
-            if (s === 'LOW' || s === 'false') return 0;
-            if (s === 'OUTPUT' || s === 'INPUT' || s === 'INPUT_PULLUP') return s;
-
-            if (s.startsWith('"') && s.endsWith('"')) {
-                return s.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\');
-            }
-
-            const dr = /^digitalRead\s*\((.+)\)$/.exec(s);
-            if (dr) {
-                const p = Number(ardEvalExpr(dr[1], env));
-                return ardIsButtonPinActive(p) ? 1 : (ardPinState[p] ? 1 : 0);
-            }
-
-            const cmp = /^(.+?)\s*(==|!=|<=|>=|<|>)\s*(.+)$/.exec(s);
-            if (cmp) {
-                const l = ardEvalExpr(cmp[1], env);
-                const r = ardEvalExpr(cmp[3], env);
-                const op = cmp[2];
-                if (op === '==') return l == r ? 1 : 0;
-                if (op === '!=') return l != r ? 1 : 0;
-                if (op === '<=') return l <= r ? 1 : 0;
-                if (op === '>=') return l >= r ? 1 : 0;
-                if (op === '<')  return l < r ? 1 : 0;
-                if (op === '>')  return l > r ? 1 : 0;
-            }
-
-            if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
-
-            if (Object.prototype.hasOwnProperty.call(env.vars, s)) {
-                return env.vars[s];
-            }
-
-            const arith = /^(.+?)\s*([+\-*/])\s*(.+)$/.exec(s);
-            if (arith) {
-                const l = Number(ardEvalExpr(arith[1], env));
-                const r = Number(ardEvalExpr(arith[3], env));
-                if (arith[2] === '+') return l + r;
-                if (arith[2] === '-') return l - r;
-                if (arith[2] === '*') return l * r;
-                if (arith[2] === '/') return r !== 0 ? l / r : 0;
-            }
-
-            throw new Error(`Forstod ikke værdien "${s}". Tjek stavning eller gåseøjne.`);
-        }
-
-        function ardSplitArgs(argStr) {
-            const res = [];
-            let cur = '';
-            let inStr = false;
-            let depth = 0;
-            for (let i = 0; i < argStr.length; i++) {
-                const c = argStr[i];
-                if (c === '"' && argStr[i - 1] !== '\\') inStr = !inStr;
-                if (!inStr) {
-                    if (c === '(') depth++;
-                    else if (c === ')') depth--;
-                    else if (c === ',' && depth === 0) {
-                        res.push(cur.trim());
-                        cur = '';
-                        continue;
-                    }
-                }
-                cur += c;
-            }
-            if (cur.trim()) res.push(cur.trim());
-            return res;
-        }
-
-        async function ardExecStatements(stmts, env, token) {
-            let hadDelay = false;
-            for (const st of stmts) {
-                if (!ardIsRunning || token !== ardRunToken) return hadDelay;
-
-                if (st.kind === 'if') {
-                    const condVal = ardEvalExpr(st.cond, env);
-                    const subDelay = await ardExecStatements(condVal ? st.thenStmts : st.elseStmts, env, token);
-                    if (subDelay) hadDelay = true;
-                    continue;
-                }
-
-                const raw = st.raw;
-
-                const varDecl = /^(?:const\s+)?(?:int|long|float|bool)\s+([a-zA-Z_]\w*)\s*=\s*(.+)$/.exec(raw);
-                if (varDecl) {
-                    env.vars[varDecl[1]] = ardEvalExpr(varDecl[2], env);
-                    continue;
-                }
-
-                const varAssign = /^([a-zA-Z_]\w*)\s*=\s*(.+)$/.exec(raw);
-                if (varAssign && !raw.includes('(')) {
-                    env.vars[varAssign[1]] = ardEvalExpr(varAssign[2], env);
-                    continue;
-                }
-
-                const call = /^([a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)?)\s*\((.*)\)$/.exec(raw);
-                if (!call) {
-                    throw new Error(`Ukendt kommando: "${raw}". Tjek stavefejl og parenteser.`);
-                }
-
-                const fn = call[1];
-                const argStr = call[2].trim();
-                const args = argStr ? ardSplitArgs(argStr) : [];
-
-                if (fn === 'pinMode') {
-                    const p = Number(ardEvalExpr(args[0], env));
-                    if (!ARD_PINS.includes(p)) throw new Error(`Pin D${p} findes ikke på kortet (brug D2–D13).`);
-                } else if (fn === 'digitalWrite') {
-                    const p = Number(ardEvalExpr(args[0], env));
-                    const v = Number(ardEvalExpr(args[1], env));
-                    ardPinState[p] = v ? 1 : 0;
-                    ardUpdateBoardVisuals();
-                } else if (fn === 'delay') {
-                    hadDelay = true;
-                    const ms = Number(ardEvalExpr(args[0], env));
-                    const ok = await ardAbortableDelay(ms, token);
-                    if (!ok) return hadDelay;
-                } else if (fn === 'tone') {
-                    const p = Number(ardEvalExpr(args[0], env));
-                    const hz = Number(ardEvalExpr(args[1], env));
-                    ardPlayToneAudio(p, hz);
-                    if (args[2]) {
-                        hadDelay = true;
-                        const dur = Number(ardEvalExpr(args[2], env));
-                        const ok = await ardAbortableDelay(dur, token);
-                        ardStopToneAudio(p, true);
-                        if (!ok) return hadDelay;
-                    }
-                } else if (fn === 'noTone') {
-                    const p = Number(ardEvalExpr(args[0], env));
-                    ardStopToneAudio(p, true);
-                } else if (fn === 'Serial.begin') {
-                    // Ok
-                } else if (fn === 'Serial.println' || fn === 'Serial.print') {
-                    const val = args.length ? ardEvalExpr(args[0], env) : '';
-                    ardAppendSerial(String(val));
-                } else if (fn.endsWith('.attach')) {
-                    const objName = fn.split('.')[0];
-                    const p = Number(ardEvalExpr(args[0], env));
-                    env.servos[objName] = p;
-                } else if (fn.endsWith('.write')) {
-                    const objName = fn.split('.')[0];
-                    const ang = Number(ardEvalExpr(args[0], env));
-                    const targetPin = env.servos[objName] !== undefined
-                        ? env.servos[objName]
-                        : (ardSlots.find(s => s && s.type === 'servo')?.pin || 9);
-                    ardServoAngle[targetPin] = Math.max(0, Math.min(180, ang));
-                    ardUpdateBoardVisuals();
-                } else {
-                    throw new Error(`Ukendt Arduino-kommando "${fn}()". Prøv fx digitalWrite, delay, tone, noTone eller Serial.println.`);
-                }
-            }
-            return hadDelay;
-        }
-
-        async function ardRunCppInterpreter(source, token) {
-            try {
-                const clean = ardStripComments(source);
-                const env = { vars: {}, servos: {} };
-
-                const globalMatches = clean.matchAll(/^(?:const\s+)?(?:int|long|float)\s+([a-zA-Z_]\w*)\s*=\s*([^;]+);/gm);
-                for (const m of globalMatches) {
-                    env.vars[m[1]] = ardEvalExpr(m[2], env);
-                }
-
-                const setupBody = ardExtractFunctionBody(clean, 'setup');
-                const loopBody = ardExtractFunctionBody(clean, 'loop');
-
-                if (setupBody === null) {
-                    throw new Error('Kunne ikke finde "void setup() { ... }" i koden.');
-                }
-                if (loopBody === null) {
-                    throw new Error('Kunne ikke finde "void loop() { ... }" i koden.');
-                }
-
-                const setupStmts = ardParseStatements(setupBody);
-                const loopStmts = ardParseStatements(loopBody);
-
-                await ardExecStatements(setupStmts, env, token);
-
-                while (ardIsRunning && token === ardRunToken) {
-                    const hadDelay = await ardExecStatements(loopStmts, env, token);
-                    if (!hadDelay) {
-                        const ok = await ardAbortableDelay(30, token);
-                        if (!ok) break;
-                    }
-                }
-            } catch (err) {
-                ardAppendSerial(`⚠️ Fejl i koden: ${err.message}`, 'err');
-                ardRunToken++;
-                ardSetRunningUI(false);
-                ardResetOutputs();
-            }
-        }
-
-        function ardLoadProject(name) {
-            if (ardIsRunning) ardStopProgram();
-
-            document.querySelectorAll('.ard-preset-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.ardpreset === name);
-            });
-
-            ardSlots = Array(ARD_SLOT_COUNT).fill(null);
-            ardBlocks = [];
-            ardNextBlockId = 1;
-            ardCppManuallyEdited = false;
-
-            if (name === 'blink') {
-                ardSlots[0] = { type: 'led-red', pin: 13, pressed: false, latched: false };
-                ardBlocks = [
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 13, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'serial', text: 'LED tændt!' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 600 },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 13, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 600 }
-                ];
-            } else if (name === 'traffic') {
-                ardSlots[0] = { type: 'led-red', pin: 13, pressed: false, latched: false };
-                ardSlots[1] = { type: 'led-yellow', pin: 12, pressed: false, latched: false };
-                ardSlots[2] = { type: 'led-green', pin: 11, pressed: false, latched: false };
-                ardBlocks = [
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 13, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 12, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 11, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'serial', text: 'STOP (Rød)' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 1600 },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 12, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'serial', text: 'Gør klar (Rød + Gul)' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 700 },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 13, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 12, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 11, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'serial', text: 'KØR (Grøn)' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 1600 },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 11, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 12, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 700 }
-                ];
-            } else if (name === 'police') {
-                ardSlots[0] = { type: 'led-red', pin: 13, pressed: false, latched: false };
-                ardSlots[1] = { type: 'led-blue', pin: 12, pressed: false, latched: false };
-                ardSlots[2] = { type: 'buzzer', pin: 8, pressed: false, latched: false };
-                ardBlocks = [
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 13, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 12, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'tone', pin: 8, freq: 660 },
-                    { id: ardNextBlockId++, type: 'delay', ms: 350 },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 13, value: 'LOW' },
-                    { id: ardNextBlockId++, type: 'digitalWrite', pin: 12, value: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'tone', pin: 8, freq: 440 },
-                    { id: ardNextBlockId++, type: 'delay', ms: 350 }
-                ];
-            } else if (name === 'buttonLed') {
-                ardSlots[0] = { type: 'button', pin: 2, pressed: false, latched: false };
-                ardSlots[1] = { type: 'led-green', pin: 13, pressed: false, latched: false };
-                ardSlots[2] = { type: 'buzzer', pin: 8, pressed: false, latched: false };
-                ardBlocks = [
-                    { id: ardNextBlockId++, type: 'ifButton', btnPin: 2, action: 'digitalWrite', targetPin: 13, thenVal: 'HIGH', elseVal: 'LOW' },
-                    { id: ardNextBlockId++, type: 'ifButton', btnPin: 2, action: 'tone', targetPin: 8, thenVal: '784', elseVal: '0' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 50 }
-                ];
-            } else if (name === 'servoGate') {
-                ardSlots[0] = { type: 'button', pin: 2, pressed: false, latched: false };
-                ardSlots[1] = { type: 'servo', pin: 9, pressed: false, latched: false };
-                ardSlots[2] = { type: 'led-red', pin: 13, pressed: false, latched: false };
-                ardSlots[3] = { type: 'led-green', pin: 11, pressed: false, latched: false };
-                ardBlocks = [
-                    { id: ardNextBlockId++, type: 'ifButton', btnPin: 2, action: 'servo', targetPin: 9, thenVal: '90', elseVal: '0' },
-                    { id: ardNextBlockId++, type: 'ifButton', btnPin: 2, action: 'digitalWrite', targetPin: 11, thenVal: 'HIGH', elseVal: 'LOW' },
-                    { id: ardNextBlockId++, type: 'ifButton', btnPin: 2, action: 'digitalWrite', targetPin: 13, thenVal: 'LOW', elseVal: 'HIGH' },
-                    { id: ardNextBlockId++, type: 'delay', ms: 50 }
-                ];
-            }
-
-            ardRenderSlots();
-            ardRenderBlocks();
-            ardSyncCppIfAuto();
-            ardClearSerial();
-            ardAppendSerial('Klar! Tryk på "▶ Kør program" for at starte simuleringen.', 'sys');
-        }
-
-        function ardInitWorkshop() {
-            if (ardInitialized) return;
-            ardInitialized = true;
-
-            document.querySelectorAll('.ard-shelf-item').forEach(el => {
-                el.addEventListener('dragstart', (e) => {
-                    e.dataTransfer.setData('text/ard-comp-type', el.dataset.ardtype);
-                });
-            });
-
-            document.querySelectorAll('.ard-palette-chip').forEach(chip => {
-                chip.addEventListener('dragstart', (e) => {
-                    e.dataTransfer.setData('text/ard-new-block', chip.dataset.ardblock);
-                });
-            });
-
-            const blockListEl = document.getElementById('ard-block-list');
-            if (blockListEl) {
-                blockListEl.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    blockListEl.classList.add('drag-over');
-                });
-                blockListEl.addEventListener('dragleave', () => blockListEl.classList.remove('drag-over'));
-                blockListEl.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    blockListEl.classList.remove('drag-over');
-                    const newType = e.dataTransfer.getData('text/ard-new-block');
-                    if (newType) ardAddBlock(newType);
-                });
-            }
-
-            window.addEventListener('resize', () => {
-                const techView = document.getElementById('technology-view');
-                if (techView && techView.classList.contains('active')) {
-                    requestAnimationFrame(ardDrawWires);
-                }
-            });
-
-            ardLoadProject('blink');
-        }
-
         window.onload = function() {
             buildPeriodicTable();
             handleRouteChange();
@@ -7556,6 +6839,1049 @@
                     requestAnimationFrame(ardDrawWires);
                 }
             }
+        })();
+    </script>
+
+    <!-- SEPARAT SCRIPT-BLOK TIL PROCES, ENERGI & FYSIK-LAB -->
+    <script>
+        (function() {
+            let procActiveTab = 'thermo';
+            let procLastTs = 0;
+
+            /* -----------------------------------------
+               1. EKSOTERM & ENDOTERM
+               ----------------------------------------- */
+            const thState = {
+                type: 'exo',
+                progress: 0,
+                running: false,
+                envTemp: 20.0,
+                targetTemp: 20.0
+            };
+
+            window.procSetThermoType = function(type) {
+                thState.type = type;
+                thState.progress = 0;
+                thState.running = false;
+                thState.envTemp = 20.0;
+                thState.targetTemp = 20.0;
+                document.getElementById('proc-btn-exo').classList.toggle('active', type === 'exo');
+                document.getElementById('proc-btn-endo').classList.toggle('active', type === 'endo');
+                const sel = document.getElementById('proc-th-example');
+                if (sel) {
+                    sel.value = type === 'exo' ? 'handwarmer' : 'coldpack';
+                }
+                procUpdateThermo();
+            };
+
+            window.procApplyThermoPreset = function() {
+                const v = document.getElementById('proc-th-example').value;
+                const isExo = (v === 'handwarmer' || v === 'neutralization');
+                thState.type = isExo ? 'exo' : 'endo';
+                thState.progress = 0;
+                thState.running = false;
+                thState.envTemp = 20.0;
+                thState.targetTemp = 20.0;
+                document.getElementById('proc-btn-exo').classList.toggle('active', isExo);
+                document.getElementById('proc-btn-endo').classList.toggle('active', !isExo);
+                procUpdateThermo();
+            };
+
+            window.procTriggerReaction = function() {
+                thState.progress = 0.01;
+                thState.running = true;
+                thState.envTemp = 20.0;
+                thState.targetTemp = thState.type === 'exo' ? 46.0 : 5.0;
+            };
+
+            window.procUpdateThermo = function() {
+                const svg = document.getElementById('proc-thermo-svg');
+                if (!svg) return;
+                const cat = document.getElementById('proc-th-cat').checked;
+                const isExo = thState.type === 'exo';
+
+                const dH = isExo ? -180 : 140;
+                const baseEa = isExo ? 110 : 195;
+                const ea = cat ? Math.round(baseEa * 0.55) : baseEa;
+
+                document.getElementById('proc-th-dh').textContent = (dH > 0 ? '+' : '') + dH + ' kJ/mol';
+                document.getElementById('proc-th-ea').textContent = ea + ' kJ/mol';
+                document.getElementById('proc-th-envtemp').textContent = thState.envTemp.toFixed(1).replace('.', ',') + ' °C';
+
+                const infoEl = document.getElementById('proc-th-info');
+                if (infoEl) {
+                    infoEl.innerHTML = isExo
+                        ? `<strong>Eksoterm reaktion (&Delta;H = ${dH} kJ/mol):</strong> Produkterne har lavere kemisk energi end reaktanterne. Overskudsenergien frigives som <strong>varme til omgivelserne</strong>, så termometeret stiger. ${cat ? 'Katalysatoren sænker aktiveringsenergien (E<sub>a</sub>), uden at &Delta;H ændrer sig.' : 'Prøv at slå katalysatoren til for at se energibjerget blive lavere.'}`
+                        : `<strong>Endoterm reaktion (&Delta;H = +${dH} kJ/mol):</strong> Produkterne indeholder mere kemisk energi end reaktanterne. Systemet <strong>suger varme til sig fra omgivelserne</strong>, så termometeret falder (som i en kølepose). ${cat ? 'Katalysatoren sænker energibjerget (E<sub>a</sub>), men kræver stadig samme nettotilførsel &Delta;H.' : 'Slå katalysatoren til for at se hvordan aktiveringsenergien mindskes.'}`;
+                }
+
+                // Kurvekoordinater i SVG (0..440 bredde til graf, 450..545 til termometer)
+                const rY = isExo ? 145 : 225;
+                const pY = isExo ? 235 : 135;
+                const peakUncatY = isExo ? 52 : 42;
+                const peakCatY = isExo ? 96 : 86;
+                const peakY = cat ? peakCatY : peakUncatY;
+
+                const curvePath = `M 55 ${rY} L 125 ${rY} C 165 ${rY}, 185 ${peakY}, 225 ${peakY} C 265 ${peakY}, 295 ${pY}, 345 ${pY} L 420 ${pY}`;
+                const uncatGhost = cat
+                    ? `<path d="M 125 ${rY} C 165 ${rY}, 185 ${peakUncatY}, 225 ${peakUncatY} C 265 ${peakUncatY}, 295 ${pY}, 345 ${pY}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5"/>
+                       <text x="225" y="${peakUncatY - 6}" fill="#94a3b8" font-size="10" text-anchor="middle">Uden katalysator</text>`
+                    : '';
+
+                // Beregn boldens position langs kurven ud fra thState.progress
+                const t = thState.progress;
+                let bx = 90, by = rY;
+                if (t > 0) {
+                    if (t < 0.45) {
+                        const u = t / 0.45;
+                        bx = 125 + u * 100;
+                        by = rY + (peakY - rY) * (u * u * (3 - 2 * u));
+                    } else {
+                        const u = (t - 0.45) / 0.55;
+                        bx = 225 + u * 120;
+                        by = peakY + (pY - peakY) * (u * u * (3 - 2 * u));
+                    }
+                }
+
+                // Termometer til højre
+                const mercPct = Math.max(0.08, Math.min(0.95, (thState.envTemp + 5) / 60));
+                const mercH = Math.round(170 * mercPct);
+                const mercY = 235 - mercH;
+                const mercCol = isExo ? '#ef4444' : '#38bdf8';
+
+                const dhTop = Math.min(rY, pY);
+                const dhBot = Math.max(rY, pY);
+                const dhCol = isExo ? '#f87171' : '#38bdf8';
+
+                svg.innerHTML = `
+                    <!-- Akser -->
+                    <line x1="48" y1="30" x2="48" y2="280" stroke="#475569" stroke-width="2"/>
+                    <line x1="48" y1="280" x2="430" y2="280" stroke="#475569" stroke-width="2"/>
+                    <text x="16" y="160" fill="#cbd5e1" font-size="11" font-weight="700" transform="rotate(-90 16 160)" text-anchor="middle">Potentiel energi (H)</text>
+                    <text x="235" y="302" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">Reaktionsforløb &rarr;</text>
+
+                    ${uncatGhost}
+
+                    <!-- Energikurve -->
+                    <path d="${curvePath}" fill="none" stroke="${isExo ? '#f59e0b' : '#38bdf8'}" stroke-width="4" stroke-linecap="round"/>
+
+                    <!-- Reaktanter & Produkter labels -->
+                    <text x="90" y="${rY - 10}" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Reaktanter</text>
+                    <text x="382" y="${pY - 10}" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Produkter</text>
+
+                    <!-- Ea pil -->
+                    <line x1="225" y1="${rY}" x2="225" y2="${peakY + 4}" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 3"/>
+                    <text x="232" y="${(rY + peakY) / 2}" fill="#c4b5fd" font-size="10.5" font-weight="700">Eₐ = ${ea}</text>
+
+                    <!-- Delta H pil -->
+                    <line x1="365" y1="${dhTop}" x2="365" y2="${dhBot}" stroke="${dhCol}" stroke-width="2.5"/>
+                    <text x="372" y="${(dhTop + dhBot) / 2 + 4}" fill="${dhCol}" font-size="11" font-weight="800">&Delta;H</text>
+
+                    <!-- Reaktionspartikel -->
+                    <circle cx="${bx}" cy="${by}" r="8" fill="#ffffff" stroke="${isExo ? '#ef4444' : '#0284c7'}" stroke-width="3"/>
+
+                    <!-- Omgivelsernes Termometer -->
+                    <rect x="452" y="26" width="92" height="266" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                    <text x="498" y="45" fill="#e2e8f0" font-size="10.5" font-weight="700" text-anchor="middle">Omgivelser</text>
+                    <rect x="490" y="62" width="16" height="176" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="493" y="${mercY}" width="10" height="${mercH + 6}" rx="4" fill="${mercCol}"/>
+                    <circle cx="498" cy="245" r="14" fill="${mercCol}" stroke="#e2e8f0" stroke-width="1.5"/>
+                    <text x="498" y="278" fill="${mercCol}" font-size="12" font-weight="800" text-anchor="middle">${thState.envTemp.toFixed(1).replace('.', ',')} °C</text>
+                `;
+            };
+
+            /* -----------------------------------------
+               2. KEMISK LIGEVÆGT (LE CHATELIER)
+               ----------------------------------------- */
+            const eqState = {
+                mode: 'general',
+                temp: 25,
+                press: 2.0,
+                targetC: 0.5,
+                currentC: 0.5,
+                particles: Array.from({ length: 44 }, (_, i) => ({
+                    x: 40 + ((i * 73) % 480),
+                    y: 40 + ((i * 47) % 240),
+                    vx: (Math.cos(i * 1.7) * 55),
+                    vy: (Math.sin(i * 2.3) * 55),
+                    isProduct: i % 2 === 0
+                }))
+            };
+
+            window.procSetEqMode = function(mode) {
+                eqState.mode = mode;
+                document.getElementById('proc-eq-mode-gen').classList.toggle('active', mode === 'general');
+                document.getElementById('proc-eq-mode-soda').classList.toggle('active', mode === 'soda');
+                document.getElementById('proc-eq-lbl-a').textContent = mode === 'soda' ? 'Opløst CO₂(aq)' : 'Reaktant A + B';
+                document.getElementById('proc-eq-lbl-c').textContent = mode === 'soda' ? 'Gasbobler CO₂(g)' : 'Produkt C';
+                procUpdateEqParams();
+            };
+
+            window.procUpdateEqParams = function() {
+                eqState.temp = parseFloat(document.getElementById('proc-eq-temp').value);
+                eqState.press = parseFloat(document.getElementById('proc-eq-press').value);
+                document.getElementById('proc-eq-temp-lbl').textContent = eqState.temp + ' °C';
+                document.getElementById('proc-eq-press-lbl').textContent = eqState.press.toFixed(1).replace('.', ',') + ' bar';
+
+                if (eqState.mode === 'general') {
+                    // A + B <-> C + varme (eksoterm fremad, færre mol på produktsiden)
+                    const tempEffect = (25 - eqState.temp) * 0.0055;
+                    const pressEffect = (eqState.press - 2.0) * 0.08;
+                    eqState.targetC = Math.max(0.12, Math.min(0.88, 0.50 + tempEffect + pressEffect));
+                } else {
+                    // Sodavand: CO2(aq) <-> CO2(g). Højt tryk holder CO2 opløst (lav C_gas); høj temp/lavt tryk giver bobler (høj C_gas)
+                    const tempEffect = (eqState.temp - 25) * 0.006;
+                    const pressEffect = (2.5 - eqState.press) * 0.14;
+                    eqState.targetC = Math.max(0.10, Math.min(0.90, 0.35 + tempEffect + pressEffect));
+                }
+            };
+
+            window.procPulseEq = function(action) {
+                if (action === 'addA') {
+                    eqState.currentC = Math.max(0.08, eqState.currentC - 0.22);
+                    document.getElementById('proc-eq-status').textContent = 'Forskydes mod højre →';
+                } else if (action === 'openCap') {
+                    document.getElementById('proc-eq-press').value = 1;
+                    procUpdateEqParams();
+                    document.getElementById('proc-eq-status').textContent = 'Trykfald → bobler ud!';
+                }
+            };
+
+            function drawEqCanvas(dt) {
+                const canvas = document.getElementById('proc-eq-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                eqState.currentC += (eqState.targetC - eqState.currentC) * Math.min(1, dt * 1.8);
+                const desiredProducts = Math.round(eqState.currentC * eqState.particles.length);
+                let curProducts = eqState.particles.filter(p => p.isProduct).length;
+
+                if (curProducts < desiredProducts) {
+                    const cand = eqState.particles.find(p => !p.isProduct);
+                    if (cand) cand.isProduct = true;
+                } else if (curProducts > desiredProducts) {
+                    const cand = eqState.particles.find(p => p.isProduct);
+                    if (cand) cand.isProduct = false;
+                }
+
+                const pctC = Math.round((eqState.particles.filter(p => p.isProduct).length / eqState.particles.length) * 100);
+                document.getElementById('proc-eq-val-ab').textContent = (100 - pctC) + ' %';
+                document.getElementById('proc-eq-val-c').textContent = pctC + ' %';
+                if (Math.abs(eqState.targetC - eqState.currentC) < 0.025) {
+                    document.getElementById('proc-eq-status').textContent = 'Dynamisk ligevægt';
+                }
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+
+                const speedScale = 0.6 + (eqState.temp / 45);
+                if (eqState.mode === 'soda') {
+                    // Tegn væskefase nederst og gasfase øverst
+                    const surfY = 115;
+                    ctx.fillStyle = 'rgba(14, 165, 233, 0.22)';
+                    ctx.fillRect(16, surfY, W - 32, H - surfY - 16);
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(16, surfY); ctx.lineTo(W - 16, surfY); ctx.stroke();
+
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('Gasfase over væsken: CO₂(g)', 26, 36);
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.fillText('Væskefase: Opløst kulsyre CO₂(aq)', 26, surfY + 20);
+                }
+
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(16, 16, W - 32, H - 32);
+
+                eqState.particles.forEach(p => {
+                    p.x += p.vx * speedScale * dt;
+                    p.y += p.vy * speedScale * dt;
+
+                    let minY = 26, maxY = H - 26;
+                    if (eqState.mode === 'soda') {
+                        if (p.isProduct) { minY = 26; maxY = 106; }
+                        else { minY = 124; maxY = H - 26; }
+                    }
+                    if (p.x < 26) { p.x = 26; p.vx = Math.abs(p.vx); }
+                    if (p.x > W - 26) { p.x = W - 26; p.vx = -Math.abs(p.vx); }
+                    if (p.y < minY) { p.y = minY; p.vy = Math.abs(p.vy); }
+                    if (p.y > maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+
+                    ctx.beginPath();
+                    if (p.isProduct) {
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#fef08a';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+                    } else {
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+            }
+
+            /* -----------------------------------------
+               3. ADIABATISK VS. ISOTERM
+               ----------------------------------------- */
+            const adiState = {
+                mode: 'adiabatic',
+                hasFriction: false,
+                volPct: 100,
+                targetVolPct: 100,
+                animating: false,
+                entropyAdded: 0,
+                molecules: Array.from({ length: 34 }, (_, i) => ({
+                    rx: ((i * 37) % 100) / 100,
+                    ry: ((i * 61) % 100) / 100,
+                    vx: Math.cos(i * 1.3) * 80,
+                    vy: Math.sin(i * 1.9) * 80
+                }))
+            };
+
+            window.procSetAdiMode = function(mode) {
+                adiState.mode = mode;
+                document.getElementById('proc-adi-btn-adi').classList.toggle('active', mode === 'adiabatic');
+                document.getElementById('proc-adi-btn-iso').classList.toggle('active', mode === 'isothermal');
+                procUpdateAdiabatic();
+            };
+
+            window.procSetAdiFriction = function(hasFriction) {
+                adiState.hasFriction = hasFriction;
+                if (!hasFriction) adiState.entropyAdded = 0;
+                document.getElementById('proc-adi-btn-ideal').classList.toggle('active', !hasFriction);
+                document.getElementById('proc-adi-btn-real').classList.toggle('active', hasFriction);
+                procUpdateAdiabatic();
+            };
+
+            window.procAnimatePiston = function(targetVol) {
+                adiState.targetVolPct = targetVol;
+                adiState.animating = true;
+            };
+
+            window.procUpdateAdiabatic = function() {
+                const slider = document.getElementById('proc-adi-vol');
+                const newVol = parseFloat(slider.value);
+                const dVol = Math.abs(newVol - adiState.volPct);
+                if (adiState.hasFriction && dVol > 0) {
+                    adiState.entropyAdded = Math.min(18, adiState.entropyAdded + dVol * 0.04);
+                }
+                adiState.volPct = newVol;
+                document.getElementById('proc-adi-vol-lbl').textContent = Math.round(newVol) + ' %';
+
+                const vRatio = newVol / 100; // V / V0
+                const gamma = 1.4; // Diatomisk gas (luft)
+                const T0 = 293.15; // 20 °C i Kelvin
+                let T_K = T0;
+                let P_bar = 1.0;
+
+                if (adiState.mode === 'adiabatic') {
+                    T_K = T0 * Math.pow(1 / vRatio, gamma - 1);
+                    if (adiState.hasFriction) {
+                        T_K += adiState.entropyAdded * 2.2;
+                    }
+                    P_bar = (1 / vRatio) * (T_K / T0);
+                    document.getElementById('proc-adi-q').textContent = 'Q = 0 J (isoleret)';
+                } else {
+                    T_K = T0;
+                    P_bar = 1 / vRatio;
+                    const qDir = vRatio < 1 ? 'Varme ud (-Q)' : 'Varme ind (+Q)';
+                    document.getElementById('proc-adi-q').textContent = qDir;
+                }
+
+                const tempC = T_K - 273.15;
+                document.getElementById('proc-adi-temp').textContent = Math.round(tempC) + ' °C';
+                document.getElementById('proc-adi-press').textContent = P_bar.toFixed(2).replace('.', ',') + ' bar';
+
+                let dS = 0;
+                if (adiState.mode === 'adiabatic') {
+                    dS = adiState.hasFriction ? adiState.entropyAdded : 0;
+                } else {
+                    dS = 8.314 * Math.log(vRatio);
+                }
+                document.getElementById('proc-adi-ds').textContent = (dS > 0 ? '+' : '') + dS.toFixed(1).replace('.', ',') + ' J/K';
+            };
+
+            function drawAdiCanvas(dt) {
+                const canvas = document.getElementById('proc-adi-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                if (adiState.animating) {
+                    const diff = adiState.targetVolPct - adiState.volPct;
+                    if (Math.abs(diff) < 0.8) {
+                        adiState.volPct = adiState.targetVolPct;
+                        adiState.animating = false;
+                    } else {
+                        adiState.volPct += diff * Math.min(1, dt * 4.5);
+                    }
+                    document.getElementById('proc-adi-vol').value = Math.round(adiState.volPct);
+                    procUpdateAdiabatic();
+                }
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+
+                const cylX = 70, cylY = 65, cylMaxW = 390, cylH = 190;
+                const curW = (adiState.volPct / 140) * cylMaxW;
+
+                // Isoleringskappe ved adiabatisk vs. varmeledende væg ved isoterm
+                if (adiState.mode === 'adiabatic') {
+                    ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+                    ctx.fillRect(cylX - 14, cylY - 14, cylMaxW + 28, cylH + 28);
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([6, 4]);
+                    ctx.strokeRect(cylX - 14, cylY - 14, cylMaxW + 28, cylH + 28);
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('Termisk isolering (Q = 0 – ingen varme ind/ud)', cylX, cylY - 22);
+                } else {
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(cylX - 4, cylY - 4, cylMaxW + 8, cylH + 8);
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('Varmeledende væg (T = 20 °C holdes konstant)', cylX, cylY - 14);
+                }
+
+                // Gasrum bag stemplet
+                const tempVal = parseFloat(document.getElementById('proc-adi-temp').textContent) || 20;
+                const hotFactor = Math.max(-1, Math.min(1, (tempVal - 20) / 140));
+                const rCol = hotFactor > 0 ? Math.round(56 + hotFactor * 195) : 56;
+                const bCol = hotFactor < 0 ? 248 : Math.round(248 - hotFactor * 180);
+                ctx.fillStyle = `rgba(${rCol}, 130, ${bCol}, 0.25)`;
+                ctx.fillRect(cylX, cylY, curW, cylH);
+
+                // Gasmolekyler
+                const speedMult = Math.max(0.35, 1 + hotFactor * 1.4);
+                adiState.molecules.forEach(m => {
+                    m.rx += (m.vx * speedMult * dt) / Math.max(80, curW);
+                    m.ry += (m.vy * speedMult * dt) / cylH;
+                    if (m.rx < 0.04) { m.rx = 0.04; m.vx = Math.abs(m.vx); }
+                    if (m.rx > 0.96) { m.rx = 0.96; m.vx = -Math.abs(m.vx); }
+                    if (m.ry < 0.06) { m.ry = 0.06; m.vy = Math.abs(m.vy); }
+                    if (m.ry > 0.94) { m.ry = 0.94; m.vy = -Math.abs(m.vy); }
+
+                    ctx.fillStyle = hotFactor > 0.15 ? '#fb923c' : (hotFactor < -0.1 ? '#7dd3fc' : '#e2e8f0');
+                    ctx.beginPath();
+                    ctx.arc(cylX + m.rx * curW, cylY + m.ry * cylH, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Sky-kondensation ved kraftig adiabatisk ekspansion (T < 0 °C)
+                if (adiState.mode === 'adiabatic' && tempVal < 0) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                    for (let k = 0; k < 6; k++) {
+                        ctx.beginPath();
+                        ctx.arc(cylX + curW * (0.2 + k * 0.12), cylY + cylH * 0.5 + Math.sin(k * 2) * 28, 22, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('☁️ Vanddamp kondenserer til sky!', cylX + 14, cylY + cylH - 12);
+                }
+
+                // Stempelhoved og stempelstang
+                const pistonX = cylX + curW;
+                ctx.fillStyle = '#94a3b8';
+                ctx.strokeStyle = '#f8fafc';
+                ctx.lineWidth = 2;
+                ctx.fillRect(pistonX, cylY + 2, 16, cylH - 4);
+                ctx.strokeRect(pistonX, cylY + 2, 16, cylH - 4);
+                ctx.fillStyle = '#64748b';
+                ctx.fillRect(pistonX + 16, cylY + cylH / 2 - 9, W - pistonX - 30, 18);
+            }
+
+            /* -----------------------------------------
+               4. MASSEBALANCE
+               ----------------------------------------- */
+            window.procUpdateMassBalance = function() {
+                const svg = document.getElementById('proc-mass-svg');
+                if (!svg) return;
+                const m1 = parseFloat(document.getElementById('proc-mb-m1').value);
+                const c1 = parseFloat(document.getElementById('proc-mb-c1').value);
+                const m2 = parseFloat(document.getElementById('proc-mb-m2').value);
+                const mout = parseFloat(document.getElementById('proc-mb-mout').value);
+
+                document.getElementById('proc-mb-m1-lbl').textContent = m1 + ' kg/h';
+                document.getElementById('proc-mb-c1-lbl').textContent = c1 + ' %';
+                document.getElementById('proc-mb-m2-lbl').textContent = m2 + ' kg/h';
+                document.getElementById('proc-mb-mout-lbl').textContent = mout + ' kg/h';
+
+                const mIn = m1 + m2;
+                const cOut = mIn > 0 ? ((m1 * c1) / mIn) : 0;
+                const acc = mIn - mout;
+
+                document.getElementById('proc-mb-in').textContent = mIn + ' kg/h';
+                document.getElementById('proc-mb-conc').textContent = cOut.toFixed(1).replace('.', ',') + ' %';
+                document.getElementById('proc-mb-acc').textContent = (acc > 0 ? '+' : '') + acc + ' kg/h';
+
+                // Tankniveau visualiseret ud fra akkumulering
+                const levelPct = Math.max(0.15, Math.min(0.92, 0.52 + (acc / 2500)));
+                const tankTop = 95, tankH = 175;
+                const liqH = Math.round(tankH * levelPct);
+                const liqY = tankTop + tankH - liqH;
+                const blueIntensity = Math.min(255, Math.round(130 + cOut * 3.5));
+                const accText = acc === 0 ? 'Stationær drift (dm/dt = 0)' : (acc > 0 ? 'Niveau stiger (+)' : 'Niveau falder (−)');
+                const accCol = acc === 0 ? '#4ade80' : (acc > 0 ? '#fbbf24' : '#f87171');
+
+                svg.innerHTML = `
+                    <!-- Rør 1 (Koncentrat) -->
+                    <rect x="30" y="75" width="165" height="16" rx="4" fill="#334155"/>
+                    <rect x="30" y="78" width="165" height="10" fill="#3b82f6"/>
+                    <text x="32" y="65" fill="#93c5fd" font-size="11" font-weight="700">Ind 1: ${m1} kg/h (${c1} %)</text>
+
+                    <!-- Rør 2 (Vand 0 %) -->
+                    <rect x="365" y="75" width="165" height="16" rx="4" fill="#334155"/>
+                    <rect x="365" y="78" width="165" height="10" fill="#38bdf8"/>
+                    <text x="528" y="65" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="end">Ind 2: ${m2} kg/h (0 %)</text>
+
+                    <!-- Procestank -->
+                    <rect x="190" y="${tankTop}" width="180" height="${tankH}" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+                    <rect x="193" y="${liqY}" width="174" height="${liqH - 3}" rx="8" fill="rgba(37, 99, ${blueIntensity}, 0.72)"/>
+                    <text x="280" y="165" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">Blanding: ${cOut.toFixed(1).replace('.', ',')} %</text>
+                    <text x="280" y="186" fill="${accCol}" font-size="11.5" font-weight="700" text-anchor="middle">${accText}</text>
+
+                    <!-- Udløbsrør -->
+                    <rect x="272" y="270" width="16" height="44" fill="#334155"/>
+                    <rect x="275" y="270" width="10" height="44" fill="#2563eb"/>
+                    <text x="298" y="302" fill="#e2e8f0" font-size="11.5" font-weight="700">Ud: ${mout} kg/h (${cOut.toFixed(1).replace('.', ',')} %)</text>
+                `;
+            };
+
+            /* -----------------------------------------
+               5. TEMPERATURBLANDING & VARMEOVERFØRSEL
+               ----------------------------------------- */
+            let htMode = 'conduction';
+            const htConvParticles = Array.from({ length: 28 }, (_, i) => ({
+                angle: (i / 28) * Math.PI * 2,
+                ring: 0.45 + (i % 3) * 0.22
+            }));
+
+            window.procUpdateTempMix = function() {
+                const svg = document.getElementById('proc-mix-svg');
+                if (!svg) return;
+                const c = parseFloat(document.getElementById('proc-mix-fluid').value);
+                const m1 = parseFloat(document.getElementById('proc-mix-m1').value);
+                const t1 = parseFloat(document.getElementById('proc-mix-t1').value);
+                const tTarget = parseFloat(document.getElementById('proc-mix-ttarget').value);
+                const t2 = parseFloat(document.getElementById('proc-mix-t2').value);
+
+                document.getElementById('proc-mix-m1-lbl').textContent = m1.toFixed(1).replace('.', ',') + ' kg';
+                document.getElementById('proc-mix-t1-lbl').textContent = t1 + ' °C';
+                document.getElementById('proc-mix-ttarget-lbl').textContent = tTarget + ' °C';
+                document.getElementById('proc-mix-t2-lbl').textContent = t2 + ' °C';
+
+                const actionEl = document.getElementById('proc-mix-action');
+                const m2El = document.getElementById('proc-mix-m2');
+                const mtotEl = document.getElementById('proc-mix-mtot');
+                const qEl = document.getElementById('proc-mix-q');
+
+                let statusMsg = '';
+                let valid = true;
+                let m2 = 0;
+
+                if (tTarget === t1) {
+                    actionEl.textContent = 'Allerede ved mål';
+                    m2El.textContent = '0,00 kg';
+                    mtotEl.textContent = m1.toFixed(2).replace('.', ',') + ' kg';
+                    qEl.textContent = '0 kJ';
+                    statusMsg = 'Starttemperaturen er allerede lig med måltemperaturen.';
+                } else if (tTarget > t1 && t2 <= tTarget) {
+                    valid = false;
+                    actionEl.textContent = '⚠️ T₂ for kold!';
+                    m2El.textContent = 'Umuligt';
+                    mtotEl.textContent = '–';
+                    qEl.textContent = '–';
+                    statusMsg = `For at hæve temperaturen fra ${t1} °C til ${tTarget} °C skal tilsætningsvæsken (T₂ = ${t2} °C) være varmere end ${tTarget} °C.`;
+                } else if (tTarget < t1 && t2 >= tTarget) {
+                    valid = false;
+                    actionEl.textContent = '⚠️ T₂ for varm!';
+                    m2El.textContent = 'Umuligt';
+                    mtotEl.textContent = '–';
+                    qEl.textContent = '–';
+                    statusMsg = `For at sænke temperaturen fra ${t1} °C til ${tTarget} °C skal tilsætningsvæsken (T₂ = ${t2} °C) være koldere end ${tTarget} °C.`;
+                } else {
+                    m2 = (m1 * (tTarget - t1)) / (t2 - tTarget);
+                    const mTot = m1 + m2;
+                    const qKJ = Math.abs(m1 * c * (tTarget - t1));
+                    const isHeating = tTarget > t1;
+
+                    actionEl.textContent = isHeating ? '🔥 Hæv temp. (+)' : '❄️ Sænk temp. (−)';
+                    m2El.textContent = m2.toFixed(2).replace('.', ',') + ' kg';
+                    mtotEl.textContent = mTot.toFixed(2).replace('.', ',') + ' kg';
+                    qEl.textContent = Math.round(qKJ) + ' kJ';
+                    statusMsg = isHeating
+                        ? `Tilsæt <strong>${m2.toFixed(2).replace('.', ',')} kg</strong> varm væske (${t2} °C) til ${m1.toFixed(1).replace('.', ',')} kg (${t1} °C) for at hæve temperaturen til <strong>${tTarget} °C</strong>.`
+                        : `Tilsæt <strong>${m2.toFixed(2).replace('.', ',')} kg</strong> kold væske (${t2} °C) til ${m1.toFixed(1).replace('.', ',')} kg (${t1} °C) for at sænke temperaturen til <strong>${tTarget} °C</strong>.`;
+                }
+
+                function tempColor(t) {
+                    if (t >= 65) return '#ef4444';
+                    if (t >= 35) return '#f59e0b';
+                    return '#38bdf8';
+                }
+
+                svg.innerHTML = `
+                    <!-- Starttank -->
+                    <rect x="35" y="75" width="130" height="165" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                    <rect x="38" y="125" width="124" height="112" rx="7" fill="${tempColor(t1)}" fill-opacity="0.72"/>
+                    <text x="100" y="62" fill="#e2e8f0" font-size="11.5" font-weight="700" text-anchor="middle">1. Startvæske</text>
+                    <text x="100" y="176" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${m1.toFixed(1).replace('.', ',')} kg</text>
+                    <text x="100" y="196" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${t1} °C</text>
+
+                    <text x="190" y="168" fill="#fbbf24" font-size="24" font-weight="800" text-anchor="middle">+</text>
+
+                    <!-- Tilsætning -->
+                    <rect x="215" y="75" width="130" height="165" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                    <rect x="218" y="145" width="124" height="92" rx="7" fill="${tempColor(t2)}" fill-opacity="0.72"/>
+                    <text x="280" y="62" fill="#e2e8f0" font-size="11.5" font-weight="700" text-anchor="middle">2. Tilsætning</text>
+                    <text x="280" y="185" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${valid ? m2.toFixed(2).replace('.', ',') + ' kg' : '–'}</text>
+                    <text x="280" y="205" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${t2} °C</text>
+
+                    <text x="370" y="168" fill="#fbbf24" font-size="24" font-weight="800" text-anchor="middle">=</text>
+
+                    <!-- Slutblanding -->
+                    <rect x="395" y="75" width="135" height="165" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+                    <rect x="398" y="102" width="129" height="135" rx="7" fill="${tempColor(tTarget)}" fill-opacity="0.82"/>
+                    <text x="462" y="62" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">3. Slutblanding</text>
+                    <text x="462" y="168" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${valid ? (m1 + m2).toFixed(2).replace('.', ',') + ' kg' : '–'}</text>
+                    <text x="462" y="189" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${tTarget} °C</text>
+
+                    <!-- Forklaringslinje -->
+                    <text x="280" y="274" fill="#cbd5e1" font-size="11.5" font-weight="600" text-anchor="middle">${statusMsg.replace(/<[^>]+>/g, '')}</text>
+                `;
+            };
+
+            window.procSetHeatTransferMode = function(mode) {
+                htMode = mode;
+                document.getElementById('proc-ht-btn-cond').classList.toggle('active', mode === 'conduction');
+                document.getElementById('proc-ht-btn-conv').classList.toggle('active', mode === 'convection');
+                document.getElementById('proc-ht-btn-rad').classList.toggle('active', mode === 'radiation');
+
+                const info = document.getElementById('proc-ht-info');
+                if (mode === 'conduction') {
+                    info.innerHTML = '<strong>1. Varmeledning (Konduktion):</strong> Varmeenergi forplanter sig fra atom til atom gennem et fast stof (fx en rustfri stålvæg i en varmeveksler eller en grydebund), uden at selve stoffet flytter sig. Metaller leder varme langt hurtigere end plast og luft.';
+                } else if (mode === 'convection') {
+                    info.innerHTML = '<strong>2. Varmestrømning (Konvektion):</strong> Sker i væsker og gasser. Varm væske ved bunden udvider sig, får lavere densitet og stiger op, mens koldere væske synker ned. Det skaber en cirkulerende konvektionsstrøm (som i en gryde eller radiator).';
+                } else {
+                    info.innerHTML = '<strong>3. Varmestråling (Radiation):</strong> Varme udsendes som elektromagnetiske (infrarøde) bølger. Kræver <strong>intet</strong> stof eller kontaktmedium – det er sådan Solen varmer Jorden gennem det tomme verdensrum, og sådan du mærker varmen fra et bål på afstand.';
+                }
+            };
+
+            function drawHeatTransferCanvas(dt, t) {
+                const canvas = document.getElementById('proc-ht-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+
+                if (htMode === 'conduction') {
+                    // Varm kilde til venstre, metalvæg i midten, kold side til højre
+                    ctx.fillStyle = 'rgba(239, 68, 68, 0.35)';
+                    ctx.fillRect(24, 42, 110, 165);
+                    ctx.fillStyle = '#fca5a5';
+                    ctx.font = '700 12px system-ui, sans-serif';
+                    ctx.fillText('Varm side (85 °C)', 34, 32);
+
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+                    ctx.fillRect(386, 42, 110, 165);
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.fillText('Kold side (15 °C)', 396, 32);
+
+                    // Metalvæg af vibrerende atomer
+                    const cols = 8, rows = 5;
+                    for (let c = 0; c < cols; c++) {
+                        const frac = c / (cols - 1);
+                        const vib = (1 - frac) * 4.5 + 0.8;
+                        const rCol = Math.round(239 - frac * 180);
+                        const bCol = Math.round(68 + frac * 180);
+                        for (let r = 0; r < rows; r++) {
+                            const ax = 152 + c * 31 + Math.sin(t * 24 + c + r) * vib;
+                            const ay = 62 + r * 31 + Math.cos(t * 21 + c * 2 + r) * vib;
+                            ctx.fillStyle = `rgb(${rCol}, 130, ${bCol})`;
+                            ctx.beginPath();
+                            ctx.arc(ax, ay, 8, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.font = '700 11.5px system-ui, sans-serif';
+                    ctx.fillText('Varmeenergi vandrer gennem metalvæggen →', 142, 232);
+                } else if (htMode === 'convection') {
+                    // Gryde / tank med varmekilde i bunden og cirkulerende partikler
+                    ctx.strokeStyle = '#94a3b8';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(110, 34, 300, 175);
+
+                    // Varmekilde i bunden
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(160, 214, 200, 12);
+                    ctx.fillStyle = '#fca5a5';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('Varmekilde (opvarmer bunden)', 180, 242);
+
+                    const cx = 260, cy = 122;
+                    htConvParticles.forEach((p, idx) => {
+                        p.angle = (p.angle + dt * 1.4) % (Math.PI * 2);
+                        const dir = idx % 2 === 0 ? 1 : -1;
+                        const rx = dir * 68 * p.ring;
+                        const px = cx + rx + Math.cos(p.angle) * (46 * p.ring) * dir;
+                        const py = cy + Math.sin(p.angle) * (66 * p.ring);
+                        const warmth = (py - 40) / 165; // 0 top (varm), 1 bund
+                        ctx.fillStyle = warmth < 0.45 ? '#fb923c' : '#38bdf8';
+                        ctx.beginPath();
+                        ctx.arc(px, py, 5, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('Varm væske stiger op i midten • Kold synker ned langs siderne', 102, 22);
+                } else {
+                    // Varmestråling: Sol / varmelampe -> Infrarøde bølger -> Modtager
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.beginPath();
+                    ctx.arc(85, 125, 38, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fef3c7';
+                    ctx.font = '800 12px system-ui, sans-serif';
+                    ctx.fillText('Varmekilde', 54, 182);
+
+                    // Infrarøde bølger
+                    [85, 125, 165].forEach((wy, idx) => {
+                        ctx.strokeStyle = '#fb7185';
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        for (let x = 138; x <= 375; x += 4) {
+                            const y = wy + Math.sin(x * 0.08 - t * 8 + idx) * 7;
+                            if (x === 138) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                        }
+                        ctx.stroke();
+                    });
+
+                    ctx.fillStyle = '#fda4af';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText('Infrarød stråling (kræver intet medium)', 162, 54);
+
+                    // Modtagerplade
+                    ctx.fillStyle = '#334155';
+                    ctx.strokeStyle = '#fb7185';
+                    ctx.lineWidth = 2.5;
+                    ctx.fillRect(395, 55, 42, 140);
+                    ctx.strokeRect(395, 55, 42, 140);
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.fillText('Modtager', 392, 214);
+                }
+            }
+
+            /* -----------------------------------------
+               6. VISKOSITET & REYNOLDSTAL
+               ----------------------------------------- */
+            const reFluids = {
+                water: { mu: 0.0010, rho: 998, color: '#38bdf8' },
+                milk:  { mu: 0.0021, rho: 1030, color: '#f8fafc' },
+                oil:   { mu: 0.0650, rho: 920, color: '#fbbf24' },
+                syrup: { mu: 0.5000, rho: 1350, color: '#d97706' }
+            };
+            const reState = {
+                re: 35000,
+                v: 1.0,
+                dMm: 35,
+                fluid: 'water',
+                particles: Array.from({ length: 48 }, (_, i) => ({
+                    x: (i * 23) % 520,
+                    ry: ((i * 29) % 100) / 100,
+                    phase: i * 0.7
+                }))
+            };
+
+            window.procUpdateReynolds = function() {
+                const fKey = document.getElementById('proc-re-fluid').value;
+                const v = parseFloat(document.getElementById('proc-re-v').value);
+                const dMm = parseFloat(document.getElementById('proc-re-d').value);
+                reState.fluid = fKey;
+                reState.v = v;
+                reState.dMm = dMm;
+
+                document.getElementById('proc-re-v-lbl').textContent = v.toFixed(2).replace('.', ',') + ' m/s';
+                document.getElementById('proc-re-d-lbl').textContent = dMm + ' mm';
+
+                const f = reFluids[fKey];
+                const dM = dMm / 1000;
+                const re = (f.rho * v * dM) / f.mu;
+                reState.re = re;
+
+                const area = Math.PI * Math.pow(dM / 2, 2);
+                const flowM3h = area * v * 3600;
+
+                document.getElementById('proc-re-val').textContent = Math.round(re).toLocaleString('da-DK');
+                document.getElementById('proc-re-flow').textContent = flowM3h.toFixed(1).replace('.', ',') + ' m³/h';
+
+                const regEl = document.getElementById('proc-re-regime');
+                if (re < 2300) {
+                    regEl.textContent = 'Laminær (< 2300)';
+                    regEl.style.color = '#38bdf8';
+                } else if (re <= 4000) {
+                    regEl.textContent = 'Overgang (2300–4000)';
+                    regEl.style.color = '#fbbf24';
+                } else {
+                    regEl.textContent = 'Turbulent (> 4000)';
+                    regEl.style.color = '#4ade80';
+                }
+            };
+
+            function drawReynoldsCanvas(dt, t) {
+                const canvas = document.getElementById('proc-re-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+
+                const pipeH = 65 + (reState.dMm / 100) * 135;
+                const pipeY = (H - pipeH) / 2;
+
+                // Rørvægge
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(20, pipeY - 12, W - 40, 12);
+                ctx.fillRect(20, pipeY + pipeH, W - 40, 12);
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.7)';
+                ctx.fillRect(20, pipeY, W - 40, pipeH);
+
+                const f = reFluids[reState.fluid];
+                const turbFactor = reState.re < 2300 ? 0 : Math.min(1, (reState.re - 2300) / 5000);
+
+                reState.particles.forEach(p => {
+                    // Parabolsk hastighedsprofil ved laminær strømning (hurtigst i midten)
+                    const distCenter = Math.abs(p.ry - 0.5) * 2;
+                    const profileMult = turbFactor < 0.3 ? (1.3 - 0.85 * distCenter * distCenter) : (1.05 - 0.25 * distCenter);
+                    const pxSpeed = (35 + reState.v * 65) * profileMult;
+
+                    p.x = (p.x + pxSpeed * dt) % (W - 50);
+                    const swirl = turbFactor * Math.sin(t * 9 + p.x * 0.06 + p.phase) * (pipeH * 0.22);
+                    const py = Math.max(pipeY + 8, Math.min(pipeY + pipeH - 8, pipeY + 10 + p.ry * (pipeH - 20) + swirl));
+
+                    ctx.fillStyle = f.color;
+                    ctx.beginPath();
+                    ctx.arc(25 + p.x, py, 4.2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '700 11.5px system-ui, sans-serif';
+                ctx.fillText(
+                    reState.re < 2300
+                        ? 'Glatte parallelle strømlinjer (hurtigst i midten, langsomst ved væggen)'
+                        : 'Kraftig opblanding og hvirvler helt ud til rørvæggen (god varmeoverførsel & CIP)',
+                    24,
+                    26
+                );
+            }
+
+            /* -----------------------------------------
+               7. FRIKTION (TRÆK OVER FLADE)
+               ----------------------------------------- */
+            const frSurfaces = {
+                ice:       { muS: 0.05, muK: 0.03, color: '#38bdf8', label: 'Våd is' },
+                steel:     { muS: 0.15, muK: 0.10, color: '#94a3b8', label: 'Olieret stål' },
+                wood:      { muS: 0.50, muK: 0.35, color: '#d97706', label: 'Træbord' },
+                sandpaper: { muS: 0.85, muK: 0.70, color: '#f97316', label: 'Sandpapir' }
+            };
+            const frState = {
+                surface: 'wood',
+                mass: 5.0,
+                pull: 15,
+                x: 80,
+                v: 0,
+                heatJ: 0
+            };
+
+            window.procUpdateFrictionParams = function() {
+                frState.surface = document.getElementById('proc-fr-surface').value;
+                frState.mass = parseFloat(document.getElementById('proc-fr-m').value);
+                frState.pull = parseFloat(document.getElementById('proc-fr-pull').value);
+
+                document.getElementById('proc-fr-m-lbl').textContent = frState.mass.toFixed(1).replace('.', ',') + ' kg';
+                document.getElementById('proc-fr-pull-lbl').textContent = frState.pull + ' N';
+            };
+
+            window.procResetFriction = function() {
+                frState.x = 80;
+                frState.v = 0;
+                frState.heatJ = 0;
+            };
+
+            function drawFrictionCanvas(dt) {
+                const canvas = document.getElementById('proc-fr-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                const g = 9.82;
+                const s = frSurfaces[frState.surface];
+                const fn = frState.mass * g;
+                const fMax = s.muS * fn;
+                const fKin = s.muK * fn;
+
+                let fCur = 0;
+                if (frState.v > 0.02 || frState.pull > fMax) {
+                    // Glider
+                    fCur = fKin;
+                    const netF = frState.pull - fKin;
+                    const acc = netF / frState.mass;
+                    frState.v = Math.max(0, frState.v + acc * dt);
+                    const dxMeters = frState.v * dt;
+                    frState.x += dxMeters * 45;
+                    frState.heatJ += fKin * dxMeters;
+                    if (frState.x > W - 130) frState.x = 70;
+                } else {
+                    // Hvilefriktion balancerer trækkraften
+                    frState.v = 0;
+                    fCur = frState.pull;
+                }
+
+                document.getElementById('proc-fr-fmax').textContent = fMax.toFixed(1).replace('.', ',') + ' N';
+                document.getElementById('proc-fr-fcur').textContent = fCur.toFixed(1).replace('.', ',') + ' N';
+                document.getElementById('proc-fr-state').textContent = frState.v > 0.02
+                    ? `Glider (${frState.v.toFixed(1).replace('.', ',')} m/s)`
+                    : 'Står stille (hvile)';
+                document.getElementById('proc-fr-heat').textContent = Math.round(frState.heatJ) + ' J';
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+
+                const floorY = 225;
+                // Underlag
+                ctx.fillStyle = s.color;
+                ctx.fillRect(20, floorY, W - 40, 26);
+
+                // Lod
+                const boxW = 84, boxH = 58;
+                const bx = frState.x;
+                const by = floorY - boxH;
+                ctx.fillStyle = '#334155';
+                ctx.strokeStyle = '#f8fafc';
+                ctx.lineWidth = 2;
+                ctx.fillRect(bx, by, boxW, boxH);
+                ctx.strokeRect(bx, by, boxW, boxH);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 13px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(frState.mass.toFixed(1).replace('.', ',') + ' kg', bx + boxW / 2, by + 34);
+                ctx.textAlign = 'left';
+
+                // Varmeglød under klodsen
+                if (frState.heatJ > 5) {
+                    const glow = Math.min(0.85, frState.heatJ / 400);
+                    ctx.fillStyle = `rgba(239, 68, 68, ${glow})`;
+                    ctx.fillRect(bx + 4, floorY - 3, boxW - 8, 6);
+                }
+
+                // Kræftpile: Trækkraft (højre, grøn) og Friktion (venstre, rød)
+                if (frState.pull > 0) {
+                    const pLen = Math.min(140, frState.pull * 1.1);
+                    const py = by + boxH / 2;
+                    ctx.strokeStyle = '#4ade80';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.moveTo(bx + boxW, py); ctx.lineTo(bx + boxW + pLen, py); ctx.stroke();
+                    ctx.fillStyle = '#4ade80';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText(`F_træk = ${frState.pull} N`, bx + boxW + 6, py - 8);
+                }
+
+                if (fCur > 0.2) {
+                    const fLen = Math.min(140, fCur * 1.1);
+                    const fy = floorY - 12;
+                    ctx.strokeStyle = '#f87171';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.moveTo(bx, fy); ctx.lineTo(Math.max(24, bx - fLen), fy); ctx.stroke();
+                    ctx.fillStyle = '#fca5a5';
+                    ctx.font = '700 11px system-ui, sans-serif';
+                    ctx.fillText(`F_f = ${fCur.toFixed(1)} N`, Math.max(24, bx - fLen), fy - 8);
+                }
+            }
+
+            /* -----------------------------------------
+               FANESKIFT & ANIMATIONSLOOP
+               ----------------------------------------- */
+            window.procSwitchTab = function(tab) {
+                procActiveTab = tab;
+                document.querySelectorAll('.proc-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.proctab === tab);
+                });
+                document.querySelectorAll('.proc-pane').forEach(pane => {
+                    pane.classList.toggle('active', pane.id === 'proc-pane-' + tab);
+                });
+
+                if (tab === 'thermo') procUpdateThermo();
+                else if (tab === 'eq') procUpdateEqParams();
+                else if (tab === 'adiabatic') procUpdateAdiabatic();
+                else if (tab === 'mass') procUpdateMassBalance();
+                else if (tab === 'heat') procUpdateTempMix();
+                else if (tab === 'reynolds') procUpdateReynolds();
+                else if (tab === 'friction') procUpdateFrictionParams();
+            };
+
+            function procAnimationLoop(ts) {
+                if (!procLastTs) procLastTs = ts;
+                const dt = Math.min(0.05, (ts - procLastTs) / 1000);
+                procLastTs = ts;
+                const t = ts / 1000;
+
+                const labView = document.getElementById('process-lab-view');
+                if (labView && labView.classList.contains('active')) {
+                    if (procActiveTab === 'thermo' && thState.running) {
+                        thState.progress = Math.min(1, thState.progress + dt * 0.55);
+                        if (thState.progress > 0.45) {
+                            thState.envTemp += (thState.targetTemp - thState.envTemp) * Math.min(1, dt * 3.0);
+                        }
+                        if (thState.progress >= 1 && Math.abs(thState.targetTemp - thState.envTemp) < 0.1) {
+                            thState.envTemp = thState.targetTemp;
+                            thState.running = false;
+                        }
+                        procUpdateThermo();
+                    } else if (procActiveTab === 'eq') {
+                        drawEqCanvas(dt);
+                    } else if (procActiveTab === 'adiabatic') {
+                        drawAdiCanvas(dt);
+                    } else if (procActiveTab === 'heat') {
+                        drawHeatTransferCanvas(dt, t);
+                    } else if (procActiveTab === 'reynolds') {
+                        drawReynoldsCanvas(dt, t);
+                    } else if (procActiveTab === 'friction') {
+                        drawFrictionCanvas(dt);
+                    }
+                }
+                requestAnimationFrame(procAnimationLoop);
+            }
+
+            // Initialiser ved åbning af visningen
+            const procViewEl = document.getElementById('process-lab-view');
+            if (procViewEl) {
+                const obs = new MutationObserver(() => {
+                    if (procViewEl.classList.contains('active')) {
+                        procSwitchTab(procActiveTab);
+                    }
+                });
+                obs.observe(procViewEl, { attributes: true, attributeFilter: ['class'] });
+                if (procViewEl.classList.contains('active')) {
+                    procSwitchTab(procActiveTab);
+                }
+            }
+
+            requestAnimationFrame(procAnimationLoop);
         })();
     </script>
 </body>
