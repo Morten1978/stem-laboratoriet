@@ -1459,9 +1459,9 @@
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
             color: #334155;
-            padding: 8px 12px;
+            padding: 8px 11px;
             border-radius: 8px;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -1469,21 +1469,17 @@
             text-align: center;
         }
         .proc-tab:hover {
-            border-color: #d97706;
-            color: #b45309;
+            border-color: #ea580c;
+            color: #c2410c;
         }
         .proc-tab.active {
-            background: #d97706;
-            border-color: #b45309;
+            background: #ea580c;
+            border-color: #c2410c;
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
         }
-        .proc-pane {
-            display: none;
-        }
-        .proc-pane.active {
-            display: block;
-        }
+        .proc-pane { display: none; }
+        .proc-pane.active { display: block; }
         .proc-grid {
             display: grid;
             grid-template-columns: 1.25fr 0.95fr;
@@ -1499,7 +1495,6 @@
             border-radius: 12px;
             padding: 12px;
             color: #f8fafc;
-            position: relative;
         }
         .proc-stage-card svg,
         .proc-stage-card canvas {
@@ -1519,7 +1514,7 @@
         }
         .proc-ctrl-card h4 {
             margin: 0;
-            color: #b45309;
+            color: #c2410c;
             font-size: 1.04rem;
             border-bottom: 1.5px solid #e2e8f0;
             padding-bottom: 6px;
@@ -1534,16 +1529,15 @@
         }
         .proc-ctrl input[type="range"] {
             width: 100%;
-            accent-color: #d97706;
+            accent-color: #ea580c;
             cursor: pointer;
         }
-        .proc-ctrl select,
-        .proc-ctrl input[type="number"] {
+        .proc-ctrl select {
             width: 100%;
             padding: 6px 9px;
             border: 1.5px solid #cbd5e1;
             border-radius: 7px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             background: #f8fafc;
             color: #0f172a;
@@ -1562,26 +1556,26 @@
             color: #1e293b;
             padding: 7px 10px;
             border-radius: 8px;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s;
         }
         .proc-btn:hover { background: #e2e8f0; }
         .proc-btn.active {
-            background: #fef3c7;
-            border-color: #d97706;
-            color: #92400e;
+            background: #ffedd5;
+            border-color: #ea580c;
+            color: #9a3412;
         }
         .proc-btn.primary {
-            background: #d97706;
-            border-color: #b45309;
+            background: #ea580c;
+            border-color: #c2410c;
             color: #ffffff;
         }
-        .proc-btn.primary:hover { background: #b45309; }
+        .proc-btn.primary:hover { background: #c2410c; }
         .proc-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
             gap: 8px;
             margin-top: 10px;
         }
@@ -1589,34 +1583,32 @@
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 8px;
-            padding: 8px 10px;
+            padding: 8px 9px;
             text-align: center;
         }
         .proc-kpi-lbl {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: #94a3b8;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
         .proc-kpi-val {
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             font-weight: 800;
-            color: #fbbf24;
+            color: #fb923c;
             margin-top: 2px;
         }
         .proc-info-box {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-left: 4px solid #d97706;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-left: 4px solid #ea580c;
             border-radius: 0 8px 8px 0;
             padding: 10px 12px;
-            font-size: 0.84rem;
-            color: #78350f;
+            font-size: 0.83rem;
+            color: #7c2d12;
             line-height: 1.45;
         }
-        .proc-info-box strong {
-            color: #92400e;
-        }
+        .proc-info-box strong { color: #9a3412; }
         .proc-subsplit {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1696,10 +1688,10 @@
                     <p>Byg kredsløb med LED, summer, knap og servo – med kodeblokke og ægte Arduino C++.</p>
                 </div>
 
-                <div class="category-card" onclick="showView('process-lab-view')" style="background: #fffbeb; border: 2px solid #fcd34d;">
+                <div class="category-card" onclick="showView('proces-lab-view')" style="background: #fff7ed; border: 2px solid #fdba74;">
                     <div class="category-icon">⚙️</div>
-                    <h3 style="color: #b45309; font-size: 1.25rem;">Proces, Energi &amp; Fysik-lab</h3>
-                    <p>Eksoterm/endoterm, ligevægt, adiabatisk, massebalance, temperaturblanding, Reynoldstal &amp; friktion.</p>
+                    <h3 style="color: #c2410c; font-size: 1.25rem;">Proces, Energi &amp; Fysik-lab</h3>
+                    <p>Eksoterm/endoterm, kemisk ligevægt, adiabatisk proces, massebalance, temperaturblanding, Reynoldstal og friktion.</p>
                 </div>
             </div>
 
@@ -2267,6 +2259,42 @@
                         </li>
                     </ul>
                 </div>
+
+                <!-- 7. KLASSISKE HUSKEREGLER & LABORATORIESIKKERHED -->
+                <div class="nerd-box" style="border-left-color: #dc2626; background: #fef2f2;">
+                    <h4 style="color: #b91c1c;">💡 Klassiske Huskeregler &amp; Laboratoriesikkerhed</h4>
+                    <p style="margin-bottom: 10px;">Korte, praktiske tommelfingerregler fra kemi-, fysik- og procesverdenen:</p>
+                    <ul>
+                        <li>
+                            <strong>🧪 Syre i vand – aldrig vand i syre (SIV):</strong><br>
+                            Opløsning af koncentreret syre i vand er kraftigt <em>eksoterm</em>. Hælder du vand i syre, ligger det lettere vand øverst og kan koge eksplosivt op og sprøjte syre. Hæld altid syren langsomt ned i en stor mængde vand under omrøring.
+                        </li>
+                        <li>
+                            <strong>🔥 Varme stiger op – kulde falder ned (Konvektion):</strong><br>
+                            Varm luft og varm væske udvider sig, får lavere massefylde (<code>&rho;</code>) og stiger opad, mens koldere væske eller luft synker ned.
+                        </li>
+                        <li>
+                            <strong>⚡ Strømmen deler sig i parallelkoblinger:</strong><br>
+                            I en parallelkobling løber der strøm i alle grene, men mest dér hvor modstanden er mindst (<code>I = U / R</code>).
+                        </li>
+                        <li>
+                            <strong>🦠 Hold maden ude af farezonen (5 &deg;C – 65 &deg;C):</strong><br>
+                            Under 5 &deg;C (køleskab) bremses bakterievæksten kraftigt, og over 75 &deg;C dræbes vegetative bakterier. Mellem 5 &deg;C og 65 &deg;C deler bakterier sig eksponentielt.
+                        </li>
+                        <li>
+                            <strong>🧼 1,5 m/s og SACT-cirklen i rengøring (CIP):</strong><br>
+                            Effektiv rengøring i procesanlæg kræver samspil mellem <strong>S</strong>puling/mekanik (min. 1,5 m/s i rør), <strong>A</strong>ktiv kemi, <strong>C</strong>ontact time (tid) og <strong>T</strong>emperatur.
+                        </li>
+                        <li>
+                            <strong>⚛️ Ædelgasreglen (8-tallet – og 2 for brint):</strong><br>
+                            Atomer danner kemiske bindinger for at fylde deres yderste skal (oktet), ligesom ædelgasserne i gruppe 18.
+                        </li>
+                        <li>
+                            <strong>🔋 OIL RIG (Redox-reaktioner):</strong><br>
+                            <em>Oxidation Is Loss</em> (afgivelse af elektroner) &nbsp;|&nbsp; <em>Reduction Is Gain</em> (optagelse af elektroner).
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -2545,33 +2573,33 @@
                             </div>
 
                             <div class="ard-serial-box">
-                                <div class="ard-serial-header">
-                                    <span>📟 Serial Monitor (9600 baud)</span>
-                                    <button class="ard-serial-clear-btn" onclick="ardClearSerial()">Ryd</button>
-                                </div>
-                                <div id="ard-serial-output"></div>
-                            </div>
+                        <div class="ard-serial-header">
+                            <span>📟 Serial Monitor (9600 baud)</span>
+                            <button class="ard-serial-clear-btn" onclick="ardClearSerial()">Ryd</button>
                         </div>
+                        <div id="ard-serial-output"></div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
         <!-- PROCES, ENERGI & FYSIK-LAB VISNING -->
-        <div id="process-lab-view" class="view">
+        <div id="proces-lab-view" class="view">
             <button class="back-btn" onclick="showView('home-view')">⬅ Tilbage til oversigt</button>
             <div class="card">
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px;">
                     <h2 style="border: none; margin: 0; padding: 0;">⚙️ Proces, Energi &amp; Fysik-lab</h2>
-                    <button class="print-btn" style="margin-top: 0; background: #b45309;" onclick="showView('nerd-view')">📚 Gå til Formelsamling &rarr;</button>
+                    <button class="print-btn" style="margin-top: 0; background: #c2410c;" onclick="showView('nerd-view')">📚 Gå til Formelsamling &amp; Huskeregler &rarr;</button>
                 </div>
                 <p style="font-size: 0.94rem; color: #475569; margin-top: 0;">
-                    Udforsk praktisk procesfysik og termodynamik: Skru på parametre, kør reaktioner og se hvordan energi, varme, strømning og kræfter opfører sig i virkeligheden.
+                    Udforsk praktisk procesfysik og termodynamik: Skru på parametre, kør reaktioner og se hvordan energi, varme, strømning og friktion opfører sig i virkeligheden.
                 </p>
 
                 <div class="proc-workshop">
-                    <div class="proc-tabs" id="proc-tabs-bar">
-                        <button class="proc-tab active" data-proctab="thermo" onclick="procSwitchTab('thermo')">🔥 1. Eksoterm &amp; Endoterm</button>
+                    <div class="proc-tabs">
+                        <button class="proc-tab active" data-proctab="thermo" onclick="procSwitchTab('thermo')">🔥 1. Eksoterm &amp; Endoterm (&Delta;H)</button>
                         <button class="proc-tab" data-proctab="eq" onclick="procSwitchTab('eq')">⚖️ 2. Kemisk Ligevægt</button>
                         <button class="proc-tab" data-proctab="adiabatic" onclick="procSwitchTab('adiabatic')">🧊 3. Adiabatisk vs. Isoterm</button>
                         <button class="proc-tab" data-proctab="mass" onclick="procSwitchTab('mass')">🛢️ 4. Massebalance</button>
@@ -2604,7 +2632,7 @@
                             <div class="proc-ctrl-card">
                                 <h4>🔥 Energidiagram &amp; Varmeudveksling</h4>
                                 <div class="proc-ctrl">
-                                    <label><span>Vælg reaktionstype:</span></label>
+                                    <label><span>Reaktionstype:</span></label>
                                     <div class="proc-btn-row">
                                         <button id="proc-btn-exo" class="proc-btn active" onclick="procSetThermoType('exo')">🔥 Eksoterm (&Delta;H &lt; 0)</button>
                                         <button id="proc-btn-endo" class="proc-btn" onclick="procSetThermoType('endo')">❄️ Endoterm (&Delta;H &gt; 0)</button>
@@ -2612,10 +2640,10 @@
                                 </div>
 
                                 <div class="proc-ctrl">
-                                    <label><span>Hverdagseksempel:</span></label>
+                                    <label><span>Praktisk eksempel:</span></label>
                                     <select id="proc-th-example" onchange="procApplyThermoPreset()">
+                                        <option value="siv">🧪 Syre i vand – SIV (Eksoterm opløsning)</option>
                                         <option value="handwarmer">🔥 Håndvarmer / Forbrænding (Eksoterm)</option>
-                                        <option value="neutralization">🧪 Syre + Base vulkan (Eksoterm)</option>
                                         <option value="coldpack">❄️ Koldtvands-kølepose (Endoterm)</option>
                                         <option value="photosynthesis">🌱 Fotosyntese i planter (Endoterm)</option>
                                     </select>
@@ -2623,16 +2651,14 @@
 
                                 <div class="proc-ctrl">
                                     <label style="justify-content: flex-start; gap: 8px; cursor: pointer;">
-                                        <input type="checkbox" id="proc-th-cat" onchange="procUpdateThermo()" style="accent-color:#d97706; width:16px; height:16px;">
-                                        <span>⚡ Tilsæt katalysator (sænker E<sub>a</sub>)</span>
+                                        <input type="checkbox" id="proc-th-cat" onchange="procUpdateThermo()" style="accent-color:#ea580c; width:16px; height:16px;">
+                                        <span>⚡ Slå katalysator til (sænker E<sub>a</sub>)</span>
                                     </label>
                                 </div>
 
                                 <button class="proc-btn primary" onclick="procTriggerReaction()">▶ Start reaktion (overvind E<sub>a</sub>)</button>
 
-                                <div class="proc-info-box" id="proc-th-info">
-                                    <strong>Eksoterm reaktion (&Delta;H &lt; 0):</strong> Produkterne har lavere kemisk energi end reaktanterne. Overskudsenergien frigives som <strong>varme til omgivelserne</strong>, så termometeret stiger. En katalysator sænker energibjerget (<em>E<sub>a</sub></em>), så reaktionen går hurtigere, men &Delta;H forbliver uændret.
-                                </div>
+                                <div class="proc-info-box" id="proc-th-info"></div>
                             </div>
                         </div>
                     </div>
@@ -2653,15 +2679,15 @@
                                     </div>
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Ligevægtsstatus</div>
-                                        <div class="proc-kpi-val" id="proc-eq-status" style="font-size:0.88rem;">Dynamisk balance</div>
+                                        <div class="proc-kpi-val" id="proc-eq-status" style="font-size:0.86rem;">Dynamisk balance</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="proc-ctrl-card">
-                                <h4>⚖️ Le Chateliers Princip</h4>
+                                <h4>⚖️ Kemisk Ligevægt (Le Chatelier)</h4>
                                 <div class="proc-ctrl">
-                                    <label><span>System:</span></label>
+                                    <label><span>Vælg reaktionssystem:</span></label>
                                     <div class="proc-btn-row">
                                         <button id="proc-eq-mode-gen" class="proc-btn active" onclick="procSetEqMode('general')">A + B &rightleftharpoons; C + varme</button>
                                         <button id="proc-eq-mode-soda" class="proc-btn" onclick="procSetEqMode('soda')">🫧 Sodavand: CO₂(aq) &rightleftharpoons; CO₂(g)</button>
@@ -2679,12 +2705,12 @@
                                 </div>
 
                                 <div class="proc-btn-row">
-                                    <button class="proc-btn" onclick="procPulseEq('addA')">➕ Tilsæt mere A / CO₂(aq)</button>
+                                    <button class="proc-btn" onclick="procPulseEq('addA')">➕ Tilsæt reaktant (A / CO₂)</button>
                                     <button class="proc-btn" onclick="procPulseEq('openCap')">🍾 Åbn kapsel (trykfald)</button>
                                 </div>
 
                                 <div class="proc-info-box" id="proc-eq-info">
-                                    <strong>Dynamisk ligevægt:</strong> Frem- og tilbagereaktionen sker samtidig med samme hastighed. Hvis du øger temperaturen i en eksoterm reaktion, skubbes ligevægten mod venstre (reaktanter) for at "forbruge" varmen.
+                                    <strong>Dynamisk ligevægt:</strong> Frem- og tilbagereaktionen sker samtidig med samme hastighed (se live-grafen nederst i feltet). Ændrer du temperatur, tryk eller koncentration, forskubbes ligevægten for at modvirke indgrebet.
                                 </div>
                             </div>
                         </div>
@@ -2702,7 +2728,7 @@
                                     </div>
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Tryk (p)</div>
-                                        <div class="proc-kpi-val" id="proc-adi-press">1,0 bar</div>
+                                        <div class="proc-kpi-val" id="proc-adi-press">1,00 bar</div>
                                     </div>
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Varmeudveksling (Q)</div>
@@ -2716,9 +2742,9 @@
                             </div>
 
                             <div class="proc-ctrl-card">
-                                <h4>🧊 Stempelcylinder: Q = 0 vs. T = konstant</h4>
+                                <h4>🧊 Adiabatisk (Q = 0) vs. Isoterm</h4>
                                 <div class="proc-ctrl">
-                                    <label><span>Termisk betingelse:</span></label>
+                                    <label><span>Termisk proces:</span></label>
                                     <div class="proc-btn-row">
                                         <button id="proc-adi-btn-adi" class="proc-btn active" onclick="procSetAdiMode('adiabatic')">🧱 Adiabatisk (Q = 0)</button>
                                         <button id="proc-adi-btn-iso" class="proc-btn" onclick="procSetAdiMode('isothermal')">🌡️ Isoterm (T = konst.)</button>
@@ -2726,7 +2752,7 @@
                                 </div>
 
                                 <div class="proc-ctrl">
-                                    <label><span>Mekanisk virkningsgrad (Friktion):</span></label>
+                                    <label><span>Tabsfrihed (Reversibilitet):</span></label>
                                     <div class="proc-btn-row">
                                         <button id="proc-adi-btn-ideal" class="proc-btn active" onclick="procSetAdiFriction(false)">✨ Isentropisk (tabsfri, dS = 0)</button>
                                         <button id="proc-adi-btn-real" class="proc-btn" onclick="procSetAdiFriction(true)">⚙️ Reel med friktion (dS &gt; 0)</button>
@@ -2734,7 +2760,7 @@
                                 </div>
 
                                 <div class="proc-ctrl">
-                                    <label><span>Cylindervolumen (træk i stemplet):</span><span id="proc-adi-vol-lbl">100 %</span></label>
+                                    <label><span>Cylindervolumen (stemplet):</span><span id="proc-adi-vol-lbl">100 %</span></label>
                                     <input type="range" id="proc-adi-vol" min="30" max="140" value="100" oninput="procUpdateAdiabatic()">
                                 </div>
 
@@ -2743,8 +2769,8 @@
                                     <button class="proc-btn" onclick="procAnimatePiston(135)">⬆️ Hurtig ekspansion (Sky)</button>
                                 </div>
 
-                                <div class="proc-info-box" id="proc-adi-info">
-                                    <strong>Vigtig forskel:</strong> <em>Adiabatisk</em> betyder, at der <strong>ingen varmeudveksling er med omgivelserne (Q = 0)</strong> – ikke at processen er uden mekanisk tab! Ved en <em>reel</em> adiabatisk proces omdanner indre friktion ekstra arbejde til varme, så entropien stiger (<em>dS &gt; 0</em>). Kun en reversibel, adiabatisk proces er <em>isentropisk</em> (<em>dS = 0</em>).
+                                <div class="proc-info-box">
+                                    <strong>Adiabatisk &ne; uden mekanisk tab:</strong> <em>Adiabatisk</em> betyder, at der <strong>ingen varmeudveksling er med omgivelserne (Q = 0)</strong>. Ved en <em>reel</em> adiabatisk proces omdanner friktion og hvirvler ekstra mekanisk arbejde til varme, så entropien stiger (<em>dS &gt; 0</em>) og nyttig energi (eksergi) tabes. Kun en reversibel adiabatisk proces er <em>isentropisk</em> (<em>dS = 0</em>).
                                 </div>
                             </div>
                         </div>
@@ -2754,44 +2780,52 @@
                     <div id="proc-pane-mass" class="proc-pane">
                         <div class="proc-grid">
                             <div class="proc-stage-card">
-                                <svg id="proc-mass-svg" viewBox="0 0 560 330"></svg>
+                                <canvas id="proc-mass-canvas" width="560" height="320"></canvas>
                                 <div class="proc-kpi-grid">
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Samlet Indløb</div>
-                                        <div class="proc-kpi-val" id="proc-mb-in">1000 kg/h</div>
+                                        <div class="proc-kpi-val" id="proc-mb-in">1.000 kg/h</div>
                                     </div>
                                     <div class="proc-kpi">
-                                        <div class="proc-kpi-lbl">Udløbskonc. (c<sub>ud</sub>)</div>
+                                        <div class="proc-kpi-lbl">Udløbsflow</div>
+                                        <div class="proc-kpi-val" id="proc-mb-out">1.000 kg/h</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">Blandingskonc. (c<sub>ud</sub>)</div>
                                         <div class="proc-kpi-val" id="proc-mb-conc">6,0 %</div>
                                     </div>
                                     <div class="proc-kpi">
-                                        <div class="proc-kpi-lbl">Akkumulering (dm/dt)</div>
+                                        <div class="proc-kpi-lbl">Akkumulering</div>
                                         <div class="proc-kpi-val" id="proc-mb-acc">0 kg/h</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="proc-ctrl-card">
-                                <h4>🛢️ Kontinuitet &amp; Blandingsbalance</h4>
+                                <h4>🛢️ Massebalance: Ind &minus; Ud = Akkumulering</h4>
                                 <div class="proc-ctrl">
-                                    <label><span>Strøm 1 (Koncentrat) flow:</span><span id="proc-mb-m1-lbl">400 kg/h</span></label>
+                                    <label><span>Indløb 1 flow (ṁ₁):</span><span id="proc-mb-m1-lbl">400 kg/h</span></label>
                                     <input type="range" id="proc-mb-m1" min="0" max="1000" step="25" value="400" oninput="procUpdateMassBalance()">
                                 </div>
                                 <div class="proc-ctrl">
-                                    <label><span>Strøm 1 koncentration (c₁):</span><span id="proc-mb-c1-lbl">15 %</span></label>
+                                    <label><span>Indløb 1 koncentration (c₁):</span><span id="proc-mb-c1-lbl">15 %</span></label>
                                     <input type="range" id="proc-mb-c1" min="0" max="50" step="1" value="15" oninput="procUpdateMassBalance()">
                                 </div>
                                 <div class="proc-ctrl">
-                                    <label><span>Strøm 2 (Fortynding) flow:</span><span id="proc-mb-m2-lbl">600 kg/h</span></label>
+                                    <label><span>Indløb 2 flow (ṁ₂):</span><span id="proc-mb-m2-lbl">600 kg/h</span></label>
                                     <input type="range" id="proc-mb-m2" min="0" max="1000" step="25" value="600" oninput="procUpdateMassBalance()">
                                 </div>
                                 <div class="proc-ctrl">
-                                    <label><span>Udløbspumpe (ṁ<sub>ud</sub>):</span><span id="proc-mb-mout-lbl">1000 kg/h</span></label>
+                                    <label><span>Indløb 2 koncentration (c₂):</span><span id="proc-mb-c2-lbl">0 %</span></label>
+                                    <input type="range" id="proc-mb-c2" min="0" max="50" step="1" value="0" oninput="procUpdateMassBalance()">
+                                </div>
+                                <div class="proc-ctrl">
+                                    <label><span>Udløbspumpe (ṁ<sub>ud</sub>):</span><span id="proc-mb-mout-lbl">1.000 kg/h</span></label>
                                     <input type="range" id="proc-mb-mout" min="0" max="2000" step="25" value="1000" oninput="procUpdateMassBalance()">
                                 </div>
 
-                                <div class="proc-info-box" id="proc-mb-info">
-                                    <strong>Massebalance:</strong> <code>ṁ₁ + ṁ₂ &minus; ṁ_ud = dm/dt</code>. Når indløb = udløb, er tanken i <strong>stationær drift</strong> (konstant niveau). Komponentbalancen giver blandingens koncentration: <code>c_ud = (ṁ₁·c₁ + ṁ₂·c₂) / (ṁ₁ + ṁ₂)</code>.
+                                <div class="proc-info-box">
+                                    <strong>Total- og komponentbalance:</strong> <code>ṁ₁ + ṁ₂ &minus; ṁ_ud = dm/dt</code>. Ved stationær drift (<code>dm/dt = 0</code>) er tankniveauet konstant, og udløbskoncentrationen er <code>c_ud = (ṁ₁·c₁ + ṁ₂·c₂) / (ṁ₁ + ṁ₂)</code>.
                                 </div>
                             </div>
                         </div>
@@ -2805,10 +2839,10 @@
                                 <div class="proc-kpi-grid">
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Handling</div>
-                                        <div class="proc-kpi-val" id="proc-mix-action" style="font-size:0.9rem;">Opvarmning (+)</div>
+                                        <div class="proc-kpi-val" id="proc-mix-action" style="font-size:0.88rem;">Hæv temp. (+)</div>
                                     </div>
                                     <div class="proc-kpi">
-                                        <div class="proc-kpi-lbl">Krævet mængde (m₂)</div>
+                                        <div class="proc-kpi-lbl">Tilsætning (m₂)</div>
                                         <div class="proc-kpi-val" id="proc-mix-m2">4,00 kg</div>
                                     </div>
                                     <div class="proc-kpi">
@@ -2825,11 +2859,11 @@
                             <div class="proc-ctrl-card">
                                 <h4>🌡️ Del A: Væske-i-væske Temperaturblanding</h4>
                                 <div class="proc-ctrl">
-                                    <label><span>Væsketype (specifik varmekapacitet c):</span></label>
+                                    <label><span>Væsketype &amp; varmekapacitet (c):</span></label>
                                     <select id="proc-mix-fluid" onchange="procUpdateTempMix()">
                                         <option value="4.186">💧 Vand (c = 4,186 kJ/(kg·K))</option>
-                                        <option value="3.93">🥛 Sødmælk (c = 3,93 kJ/(kg·K))</option>
-                                        <option value="2.00">🌻 Madolie (c = 2,00 kJ/(kg·K))</option>
+                                        <option value="3.93">🥛 Mælk (c = 3,93 kJ/(kg·K))</option>
+                                        <option value="2.00">🌻 Olie (c = 2,00 kJ/(kg·K))</option>
                                     </select>
                                 </div>
                                 <div class="proc-ctrl">
@@ -2849,8 +2883,8 @@
                                     <input type="range" id="proc-mix-t2" min="2" max="98" step="1" value="90" oninput="procUpdateTempMix()">
                                 </div>
 
-                                <div class="proc-info-box" id="proc-mix-info">
-                                    <strong>Formel:</strong> <code>m₂ = m₁ · (T_mål &minus; T₁) / (T₂ &minus; T_mål)</code>. For at <strong>hæve</strong> temperaturen skal T₂ være varmere end T<sub>mål</sub>; for at <strong>sænke</strong> temperaturen skal T₂ være koldere end T<sub>mål</sub>.
+                                <div class="proc-info-box">
+                                    <strong>Termisk energibalance:</strong> <code>m₁·c₁·T₁ + m₂·c₂·T₂ = (m₁·c₁ + m₂·c₂)·T_slut</code>. Ved samme væske fås <code>m₂ = m₁ · (T_mål &minus; T₁) / (T₂ &minus; T_mål)</code>.
                                 </div>
                             </div>
                         </div>
@@ -2868,7 +2902,7 @@
                                     <button id="proc-ht-btn-rad" class="proc-btn" onclick="procSetHeatTransferMode('radiation')">3. Stråling (Radiation)</button>
                                 </div>
                                 <div class="proc-info-box" id="proc-ht-info">
-                                    <strong>1. Varmeledning (Konduktion):</strong> Varmeenergi forplanter sig fra molekyle til molekyle gennem et fast stof (fx en rustfri stålvæg i en varmeveksler eller en grydebund), uden at selve stoffet flytter sig. Metaller leder varme langt hurtigere end plast og luft.
+                                    <strong>1. Varmeledning (Konduktion):</strong> Varmeenergi forplanter sig fra atom til atom gennem et fast stof (fx en rustfri stålvæg i en varmeveksler eller en grydebund), uden at selve stoffet flytter sig. Metaller leder varme langt hurtigere end plast og luft.
                                 </div>
                             </div>
                         </div>
@@ -2882,15 +2916,19 @@
                                 <div class="proc-kpi-grid">
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Reynoldstal (Re)</div>
-                                        <div class="proc-kpi-val" id="proc-re-val">35.000</div>
+                                        <div class="proc-kpi-val" id="proc-re-val">34.930</div>
                                     </div>
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Strømningsregime</div>
-                                        <div class="proc-kpi-val" id="proc-re-regime" style="font-size:0.88rem;">Turbulent</div>
+                                        <div class="proc-kpi-val" id="proc-re-regime" style="font-size:0.86rem;">Turbulent</div>
+                                    </div>
+                                    <div class="proc-kpi">
+                                        <div class="proc-kpi-lbl">CIP-hastighedskrav</div>
+                                        <div class="proc-kpi-val" id="proc-re-cip" style="font-size:0.86rem;">Under 1,5 m/s</div>
                                     </div>
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Volumenflow (Q)</div>
-                                        <div class="proc-kpi-val" id="proc-re-flow">7,1 m³/h</div>
+                                        <div class="proc-kpi-val" id="proc-re-flow">3,5 m³/h</div>
                                     </div>
                                 </div>
                             </div>
@@ -2898,17 +2936,17 @@
                             <div class="proc-ctrl-card">
                                 <h4>🌊 Rørstrømning: Re = (&rho; &middot; v &middot; D) / &mu;</h4>
                                 <div class="proc-ctrl">
-                                    <label><span>Væske &amp; Viskositet (&mu;):</span></label>
-                                    <select id="proc-re-fluid" onchange="procUpdateReynolds()">
-                                        <option value="water">💧 Vand 20 &deg;C (&mu; = 0,0010 Pa·s, &rho; = 998 kg/m³)</option>
-                                        <option value="milk">🥛 Mælk 5 &deg;C (&mu; = 0,0021 Pa·s, &rho; = 1030 kg/m³)</option>
-                                        <option value="oil">🌻 Madolie (&mu; = 0,065 Pa·s, &rho; = 920 kg/m³)</option>
-                                        <option value="syrup">🍯 Sirup (&mu; = 0,50 Pa·s, &rho; = 1350 kg/m³)</option>
+                                    <label><span>Forvalg af væske:</span></label>
+                                    <select id="proc-re-fluid" onchange="procApplyReynoldsPreset()">
+                                        <option value="water">💧 Vand 20 &deg;C (&rho; = 998 kg/m³, &mu; = 1,0 mPa·s)</option>
+                                        <option value="milk">🥛 Mælk 5 &deg;C (&rho; = 1030 kg/m³, &mu; = 2,1 mPa·s)</option>
+                                        <option value="oil">🌻 Madolie (&rho; = 920 kg/m³, &mu; = 65,0 mPa·s)</option>
+                                        <option value="syrup">🍯 Sirup (&rho; = 1350 kg/m³, &mu; = 500,0 mPa·s)</option>
                                     </select>
                                 </div>
 
                                 <div class="proc-ctrl">
-                                    <label><span>Strømningshastighed (v):</span><span id="proc-re-v-lbl">1,0 m/s</span></label>
+                                    <label><span>Strømningshastighed (v):</span><span id="proc-re-v-lbl">1,00 m/s</span></label>
                                     <input type="range" id="proc-re-v" min="0.05" max="4.0" step="0.05" value="1.0" oninput="procUpdateReynolds()">
                                 </div>
 
@@ -2917,8 +2955,18 @@
                                     <input type="range" id="proc-re-d" min="10" max="100" step="1" value="35" oninput="procUpdateReynolds()">
                                 </div>
 
-                                <div class="proc-info-box" id="proc-re-info">
-                                    <strong>Laminær vs. Turbulent:</strong> Ved <strong>Re &lt; 2300</strong> glider væsken i glatte, parallelle lag (laminær). Over <strong>Re &gt; 4000</strong> opstår hvirvler (turbulent). I fødevare- og procesanlæg kræver man turbulent strømning (ofte v &gt; 1,5 m/s) under CIP-rengøring for at skrubbe rørvæggen ren.
+                                <div class="proc-ctrl">
+                                    <label><span>Densitet (&rho;):</span><span id="proc-re-rho-lbl">998 kg/m³</span></label>
+                                    <input type="range" id="proc-re-rho" min="800" max="1400" step="2" value="998" oninput="procUpdateReynolds()">
+                                </div>
+
+                                <div class="proc-ctrl">
+                                    <label><span>Dynamisk viskositet (&mu;):</span><span id="proc-re-mu-lbl">1,0 mPa·s</span></label>
+                                    <input type="range" id="proc-re-mu" min="0.5" max="500" step="0.5" value="1.0" oninput="procUpdateReynolds()">
+                                </div>
+
+                                <div class="proc-info-box">
+                                    <strong>Fysik vs. CIP-praksis:</strong> Den fysiske grænse for turbulent strømning i et rør er <strong>Re &gt; 4.000</strong> (under 2.300 er strømningen laminær med parabolsk profil). I fødevare- og procesindustrien kræver man desuden <strong>minimum 1,5 m/s</strong> ved CIP-rengøring for at sikre tilstrækkelig forskydningsspænding (mekanisk skureeffekt) mod rørvæggen.
                                 </div>
                             </div>
                         </div>
@@ -2931,16 +2979,16 @@
                                 <canvas id="proc-fr-canvas" width="560" height="310"></canvas>
                                 <div class="proc-kpi-grid">
                                     <div class="proc-kpi">
-                                        <div class="proc-kpi-lbl">Hvilefriktion (F<sub>f,max</sub>)</div>
-                                        <div class="proc-kpi-val" id="proc-fr-fmax">24,5 N</div>
+                                        <div class="proc-kpi-lbl">Normalkraft (F<sub>N</sub>)</div>
+                                        <div class="proc-kpi-val" id="proc-fr-fn">49,1 N</div>
                                     </div>
                                     <div class="proc-kpi">
-                                        <div class="proc-kpi-lbl">Aktuel friktion (F<sub>f</sub>)</div>
-                                        <div class="proc-kpi-val" id="proc-fr-fcur">15,0 N</div>
+                                        <div class="proc-kpi-lbl">Hvilefriktion (F<sub>s,max</sub>)</div>
+                                        <div class="proc-kpi-val" id="proc-fr-fmax">22,1 N</div>
                                     </div>
                                     <div class="proc-kpi">
-                                        <div class="proc-kpi-lbl">Hastighed / Tilstand</div>
-                                        <div class="proc-kpi-val" id="proc-fr-state" style="font-size:0.88rem;">Står stille</div>
+                                        <div class="proc-kpi-lbl">Aktuel friktion / Acc.</div>
+                                        <div class="proc-kpi-val" id="proc-fr-fcur" style="font-size:0.86rem;">15,0 N | 0 m/s²</div>
                                     </div>
                                     <div class="proc-kpi">
                                         <div class="proc-kpi-lbl">Friktionsvarme</div>
@@ -2950,14 +2998,14 @@
                             </div>
 
                             <div class="proc-ctrl-card">
-                                <h4>🧱 Træk et objekt hen over en flade</h4>
+                                <h4>🧱 Friktion (Træk over en flade)</h4>
                                 <div class="proc-ctrl">
                                     <label><span>Underlag / Overfladepar:</span></label>
                                     <select id="proc-fr-surface" onchange="procUpdateFrictionParams()">
-                                        <option value="ice">🧊 Stål på våd is (&mu;ₛ = 0,05 | &mu;ₖ = 0,03)</option>
-                                        <option value="steel">🔩 Stål på olieret stål (&mu;ₛ = 0,15 | &mu;ₖ = 0,10)</option>
-                                        <option value="wood" selected>🪵 Træklods på træbord (&mu;ₛ = 0,50 | &mu;ₖ = 0,35)</option>
-                                        <option value="sandpaper">🏜️ Træklods på sandpapir (&mu;ₛ = 0,85 | &mu;ₖ = 0,70)</option>
+                                        <option value="ice">🧊 Is (&mu;ₛ = 0,05 | &mu;ₖ = 0,03)</option>
+                                        <option value="steel">🔩 Stål (&mu;ₛ = 0,25 | &mu;ₖ = 0,20)</option>
+                                        <option value="wood" selected>🪵 Træ (&mu;ₛ = 0,45 | &mu;ₖ = 0,30)</option>
+                                        <option value="sandpaper">🏜️ Sandpapir (&mu;ₛ = 0,85 | &mu;ₖ = 0,70)</option>
                                     </select>
                                 </div>
 
@@ -2975,8 +3023,8 @@
                                     <button class="proc-btn" onclick="procResetFriction()">🔄 Nulstil position &amp; varme</button>
                                 </div>
 
-                                <div class="proc-info-box" id="proc-fr-info">
-                                    <strong>Hvilefriktion vs. Glidefriktion:</strong> For at sætte loddet i gang skal trækkraften overvinde den maksimale hvilefriktion <code>F_f,max = &mu;_s · F_N</code> (hvor <code>F_N = m · g</code>). Så snart objektet glider, falder modstanden til glidefriktion <code>F_f = &mu;_k · F_N</code>, og gnidningsarbejdet bliver til <strong>varme</strong> i kontaktfladen.
+                                <div class="proc-info-box">
+                                    <strong>Hvilefriktion vs. Glidefriktion:</strong> For at sætte loddet i bevægelse skal trækkraften overvinde den maksimale hvilefriktion <code>F_s,max = &mu;_s · F_N</code> (<code>F_N = m · g</code>). Når objektet glider, falder modstanden til glidefriktionen <code>F_k = &mu;_k · F_N</code>, accelerationen er <code>a = (F_træk &minus; F_k) / m</code>, og gnidningsarbejdet bliver til <strong>varme</strong> i kontaktfladen.
                                 </div>
                             </div>
                         </div>
@@ -3276,7 +3324,7 @@
             'molecule-view': { slug: 'molekylebygger', title: 'Molekylebygger (2D & 3D) – STEM Laboratoriet' },
             'microbio-lab-view': { slug: 'mikrobiologi-lab', title: 'Mikrobiologi-lab – STEM Laboratoriet' },
             'arduino-lab-view': { slug: 'arduino-vaerksted', title: 'Arduino-værkstedet – STEM Laboratoriet' },
-            'process-lab-view': { slug: 'proces-energi-lab', title: 'Proces, Energi & Fysik-lab – STEM Laboratoriet' },
+            'proces-lab-view': { slug: 'proces-energi', title: 'Proces, Energi & Fysik-lab – STEM Laboratoriet' },
             'microbio-exp-view': { slug: 'mikrobiologi-forsoeg', title: 'Mikrobiologi & Hygiejne Forsøg – STEM Laboratoriet' },
             'science-view': { slug: 'science', title: 'Science Forsøg – STEM Laboratoriet' },
             'technology-view': { slug: 'teknologi', title: 'Technology – STEM Laboratoriet' },
@@ -6849,7 +6897,7 @@
             let procLastTs = 0;
 
             /* -----------------------------------------
-               1. EKSOTERM & ENDOTERM
+               1. EKSOTERM & ENDOTERM (ΔH)
                ----------------------------------------- */
             const thState = {
                 type: 'exo',
@@ -6869,14 +6917,14 @@
                 document.getElementById('proc-btn-endo').classList.toggle('active', type === 'endo');
                 const sel = document.getElementById('proc-th-example');
                 if (sel) {
-                    sel.value = type === 'exo' ? 'handwarmer' : 'coldpack';
+                    sel.value = type === 'exo' ? 'siv' : 'coldpack';
                 }
                 procUpdateThermo();
             };
 
             window.procApplyThermoPreset = function() {
                 const v = document.getElementById('proc-th-example').value;
-                const isExo = (v === 'handwarmer' || v === 'neutralization');
+                const isExo = (v === 'siv' || v === 'handwarmer');
                 thState.type = isExo ? 'exo' : 'endo';
                 thState.progress = 0;
                 thState.running = false;
@@ -6891,13 +6939,14 @@
                 thState.progress = 0.01;
                 thState.running = true;
                 thState.envTemp = 20.0;
-                thState.targetTemp = thState.type === 'exo' ? 46.0 : 5.0;
+                thState.targetTemp = thState.type === 'exo' ? 48.0 : 5.0;
             };
 
             window.procUpdateThermo = function() {
                 const svg = document.getElementById('proc-thermo-svg');
                 if (!svg) return;
                 const cat = document.getElementById('proc-th-cat').checked;
+                const ex = document.getElementById('proc-th-example').value;
                 const isExo = thState.type === 'exo';
 
                 const dH = isExo ? -180 : 140;
@@ -6910,12 +6959,15 @@
 
                 const infoEl = document.getElementById('proc-th-info');
                 if (infoEl) {
-                    infoEl.innerHTML = isExo
-                        ? `<strong>Eksoterm reaktion (&Delta;H = ${dH} kJ/mol):</strong> Produkterne har lavere kemisk energi end reaktanterne. Overskudsenergien frigives som <strong>varme til omgivelserne</strong>, så termometeret stiger. ${cat ? 'Katalysatoren sænker aktiveringsenergien (E<sub>a</sub>), uden at &Delta;H ændrer sig.' : 'Prøv at slå katalysatoren til for at se energibjerget blive lavere.'}`
-                        : `<strong>Endoterm reaktion (&Delta;H = +${dH} kJ/mol):</strong> Produkterne indeholder mere kemisk energi end reaktanterne. Systemet <strong>suger varme til sig fra omgivelserne</strong>, så termometeret falder (som i en kølepose). ${cat ? 'Katalysatoren sænker energibjerget (E<sub>a</sub>), men kræver stadig samme nettotilførsel &Delta;H.' : 'Slå katalysatoren til for at se hvordan aktiveringsenergien mindskes.'}`;
+                    if (ex === 'siv') {
+                        infoEl.innerHTML = `<strong>🧪 Syre i vand – SIV (&Delta;H = ${dH} kJ/mol):</strong> Opløsning af koncentreret syre i vand er stærkt <strong>eksoterm</strong> og frigiver meget varme. Hæld derfor altid syren langsomt i en stor mængde vand under omrøring – aldrig vand i syre! ${cat ? 'Katalysatoren sænker E<sub>a</sub> uden at ændre &Delta;H.' : ''}`;
+                    } else if (isExo) {
+                        infoEl.innerHTML = `<strong>🔥 Eksoterm reaktion (&Delta;H = ${dH} kJ/mol):</strong> Produkterne har lavere kemisk energi end reaktanterne. Overskudsenergien frigives som <strong>varme til omgivelserne</strong>, så termometeret stiger. ${cat ? 'Katalysatoren sænker aktiveringsenergien (E<sub>a</sub>), uden at &Delta;H ændrer sig.' : 'Slå katalysatoren til for at se aktiveringsenergien blive lavere.'}`;
+                    } else {
+                        infoEl.innerHTML = `<strong>❄️ Endoterm reaktion (&Delta;H = +${dH} kJ/mol):</strong> Produkterne indeholder mere kemisk energi end reaktanterne. Systemet <strong>suger varme til sig fra omgivelserne</strong>, så termometeret falder. ${cat ? 'Katalysatoren sænker energibjerget (E<sub>a</sub>), men kræver samme nettotilførsel &Delta;H.' : 'Slå katalysatoren til for at se hvordan aktiveringsenergien mindskes.'}`;
+                    }
                 }
 
-                // Kurvekoordinater i SVG (0..440 bredde til graf, 450..545 til termometer)
                 const rY = isExo ? 145 : 225;
                 const pY = isExo ? 235 : 135;
                 const peakUncatY = isExo ? 52 : 42;
@@ -6928,7 +6980,6 @@
                        <text x="225" y="${peakUncatY - 6}" fill="#94a3b8" font-size="10" text-anchor="middle">Uden katalysator</text>`
                     : '';
 
-                // Beregn boldens position langs kurven ud fra thState.progress
                 const t = thState.progress;
                 let bx = 90, by = rY;
                 if (t > 0) {
@@ -6943,44 +6994,28 @@
                     }
                 }
 
-                // Termometer til højre
                 const mercPct = Math.max(0.08, Math.min(0.95, (thState.envTemp + 5) / 60));
                 const mercH = Math.round(170 * mercPct);
                 const mercY = 235 - mercH;
                 const mercCol = isExo ? '#ef4444' : '#38bdf8';
-
                 const dhTop = Math.min(rY, pY);
                 const dhBot = Math.max(rY, pY);
                 const dhCol = isExo ? '#f87171' : '#38bdf8';
 
                 svg.innerHTML = `
-                    <!-- Akser -->
                     <line x1="48" y1="30" x2="48" y2="280" stroke="#475569" stroke-width="2"/>
                     <line x1="48" y1="280" x2="430" y2="280" stroke="#475569" stroke-width="2"/>
                     <text x="16" y="160" fill="#cbd5e1" font-size="11" font-weight="700" transform="rotate(-90 16 160)" text-anchor="middle">Potentiel energi (H)</text>
                     <text x="235" y="302" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">Reaktionsforløb &rarr;</text>
-
                     ${uncatGhost}
-
-                    <!-- Energikurve -->
-                    <path d="${curvePath}" fill="none" stroke="${isExo ? '#f59e0b' : '#38bdf8'}" stroke-width="4" stroke-linecap="round"/>
-
-                    <!-- Reaktanter & Produkter labels -->
+                    <path d="${curvePath}" fill="none" stroke="${isExo ? '#fb923c' : '#38bdf8'}" stroke-width="4" stroke-linecap="round"/>
                     <text x="90" y="${rY - 10}" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Reaktanter</text>
                     <text x="382" y="${pY - 10}" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Produkter</text>
-
-                    <!-- Ea pil -->
                     <line x1="225" y1="${rY}" x2="225" y2="${peakY + 4}" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 3"/>
                     <text x="232" y="${(rY + peakY) / 2}" fill="#c4b5fd" font-size="10.5" font-weight="700">Eₐ = ${ea}</text>
-
-                    <!-- Delta H pil -->
                     <line x1="365" y1="${dhTop}" x2="365" y2="${dhBot}" stroke="${dhCol}" stroke-width="2.5"/>
                     <text x="372" y="${(dhTop + dhBot) / 2 + 4}" fill="${dhCol}" font-size="11" font-weight="800">&Delta;H</text>
-
-                    <!-- Reaktionspartikel -->
                     <circle cx="${bx}" cy="${by}" r="8" fill="#ffffff" stroke="${isExo ? '#ef4444' : '#0284c7'}" stroke-width="3"/>
-
-                    <!-- Omgivelsernes Termometer -->
                     <rect x="452" y="26" width="92" height="266" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
                     <text x="498" y="45" fill="#e2e8f0" font-size="10.5" font-weight="700" text-anchor="middle">Omgivelser</text>
                     <rect x="490" y="62" width="16" height="176" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
@@ -6991,7 +7026,7 @@
             };
 
             /* -----------------------------------------
-               2. KEMISK LIGEVÆGT (LE CHATELIER)
+               2. KEMISK LIGEVÆGT (LE CHATELIER + LIVE GRAF)
                ----------------------------------------- */
             const eqState = {
                 mode: 'general',
@@ -6999,11 +7034,13 @@
                 press: 2.0,
                 targetC: 0.5,
                 currentC: 0.5,
+                history: Array(90).fill(0.5),
+                sampleTimer: 0,
                 particles: Array.from({ length: 44 }, (_, i) => ({
                     x: 40 + ((i * 73) % 480),
-                    y: 40 + ((i * 47) % 240),
-                    vx: (Math.cos(i * 1.7) * 55),
-                    vy: (Math.sin(i * 2.3) * 55),
+                    y: 35 + ((i * 47) % 165),
+                    vx: Math.cos(i * 1.7) * 55,
+                    vy: Math.sin(i * 2.3) * 55,
                     isProduct: i % 2 === 0
                 }))
             };
@@ -7024,12 +7061,10 @@
                 document.getElementById('proc-eq-press-lbl').textContent = eqState.press.toFixed(1).replace('.', ',') + ' bar';
 
                 if (eqState.mode === 'general') {
-                    // A + B <-> C + varme (eksoterm fremad, færre mol på produktsiden)
                     const tempEffect = (25 - eqState.temp) * 0.0055;
                     const pressEffect = (eqState.press - 2.0) * 0.08;
                     eqState.targetC = Math.max(0.12, Math.min(0.88, 0.50 + tempEffect + pressEffect));
                 } else {
-                    // Sodavand: CO2(aq) <-> CO2(g). Højt tryk holder CO2 opløst (lav C_gas); høj temp/lavt tryk giver bobler (høj C_gas)
                     const tempEffect = (eqState.temp - 25) * 0.006;
                     const pressEffect = (2.5 - eqState.press) * 0.14;
                     eqState.targetC = Math.max(0.10, Math.min(0.90, 0.35 + tempEffect + pressEffect));
@@ -7038,7 +7073,7 @@
 
             window.procPulseEq = function(action) {
                 if (action === 'addA') {
-                    eqState.currentC = Math.max(0.08, eqState.currentC - 0.22);
+                    eqState.currentC = Math.max(0.08, eqState.currentC - 0.24);
                     document.getElementById('proc-eq-status').textContent = 'Forskydes mod højre →';
                 } else if (action === 'openCap') {
                     document.getElementById('proc-eq-press').value = 1;
@@ -7052,6 +7087,7 @@
                 if (!canvas) return;
                 const ctx = canvas.getContext('2d');
                 const W = canvas.width, H = canvas.height;
+                const boxBottom = 212;
 
                 eqState.currentC += (eqState.targetC - eqState.currentC) * Math.min(1, dt * 1.8);
                 const desiredProducts = Math.round(eqState.currentC * eqState.particles.length);
@@ -7065,11 +7101,19 @@
                     if (cand) cand.isProduct = false;
                 }
 
-                const pctC = Math.round((eqState.particles.filter(p => p.isProduct).length / eqState.particles.length) * 100);
+                const fracC = eqState.particles.filter(p => p.isProduct).length / eqState.particles.length;
+                const pctC = Math.round(fracC * 100);
                 document.getElementById('proc-eq-val-ab').textContent = (100 - pctC) + ' %';
                 document.getElementById('proc-eq-val-c').textContent = pctC + ' %';
                 if (Math.abs(eqState.targetC - eqState.currentC) < 0.025) {
-                    document.getElementById('proc-eq-status').textContent = 'Dynamisk ligevægt';
+                    document.getElementById('proc-eq-status').textContent = 'Dynamisk balance';
+                }
+
+                eqState.sampleTimer += dt;
+                if (eqState.sampleTimer >= 0.08) {
+                    eqState.sampleTimer = 0;
+                    eqState.history.push(fracC);
+                    if (eqState.history.length > 90) eqState.history.shift();
                 }
 
                 ctx.fillStyle = '#0f172a';
@@ -7077,33 +7121,32 @@
 
                 const speedScale = 0.6 + (eqState.temp / 45);
                 if (eqState.mode === 'soda') {
-                    // Tegn væskefase nederst og gasfase øverst
-                    const surfY = 115;
+                    const surfY = 92;
                     ctx.fillStyle = 'rgba(14, 165, 233, 0.22)';
-                    ctx.fillRect(16, surfY, W - 32, H - surfY - 16);
+                    ctx.fillRect(16, surfY, W - 32, boxBottom - surfY);
                     ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 2;
                     ctx.beginPath(); ctx.moveTo(16, surfY); ctx.lineTo(W - 16, surfY); ctx.stroke();
 
                     ctx.fillStyle = '#94a3b8';
-                    ctx.font = '700 11px system-ui, sans-serif';
-                    ctx.fillText('Gasfase over væsken: CO₂(g)', 26, 36);
+                    ctx.font = '700 10.5px system-ui, sans-serif';
+                    ctx.fillText('Gasfase: CO₂(g)', 26, 32);
                     ctx.fillStyle = '#7dd3fc';
-                    ctx.fillText('Væskefase: Opløst kulsyre CO₂(aq)', 26, surfY + 20);
+                    ctx.fillText('Væskefase: Opløst CO₂(aq)', 26, surfY + 18);
                 }
 
                 ctx.strokeStyle = '#475569';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(16, 16, W - 32, H - 32);
+                ctx.strokeRect(16, 14, W - 32, boxBottom - 14);
 
                 eqState.particles.forEach(p => {
                     p.x += p.vx * speedScale * dt;
                     p.y += p.vy * speedScale * dt;
 
-                    let minY = 26, maxY = H - 26;
+                    let minY = 24, maxY = boxBottom - 10;
                     if (eqState.mode === 'soda') {
-                        if (p.isProduct) { minY = 26; maxY = 106; }
-                        else { minY = 124; maxY = H - 26; }
+                        if (p.isProduct) { minY = 24; maxY = 84; }
+                        else { minY = 100; maxY = boxBottom - 10; }
                     }
                     if (p.x < 26) { p.x = 26; p.vx = Math.abs(p.vx); }
                     if (p.x > W - 26) { p.x = W - 26; p.vx = -Math.abs(p.vx); }
@@ -7112,18 +7155,53 @@
 
                     ctx.beginPath();
                     if (p.isProduct) {
-                        ctx.fillStyle = '#fbbf24';
-                        ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
+                        ctx.fillStyle = '#fb923c';
+                        ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
                         ctx.fill();
-                        ctx.strokeStyle = '#fef08a';
+                        ctx.strokeStyle = '#fed7aa';
                         ctx.lineWidth = 1.5;
                         ctx.stroke();
                     } else {
                         ctx.fillStyle = '#38bdf8';
-                        ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+                        ctx.arc(p.x, p.y, 5.2, 0, Math.PI * 2);
                         ctx.fill();
                     }
                 });
+
+                // Live koncentrationsgraf nederst (y = 224 .. 308)
+                const gX = 16, gY = 224, gW = W - 32, gH = 82;
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(gX, gY, gW, gH);
+                ctx.strokeStyle = '#334155';
+                ctx.strokeRect(gX, gY, gW, gH);
+
+                ctx.font = '700 10px system-ui, sans-serif';
+                ctx.fillStyle = '#fb923c';
+                ctx.fillText('— Produkt [C]', gX + 10, gY + 14);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillText('— Reaktanter [A+B]', gX + 95, gY + 14);
+
+                // Kurve for C
+                ctx.strokeStyle = '#fb923c';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                eqState.history.forEach((v, idx) => {
+                    const px = gX + 8 + (idx / 89) * (gW - 16);
+                    const py = gY + gH - 8 - v * (gH - 24);
+                    if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                });
+                ctx.stroke();
+
+                // Kurve for A+B
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                eqState.history.forEach((v, idx) => {
+                    const px = gX + 8 + (idx / 89) * (gW - 16);
+                    const py = gY + gH - 8 - (1 - v) * (gH - 24);
+                    if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                });
+                ctx.stroke();
             }
 
             /* -----------------------------------------
@@ -7174,9 +7252,9 @@
                 adiState.volPct = newVol;
                 document.getElementById('proc-adi-vol-lbl').textContent = Math.round(newVol) + ' %';
 
-                const vRatio = newVol / 100; // V / V0
-                const gamma = 1.4; // Diatomisk gas (luft)
-                const T0 = 293.15; // 20 °C i Kelvin
+                const vRatio = newVol / 100;
+                const gamma = 1.4;
+                const T0 = 293.15;
                 let T_K = T0;
                 let P_bar = 1.0;
 
@@ -7190,8 +7268,7 @@
                 } else {
                     T_K = T0;
                     P_bar = 1 / vRatio;
-                    const qDir = vRatio < 1 ? 'Varme ud (-Q)' : 'Varme ind (+Q)';
-                    document.getElementById('proc-adi-q').textContent = qDir;
+                    document.getElementById('proc-adi-q').textContent = vRatio < 1 ? 'Varme ud (-Q)' : 'Varme ind (+Q)';
                 }
 
                 const tempC = T_K - 273.15;
@@ -7231,16 +7308,15 @@
                 const cylX = 70, cylY = 65, cylMaxW = 390, cylH = 190;
                 const curW = (adiState.volPct / 140) * cylMaxW;
 
-                // Isoleringskappe ved adiabatisk vs. varmeledende væg ved isoterm
                 if (adiState.mode === 'adiabatic') {
-                    ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+                    ctx.fillStyle = 'rgba(234, 88, 12, 0.16)';
                     ctx.fillRect(cylX - 14, cylY - 14, cylMaxW + 28, cylH + 28);
-                    ctx.strokeStyle = '#f59e0b';
+                    ctx.strokeStyle = '#ea580c';
                     ctx.lineWidth = 3;
                     ctx.setLineDash([6, 4]);
                     ctx.strokeRect(cylX - 14, cylY - 14, cylMaxW + 28, cylH + 28);
                     ctx.setLineDash([]);
-                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillStyle = '#fb923c';
                     ctx.font = '700 11px system-ui, sans-serif';
                     ctx.fillText('Termisk isolering (Q = 0 – ingen varme ind/ud)', cylX, cylY - 22);
                 } else {
@@ -7252,7 +7328,6 @@
                     ctx.fillText('Varmeledende væg (T = 20 °C holdes konstant)', cylX, cylY - 14);
                 }
 
-                // Gasrum bag stemplet
                 const tempVal = parseFloat(document.getElementById('proc-adi-temp').textContent) || 20;
                 const hotFactor = Math.max(-1, Math.min(1, (tempVal - 20) / 140));
                 const rCol = hotFactor > 0 ? Math.round(56 + hotFactor * 195) : 56;
@@ -7260,7 +7335,6 @@
                 ctx.fillStyle = `rgba(${rCol}, 130, ${bCol}, 0.25)`;
                 ctx.fillRect(cylX, cylY, curW, cylH);
 
-                // Gasmolekyler
                 const speedMult = Math.max(0.35, 1 + hotFactor * 1.4);
                 adiState.molecules.forEach(m => {
                     m.rx += (m.vx * speedMult * dt) / Math.max(80, curW);
@@ -7276,7 +7350,6 @@
                     ctx.fill();
                 });
 
-                // Sky-kondensation ved kraftig adiabatisk ekspansion (T < 0 °C)
                 if (adiState.mode === 'adiabatic' && tempVal < 0) {
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
                     for (let k = 0; k < 6; k++) {
@@ -7289,7 +7362,6 @@
                     ctx.fillText('☁️ Vanddamp kondenserer til sky!', cylX + 14, cylY + cylH - 12);
                 }
 
-                // Stempelhoved og stempelstang
                 const pistonX = cylX + curW;
                 ctx.fillStyle = '#94a3b8';
                 ctx.strokeStyle = '#f8fafc';
@@ -7301,61 +7373,129 @@
             }
 
             /* -----------------------------------------
-               4. MASSEBALANCE
+               4. MASSEBALANCE (CANVAS)
                ----------------------------------------- */
-            window.procUpdateMassBalance = function() {
-                const svg = document.getElementById('proc-mass-svg');
-                if (!svg) return;
-                const m1 = parseFloat(document.getElementById('proc-mb-m1').value);
-                const c1 = parseFloat(document.getElementById('proc-mb-c1').value);
-                const m2 = parseFloat(document.getElementById('proc-mb-m2').value);
-                const mout = parseFloat(document.getElementById('proc-mb-mout').value);
-
-                document.getElementById('proc-mb-m1-lbl').textContent = m1 + ' kg/h';
-                document.getElementById('proc-mb-c1-lbl').textContent = c1 + ' %';
-                document.getElementById('proc-mb-m2-lbl').textContent = m2 + ' kg/h';
-                document.getElementById('proc-mb-mout-lbl').textContent = mout + ' kg/h';
-
-                const mIn = m1 + m2;
-                const cOut = mIn > 0 ? ((m1 * c1) / mIn) : 0;
-                const acc = mIn - mout;
-
-                document.getElementById('proc-mb-in').textContent = mIn + ' kg/h';
-                document.getElementById('proc-mb-conc').textContent = cOut.toFixed(1).replace('.', ',') + ' %';
-                document.getElementById('proc-mb-acc').textContent = (acc > 0 ? '+' : '') + acc + ' kg/h';
-
-                // Tankniveau visualiseret ud fra akkumulering
-                const levelPct = Math.max(0.15, Math.min(0.92, 0.52 + (acc / 2500)));
-                const tankTop = 95, tankH = 175;
-                const liqH = Math.round(tankH * levelPct);
-                const liqY = tankTop + tankH - liqH;
-                const blueIntensity = Math.min(255, Math.round(130 + cOut * 3.5));
-                const accText = acc === 0 ? 'Stationær drift (dm/dt = 0)' : (acc > 0 ? 'Niveau stiger (+)' : 'Niveau falder (−)');
-                const accCol = acc === 0 ? '#4ade80' : (acc > 0 ? '#fbbf24' : '#f87171');
-
-                svg.innerHTML = `
-                    <!-- Rør 1 (Koncentrat) -->
-                    <rect x="30" y="75" width="165" height="16" rx="4" fill="#334155"/>
-                    <rect x="30" y="78" width="165" height="10" fill="#3b82f6"/>
-                    <text x="32" y="65" fill="#93c5fd" font-size="11" font-weight="700">Ind 1: ${m1} kg/h (${c1} %)</text>
-
-                    <!-- Rør 2 (Vand 0 %) -->
-                    <rect x="365" y="75" width="165" height="16" rx="4" fill="#334155"/>
-                    <rect x="365" y="78" width="165" height="10" fill="#38bdf8"/>
-                    <text x="528" y="65" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="end">Ind 2: ${m2} kg/h (0 %)</text>
-
-                    <!-- Procestank -->
-                    <rect x="190" y="${tankTop}" width="180" height="${tankH}" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
-                    <rect x="193" y="${liqY}" width="174" height="${liqH - 3}" rx="8" fill="rgba(37, 99, ${blueIntensity}, 0.72)"/>
-                    <text x="280" y="165" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">Blanding: ${cOut.toFixed(1).replace('.', ',')} %</text>
-                    <text x="280" y="186" fill="${accCol}" font-size="11.5" font-weight="700" text-anchor="middle">${accText}</text>
-
-                    <!-- Udløbsrør -->
-                    <rect x="272" y="270" width="16" height="44" fill="#334155"/>
-                    <rect x="275" y="270" width="10" height="44" fill="#2563eb"/>
-                    <text x="298" y="302" fill="#e2e8f0" font-size="11.5" font-weight="700">Ud: ${mout} kg/h (${cOut.toFixed(1).replace('.', ',')} %)</text>
-                `;
+            const mbState = {
+                m1: 400, c1: 15,
+                m2: 600, c2: 0,
+                mout: 1000,
+                level: 0.52,
+                flowPhase: 0
             };
+
+            window.procUpdateMassBalance = function() {
+                mbState.m1 = parseFloat(document.getElementById('proc-mb-m1').value);
+                mbState.c1 = parseFloat(document.getElementById('proc-mb-c1').value);
+                mbState.m2 = parseFloat(document.getElementById('proc-mb-m2').value);
+                mbState.c2 = parseFloat(document.getElementById('proc-mb-c2').value);
+                mbState.mout = parseFloat(document.getElementById('proc-mb-mout').value);
+
+                document.getElementById('proc-mb-m1-lbl').textContent = mbState.m1 + ' kg/h';
+                document.getElementById('proc-mb-c1-lbl').textContent = mbState.c1 + ' %';
+                document.getElementById('proc-mb-m2-lbl').textContent = mbState.m2 + ' kg/h';
+                document.getElementById('proc-mb-c2-lbl').textContent = mbState.c2 + ' %';
+                document.getElementById('proc-mb-mout-lbl').textContent = mbState.mout + ' kg/h';
+
+                const mIn = mbState.m1 + mbState.m2;
+                const cOut = mIn > 0 ? ((mbState.m1 * mbState.c1 + mbState.m2 * mbState.c2) / mIn) : 0;
+                const acc = mIn - mbState.mout;
+
+                document.getElementById('proc-mb-in').textContent = mIn.toLocaleString('da-DK') + ' kg/h';
+                document.getElementById('proc-mb-out').textContent = mbState.mout.toLocaleString('da-DK') + ' kg/h';
+                document.getElementById('proc-mb-conc').textContent = cOut.toFixed(1).replace('.', ',') + ' %';
+                document.getElementById('proc-mb-acc').textContent = (acc > 0 ? '+' : '') + acc.toLocaleString('da-DK') + ' kg/h';
+            };
+
+            function drawMassCanvas(dt) {
+                const canvas = document.getElementById('proc-mass-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                const mIn = mbState.m1 + mbState.m2;
+                const cOut = mIn > 0 ? ((mbState.m1 * mbState.c1 + mbState.m2 * mbState.c2) / mIn) : 0;
+                const acc = mIn - mbState.mout;
+
+                // Opdater tankniveau blødt ved akkumulering
+                if (acc === 0) {
+                    mbState.level += (0.52 - mbState.level) * Math.min(1, dt * 1.5);
+                } else {
+                    mbState.level = Math.max(0.14, Math.min(0.92, mbState.level + (acc / 16000) * dt));
+                }
+                mbState.flowPhase += dt * 65;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+
+                // Indløbsrør 1 (venstre)
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(24, 68, 166, 16);
+                if (mbState.m1 > 0) {
+                    ctx.fillStyle = '#3b82f6';
+                    ctx.fillRect(24, 71, 166, 10);
+                    ctx.fillStyle = '#dbeafe';
+                    for (let k = 0; k < 4; k++) {
+                        const px = 30 + ((mbState.flowPhase * (0.4 + mbState.m1 / 800) + k * 42) % 156);
+                        ctx.beginPath(); ctx.arc(px, 76, 3, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                ctx.fillStyle = '#93c5fd';
+                ctx.font = '700 11px system-ui, sans-serif';
+                ctx.fillText(`Ind 1: ${mbState.m1} kg/h (${mbState.c1} %)`, 26, 58);
+
+                // Indløbsrør 2 (højre)
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(370, 68, 166, 16);
+                if (mbState.m2 > 0) {
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(370, 71, 166, 10);
+                    ctx.fillStyle = '#e0f2fe';
+                    for (let k = 0; k < 4; k++) {
+                        const px = 530 - ((mbState.flowPhase * (0.4 + mbState.m2 / 800) + k * 42) % 156);
+                        ctx.beginPath(); ctx.arc(px, 76, 3, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                ctx.fillStyle = '#7dd3fc';
+                ctx.textAlign = 'right';
+                ctx.fillText(`Ind 2: ${mbState.m2} kg/h (${mbState.c2} %)`, 534, 58);
+                ctx.textAlign = 'left';
+
+                // Procestank
+                const tX = 190, tY = 88, tW = 180, tH = 175;
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 3;
+                ctx.fillRect(tX, tY, tW, tH);
+                ctx.strokeRect(tX, tY, tW, tH);
+
+                const liqH = Math.round(tH * mbState.level);
+                const liqY = tY + tH - liqH;
+                const blueVal = Math.min(255, Math.round(140 + cOut * 3));
+                ctx.fillStyle = `rgba(37, 99, ${blueVal}, 0.78)`;
+                ctx.fillRect(tX + 3, liqY, tW - 6, liqH - 3);
+
+                const accText = acc === 0 ? 'Stationær balance (dm/dt = 0)' : (acc > 0 ? 'Niveau stiger (+)' : 'Niveau falder (−)');
+                const accCol = acc === 0 ? '#4ade80' : (acc > 0 ? '#fbbf24' : '#f87171');
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 14px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Blanding: ${cOut.toFixed(1).replace('.', ',')} %`, tX + tW / 2, 165);
+                ctx.fillStyle = accCol;
+                ctx.font = '700 11.5px system-ui, sans-serif';
+                ctx.fillText(accText, tX + tW / 2, 186);
+                ctx.textAlign = 'left';
+
+                // Udløb
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(272, 263, 16, 45);
+                if (mbState.mout > 0) {
+                    ctx.fillStyle = '#2563eb';
+                    ctx.fillRect(275, 263, 10, 45);
+                }
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '700 11.5px system-ui, sans-serif';
+                ctx.fillText(`Udløb: ${mbState.mout} kg/h (${cOut.toFixed(1).replace('.', ',')} %)`, 298, 294);
+            }
 
             /* -----------------------------------------
                5. TEMPERATURBLANDING & VARMEOVERFØRSEL
@@ -7401,14 +7541,14 @@
                     m2El.textContent = 'Umuligt';
                     mtotEl.textContent = '–';
                     qEl.textContent = '–';
-                    statusMsg = `For at hæve temperaturen fra ${t1} °C til ${tTarget} °C skal tilsætningsvæsken (T₂ = ${t2} °C) være varmere end ${tTarget} °C.`;
+                    statusMsg = `For at hæve temp. fra ${t1} °C til ${tTarget} °C skal T₂ (${t2} °C) være varmere end ${tTarget} °C.`;
                 } else if (tTarget < t1 && t2 >= tTarget) {
                     valid = false;
                     actionEl.textContent = '⚠️ T₂ for varm!';
                     m2El.textContent = 'Umuligt';
                     mtotEl.textContent = '–';
                     qEl.textContent = '–';
-                    statusMsg = `For at sænke temperaturen fra ${t1} °C til ${tTarget} °C skal tilsætningsvæsken (T₂ = ${t2} °C) være koldere end ${tTarget} °C.`;
+                    statusMsg = `For at sænke temp. fra ${t1} °C til ${tTarget} °C skal T₂ (${t2} °C) være koldere end ${tTarget} °C.`;
                 } else {
                     m2 = (m1 * (tTarget - t1)) / (t2 - tTarget);
                     const mTot = m1 + m2;
@@ -7420,8 +7560,8 @@
                     mtotEl.textContent = mTot.toFixed(2).replace('.', ',') + ' kg';
                     qEl.textContent = Math.round(qKJ) + ' kJ';
                     statusMsg = isHeating
-                        ? `Tilsæt <strong>${m2.toFixed(2).replace('.', ',')} kg</strong> varm væske (${t2} °C) til ${m1.toFixed(1).replace('.', ',')} kg (${t1} °C) for at hæve temperaturen til <strong>${tTarget} °C</strong>.`
-                        : `Tilsæt <strong>${m2.toFixed(2).replace('.', ',')} kg</strong> kold væske (${t2} °C) til ${m1.toFixed(1).replace('.', ',')} kg (${t1} °C) for at sænke temperaturen til <strong>${tTarget} °C</strong>.`;
+                        ? `Tilsæt ${m2.toFixed(2).replace('.', ',')} kg varm væske (${t2} °C) til ${m1.toFixed(1).replace('.', ',')} kg (${t1} °C) -> ${tTarget} °C.`
+                        : `Tilsæt ${m2.toFixed(2).replace('.', ',')} kg kold væske (${t2} °C) til ${m1.toFixed(1).replace('.', ',')} kg (${t1} °C) -> ${tTarget} °C.`;
                 }
 
                 function tempColor(t) {
@@ -7431,33 +7571,29 @@
                 }
 
                 svg.innerHTML = `
-                    <!-- Starttank -->
                     <rect x="35" y="75" width="130" height="165" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
                     <rect x="38" y="125" width="124" height="112" rx="7" fill="${tempColor(t1)}" fill-opacity="0.72"/>
                     <text x="100" y="62" fill="#e2e8f0" font-size="11.5" font-weight="700" text-anchor="middle">1. Startvæske</text>
                     <text x="100" y="176" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${m1.toFixed(1).replace('.', ',')} kg</text>
                     <text x="100" y="196" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${t1} °C</text>
 
-                    <text x="190" y="168" fill="#fbbf24" font-size="24" font-weight="800" text-anchor="middle">+</text>
+                    <text x="190" y="168" fill="#fb923c" font-size="24" font-weight="800" text-anchor="middle">+</text>
 
-                    <!-- Tilsætning -->
                     <rect x="215" y="75" width="130" height="165" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
                     <rect x="218" y="145" width="124" height="92" rx="7" fill="${tempColor(t2)}" fill-opacity="0.72"/>
                     <text x="280" y="62" fill="#e2e8f0" font-size="11.5" font-weight="700" text-anchor="middle">2. Tilsætning</text>
                     <text x="280" y="185" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${valid ? m2.toFixed(2).replace('.', ',') + ' kg' : '–'}</text>
                     <text x="280" y="205" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${t2} °C</text>
 
-                    <text x="370" y="168" fill="#fbbf24" font-size="24" font-weight="800" text-anchor="middle">=</text>
+                    <text x="370" y="168" fill="#fb923c" font-size="24" font-weight="800" text-anchor="middle">=</text>
 
-                    <!-- Slutblanding -->
-                    <rect x="395" y="75" width="135" height="165" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+                    <rect x="395" y="75" width="135" height="165" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2.5"/>
                     <rect x="398" y="102" width="129" height="135" rx="7" fill="${tempColor(tTarget)}" fill-opacity="0.82"/>
-                    <text x="462" y="62" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">3. Slutblanding</text>
+                    <text x="462" y="62" fill="#fb923c" font-size="11.5" font-weight="800" text-anchor="middle">3. Slutblanding</text>
                     <text x="462" y="168" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${valid ? (m1 + m2).toFixed(2).replace('.', ',') + ' kg' : '–'}</text>
                     <text x="462" y="189" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">${tTarget} °C</text>
 
-                    <!-- Forklaringslinje -->
-                    <text x="280" y="274" fill="#cbd5e1" font-size="11.5" font-weight="600" text-anchor="middle">${statusMsg.replace(/<[^>]+>/g, '')}</text>
+                    <text x="280" y="274" fill="#cbd5e1" font-size="11.5" font-weight="600" text-anchor="middle">${statusMsg}</text>
                 `;
             };
 
@@ -7487,7 +7623,6 @@
                 ctx.fillRect(0, 0, W, H);
 
                 if (htMode === 'conduction') {
-                    // Varm kilde til venstre, metalvæg i midten, kold side til højre
                     ctx.fillStyle = 'rgba(239, 68, 68, 0.35)';
                     ctx.fillRect(24, 42, 110, 165);
                     ctx.fillStyle = '#fca5a5';
@@ -7499,7 +7634,6 @@
                     ctx.fillStyle = '#7dd3fc';
                     ctx.fillText('Kold side (15 °C)', 396, 32);
 
-                    // Metalvæg af vibrerende atomer
                     const cols = 8, rows = 5;
                     for (let c = 0; c < cols; c++) {
                         const frac = c / (cols - 1);
@@ -7515,16 +7649,14 @@
                             ctx.fill();
                         }
                     }
-                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillStyle = '#fb923c';
                     ctx.font = '700 11.5px system-ui, sans-serif';
                     ctx.fillText('Varmeenergi vandrer gennem metalvæggen →', 142, 232);
                 } else if (htMode === 'convection') {
-                    // Gryde / tank med varmekilde i bunden og cirkulerende partikler
                     ctx.strokeStyle = '#94a3b8';
                     ctx.lineWidth = 3;
                     ctx.strokeRect(110, 34, 300, 175);
 
-                    // Varmekilde i bunden
                     ctx.fillStyle = '#ef4444';
                     ctx.fillRect(160, 214, 200, 12);
                     ctx.fillStyle = '#fca5a5';
@@ -7538,7 +7670,7 @@
                         const rx = dir * 68 * p.ring;
                         const px = cx + rx + Math.cos(p.angle) * (46 * p.ring) * dir;
                         const py = cy + Math.sin(p.angle) * (66 * p.ring);
-                        const warmth = (py - 40) / 165; // 0 top (varm), 1 bund
+                        const warmth = (py - 40) / 165;
                         ctx.fillStyle = warmth < 0.45 ? '#fb923c' : '#38bdf8';
                         ctx.beginPath();
                         ctx.arc(px, py, 5, 0, Math.PI * 2);
@@ -7548,7 +7680,6 @@
                     ctx.font = '700 11px system-ui, sans-serif';
                     ctx.fillText('Varm væske stiger op i midten • Kold synker ned langs siderne', 102, 22);
                 } else {
-                    // Varmestråling: Sol / varmelampe -> Infrarøde bølger -> Modtager
                     ctx.fillStyle = '#f59e0b';
                     ctx.beginPath();
                     ctx.arc(85, 125, 38, 0, Math.PI * 2);
@@ -7557,7 +7688,6 @@
                     ctx.font = '800 12px system-ui, sans-serif';
                     ctx.fillText('Varmekilde', 54, 182);
 
-                    // Infrarøde bølger
                     [85, 125, 165].forEach((wy, idx) => {
                         ctx.strokeStyle = '#fb7185';
                         ctx.lineWidth = 2.5;
@@ -7573,7 +7703,6 @@
                     ctx.font = '700 11px system-ui, sans-serif';
                     ctx.fillText('Infrarød stråling (kræver intet medium)', 162, 54);
 
-                    // Modtagerplade
                     ctx.fillStyle = '#334155';
                     ctx.strokeStyle = '#fb7185';
                     ctx.lineWidth = 2.5;
@@ -7585,19 +7714,21 @@
             }
 
             /* -----------------------------------------
-               6. VISKOSITET & REYNOLDSTAL
+               6. VISKOSITET & REYNOLDSTAL (Re)
                ----------------------------------------- */
-            const reFluids = {
-                water: { mu: 0.0010, rho: 998, color: '#38bdf8' },
-                milk:  { mu: 0.0021, rho: 1030, color: '#f8fafc' },
-                oil:   { mu: 0.0650, rho: 920, color: '#fbbf24' },
-                syrup: { mu: 0.5000, rho: 1350, color: '#d97706' }
+            const rePresets = {
+                water: { muMpa: 1.0,   rho: 998,  color: '#38bdf8' },
+                milk:  { muMpa: 2.1,   rho: 1030, color: '#f8fafc' },
+                oil:   { muMpa: 65.0,  rho: 920,  color: '#fbbf24' },
+                syrup: { muMpa: 500.0, rho: 1350, color: '#d97706' }
             };
             const reState = {
-                re: 35000,
+                re: 34930,
                 v: 1.0,
                 dMm: 35,
-                fluid: 'water',
+                rho: 998,
+                muMpa: 1.0,
+                color: '#38bdf8',
                 particles: Array.from({ length: 48 }, (_, i) => ({
                     x: (i * 23) % 520,
                     ry: ((i * 29) % 100) / 100,
@@ -7605,20 +7736,35 @@
                 }))
             };
 
-            window.procUpdateReynolds = function() {
+            window.procApplyReynoldsPreset = function() {
                 const fKey = document.getElementById('proc-re-fluid').value;
+                const p = rePresets[fKey];
+                if (!p) return;
+                document.getElementById('proc-re-rho').value = p.rho;
+                document.getElementById('proc-re-mu').value = p.muMpa;
+                reState.color = p.color;
+                procUpdateReynolds();
+            };
+
+            window.procUpdateReynolds = function() {
                 const v = parseFloat(document.getElementById('proc-re-v').value);
                 const dMm = parseFloat(document.getElementById('proc-re-d').value);
-                reState.fluid = fKey;
+                const rho = parseFloat(document.getElementById('proc-re-rho').value);
+                const muMpa = parseFloat(document.getElementById('proc-re-mu').value);
+
                 reState.v = v;
                 reState.dMm = dMm;
+                reState.rho = rho;
+                reState.muMpa = muMpa;
 
                 document.getElementById('proc-re-v-lbl').textContent = v.toFixed(2).replace('.', ',') + ' m/s';
                 document.getElementById('proc-re-d-lbl').textContent = dMm + ' mm';
+                document.getElementById('proc-re-rho-lbl').textContent = rho + ' kg/m³';
+                document.getElementById('proc-re-mu-lbl').textContent = muMpa.toFixed(1).replace('.', ',') + ' mPa·s';
 
-                const f = reFluids[fKey];
                 const dM = dMm / 1000;
-                const re = (f.rho * v * dM) / f.mu;
+                const muPaS = muMpa / 1000;
+                const re = (rho * v * dM) / muPaS;
                 reState.re = re;
 
                 const area = Math.PI * Math.pow(dM / 2, 2);
@@ -7638,6 +7784,15 @@
                     regEl.textContent = 'Turbulent (> 4000)';
                     regEl.style.color = '#4ade80';
                 }
+
+                const cipEl = document.getElementById('proc-re-cip');
+                if (v >= 1.5) {
+                    cipEl.textContent = '✅ Opfyldt (≥ 1,5 m/s)';
+                    cipEl.style.color = '#4ade80';
+                } else {
+                    cipEl.textContent = '🔸 Under 1,5 m/s';
+                    cipEl.style.color = '#fb923c';
+                }
             };
 
             function drawReynoldsCanvas(dt, t) {
@@ -7652,27 +7807,24 @@
                 const pipeH = 65 + (reState.dMm / 100) * 135;
                 const pipeY = (H - pipeH) / 2;
 
-                // Rørvægge
                 ctx.fillStyle = '#334155';
                 ctx.fillRect(20, pipeY - 12, W - 40, 12);
                 ctx.fillRect(20, pipeY + pipeH, W - 40, 12);
                 ctx.fillStyle = 'rgba(30, 41, 59, 0.7)';
                 ctx.fillRect(20, pipeY, W - 40, pipeH);
 
-                const f = reFluids[reState.fluid];
                 const turbFactor = reState.re < 2300 ? 0 : Math.min(1, (reState.re - 2300) / 5000);
 
                 reState.particles.forEach(p => {
-                    // Parabolsk hastighedsprofil ved laminær strømning (hurtigst i midten)
                     const distCenter = Math.abs(p.ry - 0.5) * 2;
-                    const profileMult = turbFactor < 0.3 ? (1.3 - 0.85 * distCenter * distCenter) : (1.05 - 0.25 * distCenter);
+                    const profileMult = turbFactor < 0.3 ? (1.35 - 0.9 * distCenter * distCenter) : (1.05 - 0.22 * distCenter);
                     const pxSpeed = (35 + reState.v * 65) * profileMult;
 
                     p.x = (p.x + pxSpeed * dt) % (W - 50);
                     const swirl = turbFactor * Math.sin(t * 9 + p.x * 0.06 + p.phase) * (pipeH * 0.22);
                     const py = Math.max(pipeY + 8, Math.min(pipeY + pipeH - 8, pipeY + 10 + p.ry * (pipeH - 20) + swirl));
 
-                    ctx.fillStyle = f.color;
+                    ctx.fillStyle = reState.color;
                     ctx.beginPath();
                     ctx.arc(25 + p.x, py, 4.2, 0, Math.PI * 2);
                     ctx.fill();
@@ -7682,8 +7834,8 @@
                 ctx.font = '700 11.5px system-ui, sans-serif';
                 ctx.fillText(
                     reState.re < 2300
-                        ? 'Glatte parallelle strømlinjer (hurtigst i midten, langsomst ved væggen)'
-                        : 'Kraftig opblanding og hvirvler helt ud til rørvæggen (god varmeoverførsel & CIP)',
+                        ? 'Laminær strømning: Parabolsk hastighedsprofil (hurtigst i midten, nul ved væggen)'
+                        : 'Turbulent strømning: Fladere profil og hvirvler helt ud til rørvæggen',
                     24,
                     26
                 );
@@ -7693,9 +7845,9 @@
                7. FRIKTION (TRÆK OVER FLADE)
                ----------------------------------------- */
             const frSurfaces = {
-                ice:       { muS: 0.05, muK: 0.03, color: '#38bdf8', label: 'Våd is' },
-                steel:     { muS: 0.15, muK: 0.10, color: '#94a3b8', label: 'Olieret stål' },
-                wood:      { muS: 0.50, muK: 0.35, color: '#d97706', label: 'Træbord' },
+                ice:       { muS: 0.05, muK: 0.03, color: '#38bdf8', label: 'Is' },
+                steel:     { muS: 0.25, muK: 0.20, color: '#94a3b8', label: 'Stål' },
+                wood:      { muS: 0.45, muK: 0.30, color: '#d97706', label: 'Træ' },
                 sandpaper: { muS: 0.85, muK: 0.70, color: '#f97316', label: 'Sandpapir' }
             };
             const frState = {
@@ -7735,38 +7887,34 @@
                 const fKin = s.muK * fn;
 
                 let fCur = 0;
+                let acc = 0;
                 if (frState.v > 0.02 || frState.pull > fMax) {
-                    // Glider
                     fCur = fKin;
                     const netF = frState.pull - fKin;
-                    const acc = netF / frState.mass;
+                    acc = netF / frState.mass;
                     frState.v = Math.max(0, frState.v + acc * dt);
                     const dxMeters = frState.v * dt;
                     frState.x += dxMeters * 45;
                     frState.heatJ += fKin * dxMeters;
                     if (frState.x > W - 130) frState.x = 70;
                 } else {
-                    // Hvilefriktion balancerer trækkraften
                     frState.v = 0;
+                    acc = 0;
                     fCur = frState.pull;
                 }
 
+                document.getElementById('proc-fr-fn').textContent = fn.toFixed(1).replace('.', ',') + ' N';
                 document.getElementById('proc-fr-fmax').textContent = fMax.toFixed(1).replace('.', ',') + ' N';
-                document.getElementById('proc-fr-fcur').textContent = fCur.toFixed(1).replace('.', ',') + ' N';
-                document.getElementById('proc-fr-state').textContent = frState.v > 0.02
-                    ? `Glider (${frState.v.toFixed(1).replace('.', ',')} m/s)`
-                    : 'Står stille (hvile)';
+                document.getElementById('proc-fr-fcur').textContent = `${fCur.toFixed(1).replace('.', ',')} N | ${acc.toFixed(1).replace('.', ',')} m/s²`;
                 document.getElementById('proc-fr-heat').textContent = Math.round(frState.heatJ) + ' J';
 
                 ctx.fillStyle = '#0f172a';
                 ctx.fillRect(0, 0, W, H);
 
                 const floorY = 225;
-                // Underlag
                 ctx.fillStyle = s.color;
                 ctx.fillRect(20, floorY, W - 40, 26);
 
-                // Lod
                 const boxW = 84, boxH = 58;
                 const bx = frState.x;
                 const by = floorY - boxH;
@@ -7782,14 +7930,12 @@
                 ctx.fillText(frState.mass.toFixed(1).replace('.', ',') + ' kg', bx + boxW / 2, by + 34);
                 ctx.textAlign = 'left';
 
-                // Varmeglød under klodsen
                 if (frState.heatJ > 5) {
                     const glow = Math.min(0.85, frState.heatJ / 400);
                     ctx.fillStyle = `rgba(239, 68, 68, ${glow})`;
                     ctx.fillRect(bx + 4, floorY - 3, boxW - 8, 6);
                 }
 
-                // Kræftpile: Trækkraft (højre, grøn) og Friktion (venstre, rød)
                 if (frState.pull > 0) {
                     const pLen = Math.min(140, frState.pull * 1.1);
                     const py = by + boxH / 2;
@@ -7840,7 +7986,7 @@
                 procLastTs = ts;
                 const t = ts / 1000;
 
-                const labView = document.getElementById('process-lab-view');
+                const labView = document.getElementById('proces-lab-view');
                 if (labView && labView.classList.contains('active')) {
                     if (procActiveTab === 'thermo' && thState.running) {
                         thState.progress = Math.min(1, thState.progress + dt * 0.55);
@@ -7856,6 +8002,8 @@
                         drawEqCanvas(dt);
                     } else if (procActiveTab === 'adiabatic') {
                         drawAdiCanvas(dt);
+                    } else if (procActiveTab === 'mass') {
+                        drawMassCanvas(dt);
                     } else if (procActiveTab === 'heat') {
                         drawHeatTransferCanvas(dt, t);
                     } else if (procActiveTab === 'reynolds') {
@@ -7867,8 +8015,7 @@
                 requestAnimationFrame(procAnimationLoop);
             }
 
-            // Initialiser ved åbning af visningen
-            const procViewEl = document.getElementById('process-lab-view');
+            const procViewEl = document.getElementById('proces-lab-view');
             if (procViewEl) {
                 const obs = new MutationObserver(() => {
                     if (procViewEl.classList.contains('active')) {
